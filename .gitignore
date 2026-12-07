@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+.Rhistory
+.RData
+*.tmp
+reviewer_replays/cache/

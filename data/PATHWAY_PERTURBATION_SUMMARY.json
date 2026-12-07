@@ -1,0 +1,108 @@
+{
+  "n_bundles_total": 114,
+  "n_mapped": 92,
+  "n_human": 71,
+  "n_mouse": 21,
+  "n_unmapped": 22,
+  "n_mapped_with_sig_flips": 67,
+  "deg_lfc1": {
+    "up_bug": 175196,
+    "up_fix": 175208,
+    "up_bug_only": 2843,
+    "up_fix_only": 2855,
+    "dn_bug": 104153,
+    "dn_fix": 105794,
+    "dn_bug_only": 1745,
+    "dn_fix_only": 3386,
+    "up_to_dn_flips": 353,
+    "dn_to_up_flips": 133,
+    "studies_with_any_change": 75,
+    "studies_with_up_dn_flip": 30
+  },
+  "fgsea": {
+    "fgsea_lfc_hallmark": {
+      "bundles_changed": 44,
+      "total_changed": 142,
+      "bug_only": 44,
+      "fix_only": 98,
+      "bundles_flip_both": 1,
+      "bundles_flip_any": 4,
+      "total_flip_both": 1,
+      "total_flip_any": 4,
+      "max_abs_delta_nes": 3.2346
+    },
+    "fgsea_lfc_reactome": {
+      "bundles_changed": 73,
+      "total_changed": 2026,
+      "bug_only": 690,
+      "fix_only": 1336,
+      "bundles_flip_both": 2,
+      "bundles_flip_any": 19,
+      "total_flip_both": 5,
+      "total_flip_any": 70,
+      "max_abs_delta_nes": 4.0295
+    },
+    "fgsea_signedp_hallmark": {
+      "bundles_changed": 33,
+      "total_changed": 63,
+      "bug_only": 24,
+      "fix_only": 39,
+      "bundles_flip_both": 0,
+      "bundles_flip_any": 2,
+      "total_flip_both": 0,
+      "total_flip_any": 2,
+      "max_abs_delta_nes": 2.8461
+    },
+    "fgsea_signedp_reactome": {
+      "bundles_changed": 68,
+      "total_changed": 786,
+      "bug_only": 355,
+      "fix_only": 431,
+      "bundles_flip_both": 0,
+      "bundles_flip_any": 1,
+      "total_flip_both": 0,
+      "total_flip_any": 2,
+      "max_abs_delta_nes": 5.1891
+    }
+  },
+  "ora": {
+    "ora_lfc1_hallmark": {
+      "bundles_changed": 32,
+      "total_changed": 75,
+      "up_changed": 36,
+      "dn_changed": 39,
+      "bundles_dir_flip": 1,
+      "total_dir_flips": 1,
+      "dir_flip_examples": [
+        [
+          "PMC12407147",
+          [
+            "HALLMARK_KRAS_SIGNALING_DN"
+          ]
+        ]
+      ]
+    },
+    "ora_lfc1_reactome": {
+      "bundles_changed": 44,
+      "total_changed": 689,
+      "up_changed": 281,
+      "dn_changed": 408,
+      "bundles_dir_flip": 2,
+      "total_dir_flips": 2,
+      "dir_flip_examples": [
+        [
+          "PMC12089695",
+          [
+            "REACTOME_G_ALPHA_I_SIGNALLING_EVENTS"
+          ]
+        ],
+        [
+          "PMC13678053",
+          [
+            "REACTOME_CLASS_A_1_RHODOPSIN_LIKE_RECEPTORS"
+          ]
+        ]
+      ]
+    }
+  }
+}

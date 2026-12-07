@@ -1,0 +1,363 @@
+{
+  "batch": "A14",
+  "worker": "replay-s4c",
+  "node": "compute-host",
+  "census": "census_alltime",
+  "description": "All-Time Census Phase 3 Replay Batch A14 (8 SILVER candidates: PMC9546880, PMC9374308, PMC9245712, PMC8599617, PMC8625573, PMC8244540, PMC8141812, PMC6697783)",
+  "summary_counts": {
+    "total_papers": 8,
+    "REPLAYED_SIG_FLIP": 0,
+    "REPLAYED_SHIFT_ONLY": 0,
+    "REPLAYED_ZERO_REPLACED": 0,
+    "REPLAYED_NEARMISS": 0,
+    "IMMUNE_CONFIRMED": 5,
+    "BLOCKED_DATA": 3,
+    "DUPLICATE_PREPRINT": 0
+  },
+  "papers": [
+    {
+      "pmcid": "PMC9546880",
+      "pmid": "36207580",
+      "doi": "10.1038/s42003-022-03975-9",
+      "journal": "Communications Biology",
+      "pub_date": "2022-10-07",
+      "title": "A multi-omic analysis of MCF10A cells provides a resource for integrative assessment of ligand-mediated molecular and phenotypic responses",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.24.0",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 48,
+      "max_cell_n": 4,
+      "crosses_n_ge_7": false,
+      "count_matrix_type": "raw_integer_counts",
+      "design_formula": "~ experimentalCondition (15 ligand x timepoint levels: ctrl_0 + 7 ligands x {24h, 48h})",
+      "verified_cell_counts": {
+        "ctrl_0": 4,
+        "EGF_24": 4,
+        "EGF_48": 4,
+        "PBS_24": 3,
+        "PBS_48": 3,
+        "BMP2_24": 3,
+        "BMP2_48": 3,
+        "IFNG_24": 3,
+        "IFNG_48": 3,
+        "TGFB_24": 3,
+        "TGFB_48": 3,
+        "HGF_24": 3,
+        "HGF_48": 3,
+        "OSM_24": 3,
+        "OSM_48": 3
+      },
+      "accessions_checked": [
+        "GSE152410",
+        "GSE99116",
+        "github:MEP-LINCS/MDD"
+      ],
+      "verification_evidence": "GEO GSE152410_series_matrix.txt.gz confirms 96 GSMs = 48 ATAC-seq + 48 RNA-seq samples across 15 (ligand, timepoint) cells (ctrl_0=4, EGF_24=4, EGF_48=4, all other 12 cells=3; max_cell_n=4 < 7). Verbatim GitHub MEP-LINCS/MDD R/MDD_RNAseq_getDEGenes.R L23-25 confirms `for (i in 2:15) res[[i - 1]] <- lfcShrink(dds, coef = i, type = \"apeglm\")` over those exact 15 conditions (14 contrasts vs ctrl_0). External datasets GSE99116 (Fig. 6g, Mann-Whitney U test) and syn2346643 (Fig. 6h, Pearson correlation) did not use DESeq2; TCGA is only mentioned as background in the Introduction.",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC9374308",
+      "pmid": "35858545",
+      "doi": "10.1016/j.celrep.2022.111104",
+      "journal": "Cell reports",
+      "pub_date": "2022-07-19",
+      "title": "Mutant KRAS regulates transposable element RNA and innate immunity via KRAB zinc-finger genes",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.32.0",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 18,
+      "max_cell_n": 6,
+      "crosses_n_ge_7": false,
+      "count_matrix_type": "salmon_tximport_rounded_counts",
+      "design_formula": "~ condition (3v3 AALE/HBEC/A549 subsets) and ~ platform (6 intra vs 6 rnaEASY AALE)",
+      "verified_cell_counts": {
+        "GSE120566_intra_aale": {
+          "ctrl": 3,
+          "kras": 3
+        },
+        "GSE120566_intra_hbec": {
+          "wt2_lacz": 3,
+          "wt2_kras_v12": 3
+        },
+        "GSE120566_exo_aale": {
+          "ctrl": 3,
+          "kras": 3
+        },
+        "aale_platform_compare": {
+          "intra": 6,
+          "rnaEASY": 6
+        }
+      },
+      "accessions_checked": [
+        "GSE120566",
+        "GSE78099",
+        "zenodo:6618294",
+        "github:rreggiar/aale-KRAS-G12-transformation"
+      ],
+      "verification_evidence": "Audited complete Zenodo 6618294 archive (rreggiar-aale-KRAS-G12-transformation-227fd99/notebooks/aale_resubmission_2021.nb.Rmd, 3,250 lines). TCGA-LUAD analysis (L2058-2165, L3080-3220; Figs. 1E & 5A-C) does NOT call DESeq2 or lfcShrink: it loads pre-normalized UCSC Xena Toil counts (tcga.data/luad.data.frame.tsv) for z-score heatmaps (ComplexHeatmap) and Surv() survival. Every DESeq() + lfcShrink() call (L472-816) runs exclusively on in-vitro cell-line subsets from GSE120566 (20 GSMs = 2 ATAC + 18 RNA-seq: intra.aale 3 ctrl vs 3 kras, intra.hbec 3 lacz vs 3 kras_v12, rnaEASY.aale 3 ctrl vs 3 kras, plus A549 ZNF682/ZNF257/Empty triplicates); widest 2-level subset (platform_compare ~ platform: 6 intra vs 6 rnaEASY, L415/L509) has max_cell_n=6 < 7 (all_intra explicitly skips DE at L538 `print(\"no DE calc\")`). R/patient.tximport.and.normalize.R is an unused pancreatic template (panc.10.2.5) absent from the notebook and paper; GSE78099 is ChIP-exo.",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC9245712",
+      "pmid": "35783390",
+      "doi": "10.3389/fmicb.2022.918622",
+      "journal": "Frontiers in Microbiology",
+      "pub_date": "2022-06-16",
+      "title": "Environmental and Anthropogenic Factors Shape the Snow Microbiome and Antibiotic Resistome",
+      "classification": "BLOCKED_DATA",
+      "immunity_reason": null,
+      "block_reason": "dead_ftp_repository_no_count_matrix",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": null,
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 50,
+      "max_cell_n": 10,
+      "crosses_n_ge_7": true,
+      "count_matrix_type": "unavailable",
+      "design_formula": "~ site (5 snow sampling sites x n=10 each: NP 1-10, NP 11-20, S, SF, LB; pairwise DESeq2 + apeglm for genera & ARGs)",
+      "verified_cell_counts": {
+        "NP_1_10": 10,
+        "NP_11_20": 10,
+        "S": 10,
+        "SF": 10,
+        "LB": 10
+      },
+      "accessions_checked": [
+        "ftp://ftp.ec-lyon.fr/pub/ADN/Sanchez-Cid_2022_snow_tourism",
+        "EuropePMC:Data_Sheet_1.PDF",
+        "ENA_search"
+      ],
+      "verification_evidence": "Primary XML confirms n=10 snow samples per site across 5 sites (NP 1-10, NP 11-20, S, SF, LB; max_cell_n=10 >= 7) analyzed with DESeq2 + apeglm for pairwise site comparisons of bacterial genus abundance (Fig. S9, padj<0.05, |LFC|>2) and ARG abundance (Fig. S11, padj<0.001, |LFC|>2). Data Availability points solely to ftp.ec-lyon.fr/pub/ADN/Sanchez-Cid_2022_snow_tourism: ftp:// returns empty/unreachable, http:// redirects (301) to malformed host https://acoustique.ec-lyon.frpub/..., and https:// returns HTTP 404. EuropePMC Data_Sheet_1.PDF contains only Figs S1-S11 and Tables S1-S6 (metadata/trace elements/envfit summaries, 0 raw count tables); ENA study search returns 0 records.",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC8599617",
+      "pmid": "34789728",
+      "doi": "10.1038/s41467-021-26823-6",
+      "journal": "Nature Communications",
+      "pub_date": "2021-11-17",
+      "title": "Soluble guanylate cyclase signalling mediates etoposide resistance in progressing small cell lung cancer",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "paired_design_max_cell_n_lt_7",
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": null,
+      "apeglm_version": "1.12.0",
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 38,
+      "max_cell_n": 4,
+      "crosses_n_ge_7": false,
+      "count_matrix_type": "raw_integer_counts",
+      "design_formula": "~ patient + base_prog (6 paired SCLC CDX patients x 2 statuses)",
+      "verified_cell_counts": {
+        "CDX3": 4,
+        "CDX3P": 4,
+        "CDX8": 3,
+        "CDX8P": 3,
+        "CDX17": 3,
+        "CDX17P": 3,
+        "CDX18": 3,
+        "CDX18P": 3,
+        "CDX20": 3,
+        "CDX20P": 3,
+        "CDX42": 3,
+        "CDX42P": 3
+      },
+      "accessions_checked": [
+        "E-MTAB-8465",
+        "gitlab:cruk-mi/max-schenk-gucy/cdxRNAseq_Analysis.Rmd"
+      ],
+      "verification_evidence": "Verbatim GitLab script cruk-mi/max-schenk-gucy/cdxRNAseq_Analysis.Rmd L120-144 & L243-248 confirms paired design `design = ~ patient + base_prog` across 6 paired SCLC CDX patients (`patient = factor(patient, levels = c(3, 8, 17, 18, 20, 42))`, filtering `status == \"OK\", paired_model == \"Y\", run_id != \"CD8\"`) followed by `DESeq(dds)` and `lfcShrink(dds, coef=\"base_prog_prog_vs_base\", res = res.raw, type=\"apeglm\")`. ArrayExpress E-MTAB-8465.sdrf.txt confirms 3 unique biological samples (Source Names) for 10/12 models and 4 for CDX3/CDX3P (max_cell_n=4 < 7 across all 12 (patient, base_prog) cells).",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC8625573",
+      "pmid": "34835333",
+      "doi": "10.3390/microorganisms9112207",
+      "journal": "Microorganisms",
+      "pub_date": "2021-10-23",
+      "title": "Cellular Proteo-Transcriptomic Changes in the Immediate Early-Phase of Lentiviral Transduction",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "shrinkage_type": "unspecified (DESeq2 lfcShrink)",
+      "deseq2_version": null,
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 12,
+      "max_cell_n": 2,
+      "crosses_n_ge_7": false,
+      "count_matrix_type": "raw_integer_counts",
+      "design_formula": "~ condition (3 transduction treatments x 2 timepoints)",
+      "verified_cell_counts": {
+        "mock_0h": 2,
+        "HIV1_0h": 2,
+        "HIV2_0h": 2,
+        "mock_2h": 2,
+        "HIV1_2h": 2,
+        "HIV2_2h": 2
+      },
+      "accessions_checked": [
+        "GSE167098"
+      ],
+      "verification_evidence": "GEO GSE167098_series_matrix.txt.gz confirms exactly 12 HEK-293T RNA-seq samples total (GSM5093336-GSM5093347): 3 treatments (VSV.G-MOCK, HIV-1, HIV-2) x 2 timepoints (0h, 2h) x n=2 biological replicates per cell (max_cell_n=2 < 7).",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC8244540",
+      "pmid": "34222020",
+      "doi": "10.3389/fonc.2021.691771",
+      "journal": "Frontiers in Oncology",
+      "pub_date": "2021-06-16",
+      "title": "Inflammatory Environment Promotes the Adhesion of Tumor Cells to Brain Microvascular Endothelial Cells",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": null,
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 6,
+      "max_cell_n": 3,
+      "crosses_n_ge_7": false,
+      "count_matrix_type": "raw_integer_counts",
+      "design_formula": "~ brain_metastasis (GSE126548: 3 BM+ vs 3 BM-) & ~ treatment (GSE124636: 3 TNF vs 3 vehicle)",
+      "verified_cell_counts": {
+        "GSE126548_NSCLC": {
+          "BM_neg": 3,
+          "BM_pos": 3
+        },
+        "GSE124636_A549_siNON": {
+          "EtOH": 3,
+          "TNF": 3
+        }
+      },
+      "accessions_checked": [
+        "GSE126548",
+        "GSE82036",
+        "GSM3538200",
+        "GSE124636"
+      ],
+      "verification_evidence": "Audited all 3 GEO datasets cited in primary XML: (1) GSE126548_series_matrix.txt.gz confirms exactly 6 NSCLC primary tumor RNA-seq samples (GSM3611660-GSM3611665: 3 BM- vs 3 BM+, max_cell_n=3 < 7); (2) GSE82036 is microarray (`Expression profiling by array`, 3 HUVEC donors, not RNA-seq/DESeq2); (3) GSM3538200 belongs to GSE124636, where GSE124636_series_matrix.txt.gz confirms n=3 biological replicates per A549 RNA-seq condition (siNON_TNF=3, siNON_EtOH=3, siIRF2BP2_TNF=3, siIRF2BP2_EtOH=3; max_cell_n=3 < 7).",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC8141812",
+      "pmid": "34040610",
+      "doi": "10.3389/fimmu.2021.664249",
+      "journal": "Frontiers in Immunology",
+      "pub_date": "2021-05-10",
+      "title": "Over-Generalizing About GC (Hypoxia): Pitfalls of Limiting Breadth of Experimental Systems and Analyses in Framing Informatics Conclusions",
+      "classification": "BLOCKED_DATA",
+      "immunity_reason": null,
+      "block_reason": "fastq_only_realigned_no_count_matrix",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": null,
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 29,
+      "max_cell_n": 10,
+      "crosses_n_ge_7": true,
+      "count_matrix_type": "fastq_only_and_float_norm_only",
+      "design_formula": "Pooled group contrasts in Fig. 2A (7 SRBC-B6 Naive vs 3 B1-8i Naive), Fig. 2B (10 SRBC-B6 GCB vs 3 B1-8i GCB), Fig. 2C(i) (10 GCB vs 7 Naive) & multi-factor DESeq2 + apeglm",
+      "verified_cell_counts": {
+        "per_study": {
+          "Boothby_GSE77113": {
+            "Naive": 2,
+            "GCB": 2
+          },
+          "Busslinger_GSE77744": {
+            "Naive": 2,
+            "GCB": 2
+          },
+          "Melnick_GSE95491": {
+            "Naive": 3,
+            "GCB": 6
+          },
+          "Shlomchik_GSE128710": {
+            "Naive": 3,
+            "GCB": 3
+          },
+          "Pernis_GSE141328": {
+            "Naive": 3,
+            "GCB": 3
+          }
+        },
+        "Fig2A_Naive_B6_vs_B18i": {
+          "SRBC_B6_Naive": 7,
+          "BALBc_B18i_Naive": 3
+        },
+        "Fig2B_GCB_B6_vs_B18i": {
+          "SRBC_B6_GCB": 10,
+          "BALBc_B18i_GCB": 3
+        }
+      },
+      "accessions_checked": [
+        "EuropePMC:Table_1.xlsx",
+        "GSE77113",
+        "GSE77744",
+        "GSE95491",
+        "GSE128710",
+        "GSE141328"
+      ],
+      "verification_evidence": "EuropePMC Table_1.xlsx confirms 29 mouse B-cell RNA-seq SRA runs across 5 GEO series (Boothby GSE77113 2v2, Busslinger GSE77744 2v2, Melnick GSE95491 3v6, Shlomchik GSE128710 3v3, Pernis GSE141328 3v3). Fig. 2A-B explicitly compares pooled SRBC-immunized B6 (7 Naive / 10 GCB) vs BALB/c B1-8i (3 Naive / 3 GCB) via DESeq2 (3,214/22,843 and 3,461/21,327 DEGs) and Methods confirm DESeq2 + apeglm (max_cell_n=10 >= 7 in Fig. 2B; note multi-factor ~ dataset + condition has max cell=6). Authors re-aligned all 29 SRA FASTQs with STAR + featureCounts and deposited zero count matrices; 3/4 Fig. 2A-B GEO series have no open raw integer counts (GSE77113 GSM2044497: NONE / Cuffdiff .diff.gz only; GSE77744 GSM2058395: RPKM floats only; GSE95491 GSM2515271: RefSeq_CPM floats only).",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC6697783",
+      "pmid": "31363046",
+      "doi": "10.1073/pnas.1905025116",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "pub_date": "2019-07-30",
+      "title": "How Kaposi\u2019s sarcoma-associated herpesvirus stably transforms peripheral B cells towards lymphomagenesis",
+      "classification": "BLOCKED_DATA",
+      "immunity_reason": null,
+      "block_reason": "fastq_only_no_count_matrix",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.22.1",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 12,
+      "max_cell_n": 7,
+      "crosses_n_ge_7": true,
+      "count_matrix_type": "fastq_only",
+      "design_formula": "~ growth_phenotype (7 KSHV+/EBV+-fast vs 5 KSHV+/EBV+-slow transformed peripheral B cells)",
+      "verified_cell_counts": {
+        "KSHV_EBV_fast": 7,
+        "KSHV_EBV_slow": 5
+      },
+      "accessions_checked": [
+        "PRJNA544266",
+        "EuropePMC:pnas.1905025116.sapp.pdf",
+        "NCBI_GDS"
+      ],
+      "verification_evidence": "Primary XML explicitly confirms DESeq2 v1.22.1 + apeglm comparing 7 KSHV+/EBV+-fast vs 5 KSHV+/EBV+-slow transformed peripheral B-cell RNA-seq samples (max_cell_n=7 >= 7, crosses_n_ge_7=true). ENA confirms PRJNA544266 holds 12 raw SRA RNA-seq FASTQ runs (SRR9108924-SRR9108935) and 0 analysis files; NCBI GDS returns count=0 (no GEO deposition); EuropePMC pnas.1905025116.sapp.pdf contains only Tables S1-S3 (no raw gene count matrix).",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    }
+  ]
+}

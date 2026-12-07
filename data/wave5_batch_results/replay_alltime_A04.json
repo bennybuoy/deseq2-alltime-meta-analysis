@@ -1,0 +1,3223 @@
+{
+  "batch": "replay_alltime_A04",
+  "batch_id": "A04",
+  "worker": "finisher-atrium",
+  "verifier": "verify_and_harvest_alltime.py",
+  "compute_node": "compute-host",
+  "census": "census_alltime",
+  "description": "Wave 5 Phase 3 Census All-Time Replay Batch A04 (9 papers): 3 REPLAYED_SIG_FLIP, 2 REPLAYED_SHIFT_ONLY, 4 IMMUNE_CONFIRMED.",
+  "summary_counts": {
+    "REPLAYED_SIG_FLIP": 3,
+    "IMMUNE_CONFIRMED": 4,
+    "REPLAYED_SHIFT_ONLY": 2
+  },
+  "papers": [
+    {
+      "pmcid": "PMC10421148",
+      "pmid": "37571345",
+      "doi": "10.3390/nu15153406",
+      "journal": "Nutrients",
+      "pub_date": "2023-07-31",
+      "title": "Uncovering the Gut–Liver Axis Biomarkers for Predicting Metabolic Burden in Mice",
+      "classification": "REPLAYED_SIG_FLIP",
+      "immunity_reason": null,
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.46.0",
+      "apeglm_version": "1.28.0",
+      "limma_version": "3.62.1",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 16,
+      "crosses_n_ge_7": true,
+      "design_formula": "Pooled binary contrasts: ~ age (15m vs 5m, 16 vs 16; WT 8 vs 8), ~ diet (24 vs 24), ~ geno (24 vs 24)",
+      "accessions_checked": [
+        "GEO GSE216375"
+      ],
+      "verification_evidence": "Live replay on compute-host (GEO GSE216375, DESeq2 1.46.0, apeglm 1.28.0). Primary Age_15m_vs_5m_all32 contrast (16 vs 16): 20,426 genes tested, 219 replaced, 55 total flips, 1 genuine padj<0.05 sign flip (Usp2, baseMean=58.57, padj=0.0412, buggy=+0.4413 ❌ -> fixed=-0.4535 ✅, |delta|=0.8948; voom 0/1, Wilcoxon AUC 1/1 ✅; max|delta|_sig=6.9086 across all sig genes). WT-only sensitivity Age_15m_vs_5m_WT16 (8 vs 8) also flips Gm37058 (padj=0.0432, buggy=-0.0024 ❌ -> fixed=+1.0558 ✅, |delta|=1.058, voom 1/1 ✅, AUC 1/1 ✅). Note: Diet_WD_vs_CD_all48 raw opposite-sign pairs (Orm2, Tgm3) have sub-2e-5 near-zero shrinkage deltas (1.86e-5, 6.23e-6) and are excluded from sensitivity flips.",
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC10421148.R",
+      "live_output": "verification_reports/harvested_partial_runs/A04_PMC10421148_live.json",
+      "live_metrics": {
+        "pmcid": "PMC10421148",
+        "versions": {
+          "DESeq2": "1.46.0",
+          "apeglm": "1.28.0",
+          "limma": "3.62.1"
+        },
+        "Age_15m_vs_5m_all32": {
+          "apeglm": {
+            "contrast": "Age_15m_vs_5m_all32",
+            "coef": "age_15m_vs_5m",
+            "shrinkage_type": "apeglm",
+            "n_samples": 32,
+            "n_numerator": 16,
+            "n_denominator": 16,
+            "n_genes_tested": 20426,
+            "n_padj_lt_05": 5246,
+            "n_deg_fc2_buggy": 724,
+            "n_deg_fc2_fixed": 722,
+            "n_replaced": 219,
+            "n_total_flips": 55,
+            "n_sig_flips": 1,
+            "n_sig_delta_ge_1": 12,
+            "max_abs_delta_sig": 6.9086,
+            "max_abs_delta_all": 6.9086,
+            "voom_fixed": 0,
+            "voom_total": 1,
+            "wilcox_fixed": 1,
+            "wilcox_total": 1,
+            "sig_flips": [
+              {
+                "gene": "ENSMUSG00000032010.16",
+                "symbol": "Usp2",
+                "replaced": true,
+                "baseMean": 58.57,
+                "unshrunk_lfc": -0.63994,
+                "buggy_lfc": 0.441327,
+                "fixed_lfc": -0.453502,
+                "abs_delta": 0.894829,
+                "padj": 0.0412477,
+                "voom_lfc": 0.00951428,
+                "wilcox_auc": 0.3555,
+                "voom_agrees_fixed": false,
+                "wilcox_agrees_fixed": true
+              }
+            ],
+            "published_biomarker_check": {
+              "Zbtb16": {
+                "ensembl": "ENSMUSG00000066687.6",
+                "padj": 0.001217,
+                "unshrunk_lfc": -1.4048,
+                "buggy_lfc": -1.1971,
+                "fixed_lfc": -1.1971,
+                "replaced": false
+              },
+              "Rps27rt": {
+                "ensembl": "ENSMUSG00000050621.8",
+                "padj": 0.05994,
+                "unshrunk_lfc": 0.9889,
+                "buggy_lfc": 0.4905,
+                "fixed_lfc": 0.4905,
+                "replaced": false
+              },
+              "Cyp46a1": {
+                "ensembl": "ENSMUSG00000021259.6",
+                "padj": 1.569e-08,
+                "unshrunk_lfc": 1.5319,
+                "buggy_lfc": 1.4561,
+                "fixed_lfc": 1.4561,
+                "replaced": false
+              },
+              "Mfsd2a": {
+                "ensembl": "ENSMUSG00000028655.12",
+                "padj": 0.0009622,
+                "unshrunk_lfc": 1.2831,
+                "buggy_lfc": 1.1113,
+                "fixed_lfc": 1.1113,
+                "replaced": false
+              },
+              "A4gnt": {
+                "ensembl": "ENSMUSG00000037953.8",
+                "padj": 5.19e-05,
+                "unshrunk_lfc": 2.3571,
+                "buggy_lfc": 2.1298,
+                "fixed_lfc": 2.1298,
+                "replaced": false
+              },
+              "Pclo": {
+                "ensembl": "ENSMUSG00000061601.16",
+                "padj": 0.002552,
+                "unshrunk_lfc": 1.5336,
+                "buggy_lfc": 1.2692,
+                "fixed_lfc": 1.2692,
+                "replaced": false
+              },
+              "Hsf2bp": {
+                "ensembl": "ENSMUSG00000002076.13",
+                "padj": 1.043e-06,
+                "unshrunk_lfc": 1.4705,
+                "buggy_lfc": 1.3758,
+                "fixed_lfc": 1.3758,
+                "replaced": false
+              },
+              "Kcnj16": {
+                "ensembl": "ENSMUSG00000051497.16",
+                "padj": 0.0003077,
+                "unshrunk_lfc": 1.2811,
+                "buggy_lfc": 1.1328,
+                "fixed_lfc": 1.1328,
+                "replaced": false
+              }
+            }
+          },
+          "normal": {
+            "contrast": "Age_15m_vs_5m_all32",
+            "coef": "age_15m_vs_5m",
+            "shrinkage_type": "normal",
+            "n_samples": 32,
+            "n_numerator": 16,
+            "n_denominator": 16,
+            "n_genes_tested": 20426,
+            "n_padj_lt_05": 5246,
+            "n_deg_fc2_buggy": 164,
+            "n_deg_fc2_fixed": 161,
+            "n_replaced": 219,
+            "n_total_flips": 54,
+            "n_sig_flips": 1,
+            "n_sig_delta_ge_1": 1,
+            "max_abs_delta_sig": 1.1021,
+            "max_abs_delta_all": 1.1021,
+            "voom_fixed": 0,
+            "voom_total": 1,
+            "wilcox_fixed": 1,
+            "wilcox_total": 1,
+            "sig_flips": [
+              {
+                "gene": "ENSMUSG00000032010.16",
+                "symbol": "Usp2",
+                "replaced": true,
+                "baseMean": 58.57,
+                "unshrunk_lfc": -0.63994,
+                "buggy_lfc": 0.462757,
+                "fixed_lfc": -0.471797,
+                "abs_delta": 0.934554,
+                "padj": 0.0412477,
+                "voom_lfc": 0.00951428,
+                "wilcox_auc": 0.3555,
+                "voom_agrees_fixed": false,
+                "wilcox_agrees_fixed": true
+              }
+            ],
+            "published_biomarker_check": {
+              "Zbtb16": {
+                "ensembl": "ENSMUSG00000066687.6",
+                "padj": 0.001217,
+                "unshrunk_lfc": -1.4048,
+                "buggy_lfc": -0.7934,
+                "fixed_lfc": -0.7934,
+                "replaced": false
+              },
+              "Rps27rt": {
+                "ensembl": "ENSMUSG00000050621.8",
+                "padj": 0.05994,
+                "unshrunk_lfc": 0.9889,
+                "buggy_lfc": 0.4973,
+                "fixed_lfc": 0.4973,
+                "replaced": false
+              },
+              "Cyp46a1": {
+                "ensembl": "ENSMUSG00000021259.6",
+                "padj": 1.569e-08,
+                "unshrunk_lfc": 1.5319,
+                "buggy_lfc": 1.1467,
+                "fixed_lfc": 1.1467,
+                "replaced": false
+              },
+              "Mfsd2a": {
+                "ensembl": "ENSMUSG00000028655.12",
+                "padj": 0.0009622,
+                "unshrunk_lfc": 1.2831,
+                "buggy_lfc": 0.7939,
+                "fixed_lfc": 0.7939,
+                "replaced": false
+              },
+              "A4gnt": {
+                "ensembl": "ENSMUSG00000037953.8",
+                "padj": 5.19e-05,
+                "unshrunk_lfc": 2.3571,
+                "buggy_lfc": 0.929,
+                "fixed_lfc": 0.929,
+                "replaced": false
+              },
+              "Pclo": {
+                "ensembl": "ENSMUSG00000061601.16",
+                "padj": 0.002552,
+                "unshrunk_lfc": 1.5336,
+                "buggy_lfc": 0.7484,
+                "fixed_lfc": 0.7484,
+                "replaced": false
+              },
+              "Hsf2bp": {
+                "ensembl": "ENSMUSG00000002076.13",
+                "padj": 1.043e-06,
+                "unshrunk_lfc": 1.4705,
+                "buggy_lfc": 1.0517,
+                "fixed_lfc": 1.0517,
+                "replaced": false
+              },
+              "Kcnj16": {
+                "ensembl": "ENSMUSG00000051497.16",
+                "padj": 0.0003077,
+                "unshrunk_lfc": 1.2811,
+                "buggy_lfc": 0.8421,
+                "fixed_lfc": 0.8421,
+                "replaced": false
+              }
+            }
+          }
+        },
+        "Age_15m_vs_5m_WT16": {
+          "apeglm": {
+            "contrast": "Age_15m_vs_5m_WT16",
+            "coef": "age_15m_vs_5m",
+            "shrinkage_type": "apeglm",
+            "n_samples": 16,
+            "n_numerator": 8,
+            "n_denominator": 8,
+            "n_genes_tested": 19718,
+            "n_padj_lt_05": 6005,
+            "n_deg_fc2_buggy": 1086,
+            "n_deg_fc2_fixed": 1087,
+            "n_replaced": 73,
+            "n_total_flips": 26,
+            "n_sig_flips": 1,
+            "n_sig_delta_ge_1": 4,
+            "max_abs_delta_sig": 8.5385,
+            "max_abs_delta_all": 8.5385,
+            "voom_fixed": 1,
+            "voom_total": 1,
+            "wilcox_fixed": 1,
+            "wilcox_total": 1,
+            "sig_flips": [
+              {
+                "gene": "ENSMUSG00000102750.2",
+                "symbol": "Gm37058",
+                "replaced": true,
+                "baseMean": 1.85,
+                "unshrunk_lfc": 2.24069,
+                "buggy_lfc": -0.00235603,
+                "fixed_lfc": 1.05579,
+                "abs_delta": 1.05815,
+                "padj": 0.0432401,
+                "voom_lfc": 1.38486,
+                "wilcox_auc": 0.7812,
+                "voom_agrees_fixed": true,
+                "wilcox_agrees_fixed": true
+              }
+            ],
+            "published_biomarker_check": {
+              "Zbtb16": {
+                "ensembl": "ENSMUSG00000066687.6",
+                "padj": 0.5987,
+                "unshrunk_lfc": 0.166,
+                "buggy_lfc": 0.1164,
+                "fixed_lfc": 0.1164,
+                "replaced": false
+              },
+              "Rps27rt": {
+                "ensembl": "ENSMUSG00000050621.8",
+                "padj": 4.495e-12,
+                "unshrunk_lfc": 1.7189,
+                "buggy_lfc": 1.6594,
+                "fixed_lfc": 1.6594,
+                "replaced": false
+              },
+              "Cyp46a1": {
+                "ensembl": "ENSMUSG00000021259.6",
+                "padj": 1.526e-15,
+                "unshrunk_lfc": 2.0838,
+                "buggy_lfc": 2.0295,
+                "fixed_lfc": 2.0295,
+                "replaced": false
+              }
+            }
+          },
+          "normal": {
+            "contrast": "Age_15m_vs_5m_WT16",
+            "coef": "age_15m_vs_5m",
+            "shrinkage_type": "normal",
+            "n_samples": 16,
+            "n_numerator": 8,
+            "n_denominator": 8,
+            "n_genes_tested": 19718,
+            "n_padj_lt_05": 6005,
+            "n_deg_fc2_buggy": 492,
+            "n_deg_fc2_fixed": 492,
+            "n_replaced": 73,
+            "n_total_flips": 26,
+            "n_sig_flips": 1,
+            "n_sig_delta_ge_1": 0,
+            "max_abs_delta_sig": 0.6014,
+            "max_abs_delta_all": 0.9142,
+            "voom_fixed": 1,
+            "voom_total": 1,
+            "wilcox_fixed": 1,
+            "wilcox_total": 1,
+            "sig_flips": [
+              {
+                "gene": "ENSMUSG00000102750.2",
+                "symbol": "Gm37058",
+                "replaced": true,
+                "baseMean": 1.85,
+                "unshrunk_lfc": 2.24069,
+                "buggy_lfc": -0.00520354,
+                "fixed_lfc": 0.596214,
+                "abs_delta": 0.601418,
+                "padj": 0.0432401,
+                "voom_lfc": 1.38486,
+                "wilcox_auc": 0.7812,
+                "voom_agrees_fixed": true,
+                "wilcox_agrees_fixed": true
+              }
+            ],
+            "published_biomarker_check": {
+              "Zbtb16": {
+                "ensembl": "ENSMUSG00000066687.6",
+                "padj": 0.5987,
+                "unshrunk_lfc": 0.166,
+                "buggy_lfc": 0.1417,
+                "fixed_lfc": 0.1417,
+                "replaced": false
+              },
+              "Rps27rt": {
+                "ensembl": "ENSMUSG00000050621.8",
+                "padj": 4.495e-12,
+                "unshrunk_lfc": 1.7189,
+                "buggy_lfc": 1.4331,
+                "fixed_lfc": 1.4331,
+                "replaced": false
+              },
+              "Cyp46a1": {
+                "ensembl": "ENSMUSG00000021259.6",
+                "padj": 1.526e-15,
+                "unshrunk_lfc": 2.0838,
+                "buggy_lfc": 1.7021,
+                "fixed_lfc": 1.7021,
+                "replaced": false
+              }
+            }
+          }
+        },
+        "Diet_WD_vs_CD_all48": {
+          "apeglm": {
+            "contrast": "Diet_WD_vs_CD_all48",
+            "coef": "diet_Western_diet_vs_Control_diet",
+            "shrinkage_type": "apeglm",
+            "n_samples": 48,
+            "n_numerator": 24,
+            "n_denominator": 24,
+            "n_genes_tested": 19524,
+            "n_padj_lt_05": 3000,
+            "n_deg_fc2_buggy": 254,
+            "n_deg_fc2_fixed": 253,
+            "n_replaced": 295,
+            "n_total_flips": 115,
+            "n_sig_flips": 2,
+            "n_sig_delta_ge_1": 6,
+            "max_abs_delta_sig": 5.8462,
+            "max_abs_delta_all": 8.1423,
+            "voom_fixed": 2,
+            "voom_total": 2,
+            "wilcox_fixed": 2,
+            "wilcox_total": 2,
+            "sig_flips": [
+              {
+                "gene": "ENSMUSG00000061540.4",
+                "symbol": "Orm2",
+                "replaced": true,
+                "baseMean": 931.69,
+                "unshrunk_lfc": 0.830807,
+                "buggy_lfc": -9.17315e-06,
+                "fixed_lfc": 9.46976e-06,
+                "abs_delta": 1.86429e-05,
+                "padj": 0.0379363,
+                "voom_lfc": 0.641246,
+                "wilcox_auc": 0.6858,
+                "voom_agrees_fixed": true,
+                "wilcox_agrees_fixed": true
+              },
+              {
+                "gene": "ENSMUSG00000027401.10",
+                "symbol": "Tgm3",
+                "replaced": true,
+                "baseMean": 3.48,
+                "unshrunk_lfc": 2.02735,
+                "buggy_lfc": -2.8684e-06,
+                "fixed_lfc": 3.36605e-06,
+                "abs_delta": 6.23445e-06,
+                "padj": 0.0489472,
+                "voom_lfc": 0.794075,
+                "wilcox_auc": 0.6181,
+                "voom_agrees_fixed": true,
+                "wilcox_agrees_fixed": true
+              }
+            ],
+            "published_biomarker_check": {
+              "Cyp39a1": {
+                "ensembl": "ENSMUSG00000023963.11",
+                "padj": 8.286e-07,
+                "unshrunk_lfc": -1.0085,
+                "buggy_lfc": -0.9463,
+                "fixed_lfc": -0.9463,
+                "replaced": false
+              },
+              "Gramd1b": {
+                "ensembl": "ENSMUSG00000040111.18",
+                "padj": 1.401e-24,
+                "unshrunk_lfc": 1.67,
+                "buggy_lfc": 1.6417,
+                "fixed_lfc": 1.6417,
+                "replaced": false
+              },
+              "Pde5a": {
+                "ensembl": "ENSMUSG00000053965.11",
+                "padj": 0.000472,
+                "unshrunk_lfc": 0.7996,
+                "buggy_lfc": 0.7066,
+                "fixed_lfc": 0.7066,
+                "replaced": false
+              },
+              "Csad": {
+                "ensembl": "ENSMUSG00000023044.3",
+                "padj": 0.07422,
+                "unshrunk_lfc": 0.5326,
+                "buggy_lfc": 0,
+                "fixed_lfc": 0,
+                "replaced": false
+              },
+              "Slc39a4": {
+                "ensembl": "ENSMUSG00000063354.8",
+                "padj": 1.066e-07,
+                "unshrunk_lfc": 1.5709,
+                "buggy_lfc": 1.4884,
+                "fixed_lfc": 1.4884,
+                "replaced": false
+              },
+              "Hamp2": {
+                "ensembl": "ENSMUSG00000056978.9",
+                "padj": 0.0001713,
+                "unshrunk_lfc": -1.5407,
+                "buggy_lfc": -1.3853,
+                "fixed_lfc": -1.3853,
+                "replaced": false
+              },
+              "Loxl4": {
+                "ensembl": "ENSMUSG00000025185.15",
+                "padj": 3.584e-05,
+                "unshrunk_lfc": -1.2763,
+                "buggy_lfc": -1.1687,
+                "fixed_lfc": -1.1687,
+                "replaced": false
+              },
+              "Rec8": {
+                "ensembl": "ENSMUSG00000002324.9",
+                "padj": 0.2852,
+                "unshrunk_lfc": -0.3963,
+                "buggy_lfc": 0,
+                "fixed_lfc": 0,
+                "replaced": false
+              },
+              "Adam11": {
+                "ensembl": "ENSMUSG00000020926.17",
+                "padj": 2.585e-05,
+                "unshrunk_lfc": 1.1259,
+                "buggy_lfc": 1.0379,
+                "fixed_lfc": 1.0379,
+                "replaced": false
+              }
+            }
+          },
+          "normal": {
+            "contrast": "Diet_WD_vs_CD_all48",
+            "coef": "diet_Western_diet_vs_Control_diet",
+            "shrinkage_type": "normal",
+            "n_samples": 48,
+            "n_numerator": 24,
+            "n_denominator": 24,
+            "n_genes_tested": 19524,
+            "n_padj_lt_05": 3000,
+            "n_deg_fc2_buggy": 43,
+            "n_deg_fc2_fixed": 41,
+            "n_replaced": 295,
+            "n_total_flips": 113,
+            "n_sig_flips": 2,
+            "n_sig_delta_ge_1": 1,
+            "max_abs_delta_sig": 1.1433,
+            "max_abs_delta_all": 1.3054,
+            "voom_fixed": 2,
+            "voom_total": 2,
+            "wilcox_fixed": 2,
+            "wilcox_total": 2,
+            "sig_flips": [
+              {
+                "gene": "ENSMUSG00000061540.4",
+                "symbol": "Orm2",
+                "replaced": true,
+                "baseMean": 931.69,
+                "unshrunk_lfc": 0.830807,
+                "buggy_lfc": -0.466806,
+                "fixed_lfc": 0.485861,
+                "abs_delta": 0.952667,
+                "padj": 0.0379363,
+                "voom_lfc": 0.641246,
+                "wilcox_auc": 0.6858,
+                "voom_agrees_fixed": true,
+                "wilcox_agrees_fixed": true
+              },
+              {
+                "gene": "ENSMUSG00000027401.10",
+                "symbol": "Tgm3",
+                "replaced": true,
+                "baseMean": 3.48,
+                "unshrunk_lfc": 2.02735,
+                "buggy_lfc": -0.287522,
+                "fixed_lfc": 0.345521,
+                "abs_delta": 0.633043,
+                "padj": 0.0489472,
+                "voom_lfc": 0.794075,
+                "wilcox_auc": 0.6181,
+                "voom_agrees_fixed": true,
+                "wilcox_agrees_fixed": true
+              }
+            ],
+            "published_biomarker_check": {
+              "Cyp39a1": {
+                "ensembl": "ENSMUSG00000023963.11",
+                "padj": 8.286e-07,
+                "unshrunk_lfc": -1.0085,
+                "buggy_lfc": -0.8167,
+                "fixed_lfc": -0.8167,
+                "replaced": false
+              },
+              "Gramd1b": {
+                "ensembl": "ENSMUSG00000040111.18",
+                "padj": 1.401e-24,
+                "unshrunk_lfc": 1.67,
+                "buggy_lfc": 1.4137,
+                "fixed_lfc": 1.4137,
+                "replaced": false
+              },
+              "Pde5a": {
+                "ensembl": "ENSMUSG00000053965.11",
+                "padj": 0.000472,
+                "unshrunk_lfc": 0.7996,
+                "buggy_lfc": 0.634,
+                "fixed_lfc": 0.634,
+                "replaced": false
+              },
+              "Csad": {
+                "ensembl": "ENSMUSG00000023044.3",
+                "padj": 0.07422,
+                "unshrunk_lfc": 0.5326,
+                "buggy_lfc": 0.388,
+                "fixed_lfc": 0.388,
+                "replaced": false
+              },
+              "Slc39a4": {
+                "ensembl": "ENSMUSG00000063354.8",
+                "padj": 1.066e-07,
+                "unshrunk_lfc": 1.5709,
+                "buggy_lfc": 1.04,
+                "fixed_lfc": 1.04,
+                "replaced": false
+              },
+              "Hamp2": {
+                "ensembl": "ENSMUSG00000056978.9",
+                "padj": 0.0001713,
+                "unshrunk_lfc": -1.5407,
+                "buggy_lfc": -0.8231,
+                "fixed_lfc": -0.8231,
+                "replaced": false
+              },
+              "Loxl4": {
+                "ensembl": "ENSMUSG00000025185.15",
+                "padj": 3.584e-05,
+                "unshrunk_lfc": -1.2763,
+                "buggy_lfc": -0.8485,
+                "fixed_lfc": -0.8485,
+                "replaced": false
+              },
+              "Rec8": {
+                "ensembl": "ENSMUSG00000002324.9",
+                "padj": 0.2852,
+                "unshrunk_lfc": -0.3963,
+                "buggy_lfc": -0.2634,
+                "fixed_lfc": -0.2634,
+                "replaced": false
+              },
+              "Adam11": {
+                "ensembl": "ENSMUSG00000020926.17",
+                "padj": 2.585e-05,
+                "unshrunk_lfc": 1.1259,
+                "buggy_lfc": 0.8151,
+                "fixed_lfc": 0.8151,
+                "replaced": false
+              }
+            }
+          }
+        },
+        "Diet_WD_vs_CD_WT24": {
+          "apeglm": {
+            "contrast": "Diet_WD_vs_CD_WT24",
+            "coef": "diet_Western_diet_vs_Control_diet",
+            "shrinkage_type": "apeglm",
+            "n_samples": 24,
+            "n_numerator": 12,
+            "n_denominator": 12,
+            "n_genes_tested": 17359,
+            "n_padj_lt_05": 2599,
+            "n_deg_fc2_buggy": 375,
+            "n_deg_fc2_fixed": 379,
+            "n_replaced": 145,
+            "n_total_flips": 37,
+            "n_sig_flips": 1,
+            "n_sig_delta_ge_1": 5,
+            "max_abs_delta_sig": 5.5806,
+            "max_abs_delta_all": 5.5832,
+            "voom_fixed": 1,
+            "voom_total": 1,
+            "wilcox_fixed": 0,
+            "wilcox_total": 1,
+            "sig_flips": [
+              {
+                "gene": "ENSMUSG00000068697.8",
+                "symbol": "Myoz1",
+                "replaced": true,
+                "baseMean": 2.5,
+                "unshrunk_lfc": 3.44239,
+                "buggy_lfc": -7.66078e-08,
+                "fixed_lfc": 1.82606e-06,
+                "abs_delta": 1.90267e-06,
+                "padj": 0.046825,
+                "voom_lfc": 0.281654,
+                "wilcox_auc": 0.4792,
+                "voom_agrees_fixed": true,
+                "wilcox_agrees_fixed": false
+              }
+            ],
+            "published_biomarker_check": {
+              "Cyp39a1": {
+                "ensembl": "ENSMUSG00000023963.11",
+                "padj": 0.03953,
+                "unshrunk_lfc": -0.6697,
+                "buggy_lfc": 0,
+                "fixed_lfc": 0,
+                "replaced": false
+              },
+              "Gramd1b": {
+                "ensembl": "ENSMUSG00000040111.18",
+                "padj": 1.819e-26,
+                "unshrunk_lfc": 2.2202,
+                "buggy_lfc": 2.1863,
+                "fixed_lfc": 2.1863,
+                "replaced": false
+              },
+              "Pde5a": {
+                "ensembl": "ENSMUSG00000053965.11",
+                "padj": 7.17e-09,
+                "unshrunk_lfc": 1.4052,
+                "buggy_lfc": 1.3393,
+                "fixed_lfc": 1.3393,
+                "replaced": false
+              },
+              "Csad": {
+                "ensembl": "ENSMUSG00000023044.3",
+                "padj": 0.3373,
+                "unshrunk_lfc": -0.3368,
+                "buggy_lfc": 0,
+                "fixed_lfc": 0,
+                "replaced": false
+              }
+            }
+          },
+          "normal": {
+            "contrast": "Diet_WD_vs_CD_WT24",
+            "coef": "diet_Western_diet_vs_Control_diet",
+            "shrinkage_type": "normal",
+            "n_samples": 24,
+            "n_numerator": 12,
+            "n_denominator": 12,
+            "n_genes_tested": 17359,
+            "n_padj_lt_05": 2599,
+            "n_deg_fc2_buggy": 73,
+            "n_deg_fc2_fixed": 72,
+            "n_replaced": 145,
+            "n_total_flips": 38,
+            "n_sig_flips": 1,
+            "n_sig_delta_ge_1": 0,
+            "max_abs_delta_sig": 0.615,
+            "max_abs_delta_all": 0.7728,
+            "voom_fixed": 1,
+            "voom_total": 1,
+            "wilcox_fixed": 0,
+            "wilcox_total": 1,
+            "sig_flips": [
+              {
+                "gene": "ENSMUSG00000068697.8",
+                "symbol": "Myoz1",
+                "replaced": true,
+                "baseMean": 2.5,
+                "unshrunk_lfc": 3.44239,
+                "buggy_lfc": -0.011384,
+                "fixed_lfc": 0.280589,
+                "abs_delta": 0.291973,
+                "padj": 0.046825,
+                "voom_lfc": 0.281654,
+                "wilcox_auc": 0.4792,
+                "voom_agrees_fixed": true,
+                "wilcox_agrees_fixed": false
+              }
+            ],
+            "published_biomarker_check": {
+              "Cyp39a1": {
+                "ensembl": "ENSMUSG00000023963.11",
+                "padj": 0.03953,
+                "unshrunk_lfc": -0.6697,
+                "buggy_lfc": -0.5003,
+                "fixed_lfc": -0.5003,
+                "replaced": false
+              },
+              "Gramd1b": {
+                "ensembl": "ENSMUSG00000040111.18",
+                "padj": 1.819e-26,
+                "unshrunk_lfc": 2.2202,
+                "buggy_lfc": 1.8149,
+                "fixed_lfc": 1.8149,
+                "replaced": false
+              },
+              "Pde5a": {
+                "ensembl": "ENSMUSG00000053965.11",
+                "padj": 7.17e-09,
+                "unshrunk_lfc": 1.4052,
+                "buggy_lfc": 1.1137,
+                "fixed_lfc": 1.1137,
+                "replaced": false
+              },
+              "Csad": {
+                "ensembl": "ENSMUSG00000023044.3",
+                "padj": 0.3373,
+                "unshrunk_lfc": -0.3368,
+                "buggy_lfc": -0.2514,
+                "fixed_lfc": -0.2514,
+                "replaced": false
+              }
+            }
+          }
+        },
+        "FXR_KO_vs_WT_all48": {
+          "apeglm": {
+            "contrast": "FXR_KO_vs_WT_all48",
+            "coef": "geno_FXR_KO_vs_Wild_type",
+            "shrinkage_type": "apeglm",
+            "n_samples": 48,
+            "n_numerator": 24,
+            "n_denominator": 24,
+            "n_genes_tested": 21321,
+            "n_padj_lt_05": 5466,
+            "n_deg_fc2_buggy": 860,
+            "n_deg_fc2_fixed": 857,
+            "n_replaced": 271,
+            "n_total_flips": 70,
+            "n_sig_flips": 0,
+            "n_sig_delta_ge_1": 14,
+            "max_abs_delta_sig": 5.627,
+            "max_abs_delta_all": 8.2041,
+            "voom_fixed": 0,
+            "voom_total": 0,
+            "wilcox_fixed": 0,
+            "wilcox_total": 0,
+            "sig_flips": [],
+            "published_biomarker_check": {
+              "Acmsd": {
+                "ensembl": "ENSMUSG00000026348.8",
+                "padj": 2.956e-19,
+                "unshrunk_lfc": 1.5092,
+                "buggy_lfc": 1.4724,
+                "fixed_lfc": 1.4724,
+                "replaced": false
+              },
+              "Tdg": {
+                "ensembl": "ENSMUSG00000034674.19",
+                "padj": 6.117e-161,
+                "unshrunk_lfc": -2.272,
+                "buggy_lfc": -2.2658,
+                "fixed_lfc": -2.2658,
+                "replaced": false
+              },
+              "Nr1h4": {
+                "ensembl": "ENSMUSG00000047638.16",
+                "padj": 5.561e-26,
+                "unshrunk_lfc": -0.8947,
+                "buggy_lfc": -0.8795,
+                "fixed_lfc": -0.8795,
+                "replaced": false
+              }
+            }
+          },
+          "normal": {
+            "contrast": "FXR_KO_vs_WT_all48",
+            "coef": "geno_FXR_KO_vs_Wild_type",
+            "shrinkage_type": "normal",
+            "n_samples": 48,
+            "n_numerator": 24,
+            "n_denominator": 24,
+            "n_genes_tested": 21321,
+            "n_padj_lt_05": 5466,
+            "n_deg_fc2_buggy": 572,
+            "n_deg_fc2_fixed": 565,
+            "n_replaced": 271,
+            "n_total_flips": 70,
+            "n_sig_flips": 0,
+            "n_sig_delta_ge_1": 1,
+            "max_abs_delta_sig": 1.7156,
+            "max_abs_delta_all": 1.7922,
+            "voom_fixed": 0,
+            "voom_total": 0,
+            "wilcox_fixed": 0,
+            "wilcox_total": 0,
+            "sig_flips": [],
+            "published_biomarker_check": {
+              "Acmsd": {
+                "ensembl": "ENSMUSG00000026348.8",
+                "padj": 2.956e-19,
+                "unshrunk_lfc": 1.5092,
+                "buggy_lfc": 1.3327,
+                "fixed_lfc": 1.3327,
+                "replaced": false
+              },
+              "Tdg": {
+                "ensembl": "ENSMUSG00000034674.19",
+                "padj": 6.117e-161,
+                "unshrunk_lfc": -2.272,
+                "buggy_lfc": -2.1933,
+                "fixed_lfc": -2.1933,
+                "replaced": false
+              },
+              "Nr1h4": {
+                "ensembl": "ENSMUSG00000047638.16",
+                "padj": 5.561e-26,
+                "unshrunk_lfc": -0.8947,
+                "buggy_lfc": -0.865,
+                "fixed_lfc": -0.865,
+                "replaced": false
+              }
+            }
+          }
+        }
+      },
+      "sig_flip_summary": {
+        "primary_contrast": "Age_15m_vs_5m_all32 (apeglm)",
+        "n_genes_tested": 20426,
+        "n_replaced": 219,
+        "n_total_flips": 55,
+        "n_sig_flips": 1,
+        "n_sig_delta_ge_1": 12,
+        "max_abs_delta_sig": 6.9086,
+        "voom_fixed": 0,
+        "voom_total": 1,
+        "wilcox_fixed": 1,
+        "wilcox_total": 1,
+        "top_sig_flips": [
+          {
+            "gene": "ENSMUSG00000032010.16",
+            "symbol": "Usp2",
+            "replaced": true,
+            "baseMean": 58.57,
+            "unshrunk_lfc": -0.63994,
+            "buggy_lfc": 0.441327,
+            "fixed_lfc": -0.453502,
+            "abs_delta": 0.894829,
+            "padj": 0.0412477,
+            "voom_lfc": 0.00951428,
+            "wilcox_auc": 0.3555,
+            "voom_agrees_fixed": false,
+            "wilcox_agrees_fixed": true
+          }
+        ]
+      },
+      "sensitivity_contrasts": [
+        {
+          "primary_contrast": "Age_15m_vs_5m_WT16 (apeglm)",
+          "n_genes_tested": 19718,
+          "n_replaced": 73,
+          "n_total_flips": 26,
+          "n_sig_flips": 1,
+          "n_sig_delta_ge_1": 4,
+          "max_abs_delta_sig": 8.5385,
+          "voom_fixed": 1,
+          "voom_total": 1,
+          "wilcox_fixed": 1,
+          "wilcox_total": 1,
+          "top_sig_flips": [
+            {
+              "gene": "ENSMUSG00000102750.2",
+              "symbol": "Gm37058",
+              "replaced": true,
+              "baseMean": 1.85,
+              "unshrunk_lfc": 2.24069,
+              "buggy_lfc": -0.00235603,
+              "fixed_lfc": 1.05579,
+              "abs_delta": 1.05815,
+              "padj": 0.0432401,
+              "voom_lfc": 1.38486,
+              "wilcox_auc": 0.7812,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            }
+          ]
+        },
+        {
+          "primary_contrast": "FXR_KO_vs_WT_all48 (apeglm)",
+          "n_genes_tested": 21321,
+          "n_replaced": 271,
+          "n_total_flips": 70,
+          "n_sig_flips": 0,
+          "n_sig_delta_ge_1": 14,
+          "max_abs_delta_sig": 5.627,
+          "voom_fixed": 0,
+          "voom_total": 0,
+          "wilcox_fixed": 0,
+          "wilcox_total": 0,
+          "top_sig_flips": []
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC10110685",
+      "pmid": "36342511",
+      "doi": "10.1007/s00262-022-03319-w",
+      "journal": "Cancer Immunology, Immunotherapy : CII",
+      "pub_date": "2022-11-07",
+      "title": "Egr2 and 3 maintain anti-tumour responses of exhausted tumour infiltrating CD8 + T cells",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "Primary XML: pseudobulk is built as one EGR2-high and one EGR2-low sample per patient (patient-paired, cells n=1 per patient x group), and the in-house mouse RNA-seq (GFP-Egr2high vs Egr2/3-/- TILs) is 3 replicates per group; neither reaches the n>=7 per-cell threshold. The exact design formula is not printed in the paper, and the data (single-cell pseudobulk with author-defined EGR2 cutoffs) were not replayed.",
+      "block_reason": null,
+      "shrinkage_type": null,
+      "deseq2_version": "1.46.0",
+      "apeglm_version": "1.28.0",
+      "limma_version": "3.62.1",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 3,
+      "crosses_n_ge_7": false,
+      "design_formula": "Human CRC pseudobulk (GSE108989): two pseudobulk samples (EGR2-high / EGR2-low) per patient, DESeq2 LRT + apeglm; mouse Egr2/3-/- TIL RNA-seq: 3 biological replicates per group",
+      "accessions_checked": [
+        "GEO GSE108989 (CRC.TCell.S11138 counts)",
+        "GSE98638",
+        "GSE99254",
+        "GSE140228"
+      ],
+      "verification_evidence": "Primary XML Methods (batch_14.xml): pseudobulk per patient from GSE108989, DESeq2 LRT, apeglm; RNA-seq \"three biological replicates, each with cells pooled from 10 mice\". Not replayed."
+    },
+    {
+      "pmcid": "PMC9465852",
+      "pmid": "36096799",
+      "doi": "10.1186/s13059-022-02759-y",
+      "journal": "Genome Biology",
+      "pub_date": "2022-09-12",
+      "title": "Comparative analyses of vertebrate CPEB proteins define two subfamilies with coordinated yet distinct functions in post-transcriptional gene regulation",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "Author code (Zenodo ripseq_code.zip) fits ~ Replicate + Group with Group = IP_CPEB1..4 / IP_NI / Input_NI, 2-4 biological replicates per group (GSE189550 series matrix), blocked by Replicate; per-cell n<=4 < 7, so Cook's replacement is never active. Contrasts are also called with cooksCutoff=FALSE.",
+      "block_reason": null,
+      "shrinkage_type": null,
+      "deseq2_version": "1.46.0",
+      "apeglm_version": "1.28.0",
+      "limma_version": "3.62.1",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 4,
+      "crosses_n_ge_7": false,
+      "design_formula": "~ Replicate + Group (RIP-seq IP vs input/NI; Zenodo ripseq_code.zip 3/4.analysis_genelevel*_deseq2.r; lfcShrink contrast with cooksCutoff=FALSE)",
+      "accessions_checked": [
+        "GEO GSE189550 (featureCounts.xlsx, series matrix)",
+        "Zenodo 10.5281/zenodo.6906871 (ripseq_code.zip)"
+      ],
+      "verification_evidence": "Primary XML: DESeq2 + lfcShrink on RIP-seq with biological replicates as adjusting variable; code read from Zenodo archive; GEO series matrix sample table inspected. Not replayed (immune by n)."
+    },
+    {
+      "pmcid": "PMC9454756",
+      "pmid": "36077675",
+      "doi": "10.3390/cancers14174138",
+      "journal": "Cancers",
+      "pub_date": "2022-08-26",
+      "title": "Insights into Early Onset Colorectal Cancer through Analysis of Normal Colon Organoids of Familial Adenomatous Polyposis Patients",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "Methods state regression adjusted for age and sex; Age is a continuous covariate so every sample has a unique design row and DESeq2 finds no replicate cell >=7: live run (13 samples, 17,771 genes tested, 387 padj<0.05) has has_replaceCounts=FALSE, n_replaced=0, 0 flips. Counterfactual unadjusted ~Risk (max cell n=7) would replace 248 genes with 4 flips and 0 sig flips; it is not the published model.",
+      "block_reason": null,
+      "shrinkage_type": null,
+      "deseq2_version": "1.46.0",
+      "apeglm_version": "1.28.0",
+      "limma_version": "3.62.1",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 1,
+      "crosses_n_ge_7": false,
+      "design_formula": "~ Sex + Age + Risk (continuous Age; 7 Healthy vs 6 FAP organoid donors)",
+      "accessions_checked": [
+        "GEO GSE207398 (counts, Pheno)"
+      ],
+      "verification_evidence": "Primary XML: DESeq2 on RSEM/tximport counts, apeglm lfcShrink for visualisation, \"accounting for age and biological sex\"; GEO GSE207398 counts + Pheno live replay via scripts/replay_PMC9454756.R.",
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC9454756.R",
+      "live_output": "verification_reports/harvested_partial_runs/A04_PMC9454756_live.json",
+      "live_metrics": {
+        "pmcid": "PMC9454756",
+        "deseq2_version": "1.46.0",
+        "apeglm_version": "1.28.0",
+        "limma_version": "3.62.1",
+        "primary": {
+          "design": "~Sex + Age + Risk",
+          "n_samples": 13,
+          "n_genes_tested": 17771,
+          "n_replaced": 0,
+          "has_replaceCounts": false,
+          "n_sig05": 387,
+          "n_total_flips": 0,
+          "n_sig_flips": 0,
+          "n_sig_delta_ge_1": 0,
+          "max_abs_delta_all": 0,
+          "max_abs_delta_sig": 0,
+          "voom_fixed": 0,
+          "wilcox_fixed": 0,
+          "top_sig_flips": {}
+        },
+        "counterfactual_unadjusted": {
+          "design": "~Risk",
+          "n_samples": 13,
+          "n_genes_tested": 18858,
+          "n_replaced": 248,
+          "has_replaceCounts": true,
+          "n_sig05": 104,
+          "n_total_flips": 4,
+          "n_sig_flips": 0,
+          "n_sig_delta_ge_1": 0,
+          "max_abs_delta_all": 2.85032204811348,
+          "max_abs_delta_sig": 0.688952678446005,
+          "voom_fixed": 0,
+          "wilcox_fixed": 0,
+          "top_sig_flips": {}
+        }
+      }
+    },
+    {
+      "pmcid": "PMC8350890",
+      "pmid": "34151532",
+      "doi": "10.15252/emmm.202114323",
+      "journal": "EMBO Molecular Medicine",
+      "pub_date": "2021-06-21",
+      "title": "Very‐low‐carbohydrate diet enhances human T‐cell immunity through immunometabolic reprogramming",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "Paired subject-blocked design (~subj + time) on GSE158407: every subj x time cell has n=1, so DESeq2 never activates replaceCounts (n_replaced=0, 0 flips in both CD4 and CD8). The unpaired counterfactual ~time (n=13-15 per arm) would replace 33 (CD4) / 14 (CD8) genes with 14 / 6 flips but 0 sig flips; and is not the published model.",
+      "block_reason": null,
+      "shrinkage_type": null,
+      "deseq2_version": "1.46.0",
+      "apeglm_version": "1.28.0",
+      "limma_version": "3.62.1",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 1,
+      "crosses_n_ge_7": false,
+      "design_formula": "~ subj + time (paired pre/post VLCD per T-cell subset: CD4 n=26 samples/13 subjects, CD8 n=30 samples/15 subjects)",
+      "accessions_checked": [
+        "GEO GSE158407 (RAW.tar)"
+      ],
+      "verification_evidence": "Primary XML: DESeq2 used for GSEA ranking at FDR<25% on paired pre/post PBMC T cells; live probe verify_PMC8350890_out.json on atrium: paired ~subj+time has_replaceCounts=false, n_replaced=0 for CD4 and CD8.",
+      "live_output": "<ARCHIVE_DIR>/verify_PMC8350890_out.json"
+    },
+    {
+      "pmcid": "PMC9599154",
+      "pmid": "36289702",
+      "doi": "10.3390/biomedicines10102440",
+      "journal": "Biomedicines",
+      "pub_date": "2022-09-29",
+      "title": "Progeria and Aging—Omics Based Comparative Analysis",
+      "classification": "REPLAYED_SIG_FLIP",
+      "immunity_reason": null,
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.46.0",
+      "apeglm_version": "1.28.0",
+      "limma_version": "3.62.1",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 7,
+      "crosses_n_ge_7": true,
+      "design_formula": "~ group (7 Nonagenarians vs 6 Healthy children, rowSums>=10)",
+      "accessions_checked": [
+        "GEO (13-sample Nonagenarian vs Child RNA-seq)"
+      ],
+      "verification_evidence": "Live replay: 113 replaced, 40 sign flips, 7 padj<0.05 sign flips (e.g. BCHE buggy +0.26 -> fixed -4.53, TECTB +0.29 -> -4.14, SLCO1C1 +0.43 -> -1.49), 16 significant |delta|>=1 (max 6.87); voom 7/7 and Wilcoxon 7/7 agree.",
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC9599154.R",
+      "live_output": "verification_reports/harvested_partial_runs/A04_PMC9599154_live.json",
+      "live_metrics": {
+        "pmcid": "PMC9599154",
+        "versions": {
+          "DESeq2": "1.46.0",
+          "apeglm": "1.28.0",
+          "limma": "3.62.1"
+        },
+        "pairwise_Nonag_vs_Child_rowSums10": {
+          "label": "pairwise_Nonag_vs_Child_rowSums10",
+          "coef": "group_Nonagenarian_vs_Child",
+          "n_samples": 13,
+          "n_numerator": 7,
+          "n_denominator": 6,
+          "n_genes_tested": 20450,
+          "n_padj_lt_05": 8144,
+          "n_deg_lfc1_buggy": 3112,
+          "n_deg_lfc1_fixed": 3124,
+          "n_replaced": 113,
+          "n_total_flips": 40,
+          "n_sig_flips": 7,
+          "n_sig_delta_ge_1": 16,
+          "max_abs_delta_sig": 6.8731,
+          "max_abs_delta_all": 6.8731,
+          "voom_fixed": 7,
+          "voom_total": 7,
+          "wilcox_fixed": 7,
+          "wilcox_total": 7,
+          "sig_flips": [
+            {
+              "gene_id": "590",
+              "symbol": "BCHE",
+              "replaced": true,
+              "baseMean": 1.56,
+              "unshrunk_lfc": -4.04903,
+              "buggy_lfc": 0.259703,
+              "fixed_lfc": -4.52901,
+              "abs_delta": 4.78871,
+              "padj": 0.0141149,
+              "voom_lfc": -1.35219,
+              "wilcox_auc": 0.2143,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "6975",
+              "symbol": "TECTB",
+              "replaced": true,
+              "baseMean": 1.35,
+              "unshrunk_lfc": -3.84356,
+              "buggy_lfc": 0.291147,
+              "fixed_lfc": -4.14347,
+              "abs_delta": 4.43462,
+              "padj": 0.0210116,
+              "voom_lfc": -1.28444,
+              "wilcox_auc": 0.2143,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "53919",
+              "symbol": "SLCO1C1",
+              "replaced": true,
+              "baseMean": 8.62,
+              "unshrunk_lfc": -2.07999,
+              "buggy_lfc": 0.434699,
+              "fixed_lfc": -1.49373,
+              "abs_delta": 1.92843,
+              "padj": 0.0162741,
+              "voom_lfc": -1.53104,
+              "wilcox_auc": 0.1905,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "5915",
+              "symbol": "RARB",
+              "replaced": true,
+              "baseMean": 20.6,
+              "unshrunk_lfc": -1.95223,
+              "buggy_lfc": 0.288669,
+              "fixed_lfc": -1.49626,
+              "abs_delta": 1.78493,
+              "padj": 0.00940072,
+              "voom_lfc": -1.79284,
+              "wilcox_auc": 0.2143,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "8651",
+              "symbol": "SOCS1",
+              "replaced": true,
+              "baseMean": 9.52,
+              "unshrunk_lfc": -1.60113,
+              "buggy_lfc": 0.0987997,
+              "fixed_lfc": -1.40885,
+              "abs_delta": 1.50765,
+              "padj": 0.000866341,
+              "voom_lfc": -1.1773,
+              "wilcox_auc": 0.1429,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "55553",
+              "symbol": "SOX6",
+              "replaced": true,
+              "baseMean": 2.25,
+              "unshrunk_lfc": -3.20283,
+              "buggy_lfc": 0.0649252,
+              "fixed_lfc": -1.3396,
+              "abs_delta": 1.40453,
+              "padj": 0.0364144,
+              "voom_lfc": -0.844246,
+              "wilcox_auc": 0.3452,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "216",
+              "symbol": "ALDH1A1",
+              "replaced": true,
+              "baseMean": 50.66,
+              "unshrunk_lfc": -2.96067,
+              "buggy_lfc": 0.14013,
+              "fixed_lfc": -1.24544,
+              "abs_delta": 1.38557,
+              "padj": 0.0323443,
+              "voom_lfc": -1.69289,
+              "wilcox_auc": 0.3214,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            }
+          ],
+          "published_gene_check": {
+            "KRT8": {
+              "gene_id": "3856",
+              "padj": 3.74221e-05,
+              "unshrunk_lfc": -2.61322,
+              "buggy_lfc": -2.36792,
+              "fixed_lfc": -2.36792,
+              "replaced": false
+            },
+            "KRT18": {
+              "gene_id": "3875",
+              "padj": 1.23477e-07,
+              "unshrunk_lfc": -3.93028,
+              "buggy_lfc": -3.69736,
+              "fixed_lfc": -3.69736,
+              "replaced": false
+            },
+            "ACKR4": {
+              "gene_id": "51554",
+              "padj": 4.88275e-07,
+              "unshrunk_lfc": 3.51312,
+              "buggy_lfc": 3.28643,
+              "fixed_lfc": 3.28643,
+              "replaced": false
+            },
+            "CCL2": {
+              "gene_id": "6347",
+              "padj": 0.0268338,
+              "unshrunk_lfc": 1.37214,
+              "buggy_lfc": 1.02306,
+              "fixed_lfc": 1.02306,
+              "replaced": false
+            },
+            "UCP2": {
+              "gene_id": "7351",
+              "padj": 0.000168255,
+              "unshrunk_lfc": -2.22067,
+              "buggy_lfc": -1.97858,
+              "fixed_lfc": -1.97858,
+              "replaced": false
+            },
+            "ADAMTS15": {
+              "gene_id": "170689",
+              "padj": 0.00218867,
+              "unshrunk_lfc": -2.33245,
+              "buggy_lfc": -1.93525,
+              "fixed_lfc": -1.93525,
+              "replaced": false
+            },
+            "WNT16": {
+              "gene_id": "51384",
+              "padj": 2.72924e-10,
+              "unshrunk_lfc": 5.33799,
+              "buggy_lfc": 5.11209,
+              "fixed_lfc": 5.11209,
+              "replaced": false
+            },
+            "IGFBP2": {
+              "gene_id": "3485",
+              "padj": 0.00187699,
+              "unshrunk_lfc": 2.65836,
+              "buggy_lfc": 2.19569,
+              "fixed_lfc": 2.19569,
+              "replaced": false
+            }
+          }
+        },
+        "pairwise_Nonag_vs_Child_gt0": {
+          "label": "pairwise_Nonag_vs_Child_gt0",
+          "coef": "group_Nonagenarian_vs_Child",
+          "n_samples": 13,
+          "n_numerator": 7,
+          "n_denominator": 6,
+          "n_genes_tested": 20768,
+          "n_padj_lt_05": 8133,
+          "n_deg_lfc1_buggy": 3104,
+          "n_deg_lfc1_fixed": 3116,
+          "n_replaced": 113,
+          "n_total_flips": 40,
+          "n_sig_flips": 7,
+          "n_sig_delta_ge_1": 16,
+          "max_abs_delta_sig": 6.8946,
+          "max_abs_delta_all": 6.8946,
+          "voom_fixed": 7,
+          "voom_total": 7,
+          "wilcox_fixed": 7,
+          "wilcox_total": 7,
+          "sig_flips": [
+            {
+              "gene_id": "590",
+              "symbol": "BCHE",
+              "replaced": true,
+              "baseMean": 1.56,
+              "unshrunk_lfc": -4.04881,
+              "buggy_lfc": 0.25664,
+              "fixed_lfc": -4.54898,
+              "abs_delta": 4.80562,
+              "padj": 0.0135324,
+              "voom_lfc": -1.10717,
+              "wilcox_auc": 0.2143,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "6975",
+              "symbol": "TECTB",
+              "replaced": true,
+              "baseMean": 1.35,
+              "unshrunk_lfc": -3.8435,
+              "buggy_lfc": 0.288143,
+              "fixed_lfc": -4.16912,
+              "abs_delta": 4.45726,
+              "padj": 0.0201707,
+              "voom_lfc": -1.05179,
+              "wilcox_auc": 0.2143,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "53919",
+              "symbol": "SLCO1C1",
+              "replaced": true,
+              "baseMean": 8.62,
+              "unshrunk_lfc": -2.0801,
+              "buggy_lfc": 0.427671,
+              "fixed_lfc": -1.49244,
+              "abs_delta": 1.92011,
+              "padj": 0.0161583,
+              "voom_lfc": -1.52966,
+              "wilcox_auc": 0.1905,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "5915",
+              "symbol": "RARB",
+              "replaced": true,
+              "baseMean": 20.6,
+              "unshrunk_lfc": -1.95241,
+              "buggy_lfc": 0.283528,
+              "fixed_lfc": -1.49415,
+              "abs_delta": 1.77767,
+              "padj": 0.00939967,
+              "voom_lfc": -1.78444,
+              "wilcox_auc": 0.2143,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "8651",
+              "symbol": "SOCS1",
+              "replaced": true,
+              "baseMean": 9.52,
+              "unshrunk_lfc": -1.60051,
+              "buggy_lfc": 0.0989476,
+              "fixed_lfc": -1.40832,
+              "abs_delta": 1.50726,
+              "padj": 0.000833772,
+              "voom_lfc": -1.17749,
+              "wilcox_auc": 0.1429,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "55553",
+              "symbol": "SOX6",
+              "replaced": true,
+              "baseMean": 2.25,
+              "unshrunk_lfc": -3.20319,
+              "buggy_lfc": 0.0634556,
+              "fixed_lfc": -1.33737,
+              "abs_delta": 1.40083,
+              "padj": 0.0361024,
+              "voom_lfc": -0.590468,
+              "wilcox_auc": 0.3452,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "216",
+              "symbol": "ALDH1A1",
+              "replaced": true,
+              "baseMean": 50.66,
+              "unshrunk_lfc": -2.96067,
+              "buggy_lfc": 0.135903,
+              "fixed_lfc": -1.16599,
+              "abs_delta": 1.30189,
+              "padj": 0.032812,
+              "voom_lfc": -1.67996,
+              "wilcox_auc": 0.3214,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            }
+          ],
+          "published_gene_check": {
+            "KRT8": {
+              "gene_id": "3856",
+              "padj": 3.77493e-05,
+              "unshrunk_lfc": -2.61321,
+              "buggy_lfc": -2.36721,
+              "fixed_lfc": -2.36721,
+              "replaced": false
+            },
+            "KRT18": {
+              "gene_id": "3875",
+              "padj": 1.28382e-07,
+              "unshrunk_lfc": -3.93029,
+              "buggy_lfc": -3.69684,
+              "fixed_lfc": -3.69684,
+              "replaced": false
+            },
+            "ACKR4": {
+              "gene_id": "51554",
+              "padj": 5.08385e-07,
+              "unshrunk_lfc": 3.51312,
+              "buggy_lfc": 3.28549,
+              "fixed_lfc": 3.28549,
+              "replaced": false
+            },
+            "CCL2": {
+              "gene_id": "6347",
+              "padj": 0.0272699,
+              "unshrunk_lfc": 1.37214,
+              "buggy_lfc": 1.01772,
+              "fixed_lfc": 1.01772,
+              "replaced": false
+            },
+            "UCP2": {
+              "gene_id": "7351",
+              "padj": 0.00016571,
+              "unshrunk_lfc": -2.22069,
+              "buggy_lfc": -1.97844,
+              "fixed_lfc": -1.97844,
+              "replaced": false
+            },
+            "ADAMTS15": {
+              "gene_id": "170689",
+              "padj": 0.00219576,
+              "unshrunk_lfc": -2.33241,
+              "buggy_lfc": -1.93395,
+              "fixed_lfc": -1.93395,
+              "replaced": false
+            },
+            "WNT16": {
+              "gene_id": "51384",
+              "padj": 2.81286e-10,
+              "unshrunk_lfc": 5.338,
+              "buggy_lfc": 5.11179,
+              "fixed_lfc": 5.11179,
+              "replaced": false
+            },
+            "IGFBP2": {
+              "gene_id": "3485",
+              "padj": 0.00190713,
+              "unshrunk_lfc": 2.65836,
+              "buggy_lfc": 2.19336,
+              "fixed_lfc": 2.19336,
+              "replaced": false
+            }
+          }
+        },
+        "threegroup_Nonag_vs_Child_rowSums10": {
+          "label": "threegroup_Nonag_vs_Child_rowSums10",
+          "coef": "group_Nonagenarian_vs_Child",
+          "n_samples": 18,
+          "n_numerator": 7,
+          "n_denominator": 6,
+          "n_genes_tested": 21199,
+          "n_padj_lt_05": 8433,
+          "n_deg_lfc1_buggy": 3158,
+          "n_deg_lfc1_fixed": 3159,
+          "n_replaced": 137,
+          "n_total_flips": 22,
+          "n_sig_flips": 2,
+          "n_sig_delta_ge_1": 2,
+          "max_abs_delta_sig": 3.2458,
+          "max_abs_delta_all": 6.9426,
+          "voom_fixed": 2,
+          "voom_total": 2,
+          "wilcox_fixed": 2,
+          "wilcox_total": 2,
+          "sig_flips": [
+            {
+              "gene_id": "8651",
+              "symbol": "SOCS1",
+              "replaced": true,
+              "baseMean": 10.46,
+              "unshrunk_lfc": -1.69473,
+              "buggy_lfc": 0.0564815,
+              "fixed_lfc": -1.38003,
+              "abs_delta": 1.43651,
+              "padj": 0.00598081,
+              "voom_lfc": -1.18872,
+              "wilcox_auc": 0.1429,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "6975",
+              "symbol": "TECTB",
+              "replaced": true,
+              "baseMean": 1.37,
+              "unshrunk_lfc": -3.83991,
+              "buggy_lfc": 0.215749,
+              "fixed_lfc": -0.536677,
+              "abs_delta": 0.752426,
+              "padj": 0.0392419,
+              "voom_lfc": -1.26926,
+              "wilcox_auc": 0.2143,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            }
+          ],
+          "published_gene_check": {
+            "KRT8": {
+              "gene_id": "3856",
+              "padj": 0.000729885,
+              "unshrunk_lfc": -2.61033,
+              "buggy_lfc": -2.23532,
+              "fixed_lfc": -2.23532,
+              "replaced": false
+            },
+            "KRT18": {
+              "gene_id": "3875",
+              "padj": 3.98907e-06,
+              "unshrunk_lfc": -3.92573,
+              "buggy_lfc": -3.61375,
+              "fixed_lfc": -3.61375,
+              "replaced": false
+            },
+            "ACKR4": {
+              "gene_id": "51554",
+              "padj": 5.38375e-08,
+              "unshrunk_lfc": 3.51933,
+              "buggy_lfc": 3.32696,
+              "fixed_lfc": 3.32696,
+              "replaced": false
+            },
+            "CCL2": {
+              "gene_id": "6347",
+              "padj": 0.0254804,
+              "unshrunk_lfc": 1.38219,
+              "buggy_lfc": 1.02752,
+              "fixed_lfc": 1.02752,
+              "replaced": false
+            },
+            "UCP2": {
+              "gene_id": "7351",
+              "padj": 0.00135787,
+              "unshrunk_lfc": -2.21247,
+              "buggy_lfc": -1.87308,
+              "fixed_lfc": -1.87308,
+              "replaced": false
+            },
+            "ADAMTS15": {
+              "gene_id": "170689",
+              "padj": 0.00140446,
+              "unshrunk_lfc": -2.32129,
+              "buggy_lfc": -1.95853,
+              "fixed_lfc": -1.95853,
+              "replaced": false
+            },
+            "WNT16": {
+              "gene_id": "51384",
+              "padj": 1.28326e-08,
+              "unshrunk_lfc": 5.34295,
+              "buggy_lfc": 5.06037,
+              "fixed_lfc": 5.06037,
+              "replaced": false
+            },
+            "IGFBP2": {
+              "gene_id": "3485",
+              "padj": 0.00266172,
+              "unshrunk_lfc": 2.67062,
+              "buggy_lfc": 2.15807,
+              "fixed_lfc": 2.15807,
+              "replaced": false
+            }
+          }
+        }
+      },
+      "sig_flip_summary": {
+        "primary_contrast": "pairwise_Nonag_vs_Child_rowSums10",
+        "n_genes_tested": 20450,
+        "n_replaced": 113,
+        "n_total_flips": 40,
+        "n_sig_flips": 7,
+        "n_sig_delta_ge_1": 16,
+        "max_abs_delta_sig": 6.8731,
+        "voom_fixed": 7,
+        "voom_total": 7,
+        "wilcox_fixed": 7,
+        "wilcox_total": 7,
+        "top_sig_flips": [
+          {
+            "gene_id": "590",
+            "symbol": "BCHE",
+            "replaced": true,
+            "baseMean": 1.56,
+            "unshrunk_lfc": -4.04903,
+            "buggy_lfc": 0.259703,
+            "fixed_lfc": -4.52901,
+            "abs_delta": 4.78871,
+            "padj": 0.0141149,
+            "voom_lfc": -1.35219,
+            "wilcox_auc": 0.2143,
+            "voom_agrees_fixed": true,
+            "wilcox_agrees_fixed": true
+          },
+          {
+            "gene_id": "6975",
+            "symbol": "TECTB",
+            "replaced": true,
+            "baseMean": 1.35,
+            "unshrunk_lfc": -3.84356,
+            "buggy_lfc": 0.291147,
+            "fixed_lfc": -4.14347,
+            "abs_delta": 4.43462,
+            "padj": 0.0210116,
+            "voom_lfc": -1.28444,
+            "wilcox_auc": 0.2143,
+            "voom_agrees_fixed": true,
+            "wilcox_agrees_fixed": true
+          },
+          {
+            "gene_id": "53919",
+            "symbol": "SLCO1C1",
+            "replaced": true,
+            "baseMean": 8.62,
+            "unshrunk_lfc": -2.07999,
+            "buggy_lfc": 0.434699,
+            "fixed_lfc": -1.49373,
+            "abs_delta": 1.92843,
+            "padj": 0.0162741,
+            "voom_lfc": -1.53104,
+            "wilcox_auc": 0.1905,
+            "voom_agrees_fixed": true,
+            "wilcox_agrees_fixed": true
+          },
+          {
+            "gene_id": "5915",
+            "symbol": "RARB",
+            "replaced": true,
+            "baseMean": 20.6,
+            "unshrunk_lfc": -1.95223,
+            "buggy_lfc": 0.288669,
+            "fixed_lfc": -1.49626,
+            "abs_delta": 1.78493,
+            "padj": 0.00940072,
+            "voom_lfc": -1.79284,
+            "wilcox_auc": 0.2143,
+            "voom_agrees_fixed": true,
+            "wilcox_agrees_fixed": true
+          },
+          {
+            "gene_id": "8651",
+            "symbol": "SOCS1",
+            "replaced": true,
+            "baseMean": 9.52,
+            "unshrunk_lfc": -1.60113,
+            "buggy_lfc": 0.0987997,
+            "fixed_lfc": -1.40885,
+            "abs_delta": 1.50765,
+            "padj": 0.000866341,
+            "voom_lfc": -1.1773,
+            "wilcox_auc": 0.1429,
+            "voom_agrees_fixed": true,
+            "wilcox_agrees_fixed": true
+          },
+          {
+            "gene_id": "55553",
+            "symbol": "SOX6",
+            "replaced": true,
+            "baseMean": 2.25,
+            "unshrunk_lfc": -3.20283,
+            "buggy_lfc": 0.0649252,
+            "fixed_lfc": -1.3396,
+            "abs_delta": 1.40453,
+            "padj": 0.0364144,
+            "voom_lfc": -0.844246,
+            "wilcox_auc": 0.3452,
+            "voom_agrees_fixed": true,
+            "wilcox_agrees_fixed": true
+          },
+          {
+            "gene_id": "216",
+            "symbol": "ALDH1A1",
+            "replaced": true,
+            "baseMean": 50.66,
+            "unshrunk_lfc": -2.96067,
+            "buggy_lfc": 0.14013,
+            "fixed_lfc": -1.24544,
+            "abs_delta": 1.38557,
+            "padj": 0.0323443,
+            "voom_lfc": -1.69289,
+            "wilcox_auc": 0.3214,
+            "voom_agrees_fixed": true,
+            "wilcox_agrees_fixed": true
+          }
+        ]
+      },
+      "sensitivity_contrasts": [
+        {
+          "primary_contrast": "pairwise_Nonag_vs_Child_gt0",
+          "n_genes_tested": 20768,
+          "n_replaced": 113,
+          "n_total_flips": 40,
+          "n_sig_flips": 7,
+          "n_sig_delta_ge_1": 16,
+          "max_abs_delta_sig": 6.8946,
+          "voom_fixed": 7,
+          "voom_total": 7,
+          "wilcox_fixed": 7,
+          "wilcox_total": 7,
+          "top_sig_flips": [
+            {
+              "gene_id": "590",
+              "symbol": "BCHE",
+              "replaced": true,
+              "baseMean": 1.56,
+              "unshrunk_lfc": -4.04881,
+              "buggy_lfc": 0.25664,
+              "fixed_lfc": -4.54898,
+              "abs_delta": 4.80562,
+              "padj": 0.0135324,
+              "voom_lfc": -1.10717,
+              "wilcox_auc": 0.2143,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "6975",
+              "symbol": "TECTB",
+              "replaced": true,
+              "baseMean": 1.35,
+              "unshrunk_lfc": -3.8435,
+              "buggy_lfc": 0.288143,
+              "fixed_lfc": -4.16912,
+              "abs_delta": 4.45726,
+              "padj": 0.0201707,
+              "voom_lfc": -1.05179,
+              "wilcox_auc": 0.2143,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "53919",
+              "symbol": "SLCO1C1",
+              "replaced": true,
+              "baseMean": 8.62,
+              "unshrunk_lfc": -2.0801,
+              "buggy_lfc": 0.427671,
+              "fixed_lfc": -1.49244,
+              "abs_delta": 1.92011,
+              "padj": 0.0161583,
+              "voom_lfc": -1.52966,
+              "wilcox_auc": 0.1905,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "5915",
+              "symbol": "RARB",
+              "replaced": true,
+              "baseMean": 20.6,
+              "unshrunk_lfc": -1.95241,
+              "buggy_lfc": 0.283528,
+              "fixed_lfc": -1.49415,
+              "abs_delta": 1.77767,
+              "padj": 0.00939967,
+              "voom_lfc": -1.78444,
+              "wilcox_auc": 0.2143,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "8651",
+              "symbol": "SOCS1",
+              "replaced": true,
+              "baseMean": 9.52,
+              "unshrunk_lfc": -1.60051,
+              "buggy_lfc": 0.0989476,
+              "fixed_lfc": -1.40832,
+              "abs_delta": 1.50726,
+              "padj": 0.000833772,
+              "voom_lfc": -1.17749,
+              "wilcox_auc": 0.1429,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "55553",
+              "symbol": "SOX6",
+              "replaced": true,
+              "baseMean": 2.25,
+              "unshrunk_lfc": -3.20319,
+              "buggy_lfc": 0.0634556,
+              "fixed_lfc": -1.33737,
+              "abs_delta": 1.40083,
+              "padj": 0.0361024,
+              "voom_lfc": -0.590468,
+              "wilcox_auc": 0.3452,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "216",
+              "symbol": "ALDH1A1",
+              "replaced": true,
+              "baseMean": 50.66,
+              "unshrunk_lfc": -2.96067,
+              "buggy_lfc": 0.135903,
+              "fixed_lfc": -1.16599,
+              "abs_delta": 1.30189,
+              "padj": 0.032812,
+              "voom_lfc": -1.67996,
+              "wilcox_auc": 0.3214,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            }
+          ]
+        },
+        {
+          "primary_contrast": "threegroup_Nonag_vs_Child_rowSums10",
+          "n_genes_tested": 21199,
+          "n_replaced": 137,
+          "n_total_flips": 22,
+          "n_sig_flips": 2,
+          "n_sig_delta_ge_1": 2,
+          "max_abs_delta_sig": 3.2458,
+          "voom_fixed": 2,
+          "voom_total": 2,
+          "wilcox_fixed": 2,
+          "wilcox_total": 2,
+          "top_sig_flips": [
+            {
+              "gene_id": "8651",
+              "symbol": "SOCS1",
+              "replaced": true,
+              "baseMean": 10.46,
+              "unshrunk_lfc": -1.69473,
+              "buggy_lfc": 0.0564815,
+              "fixed_lfc": -1.38003,
+              "abs_delta": 1.43651,
+              "padj": 0.00598081,
+              "voom_lfc": -1.18872,
+              "wilcox_auc": 0.1429,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene_id": "6975",
+              "symbol": "TECTB",
+              "replaced": true,
+              "baseMean": 1.37,
+              "unshrunk_lfc": -3.83991,
+              "buggy_lfc": 0.215749,
+              "fixed_lfc": -0.536677,
+              "abs_delta": 0.752426,
+              "padj": 0.0392419,
+              "voom_lfc": -1.26926,
+              "wilcox_auc": 0.2143,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC9434142",
+      "pmid": "35861391",
+      "doi": "10.1093/g3journal/jkac175",
+      "journal": "G3: Genes|Genomes|Genetics",
+      "pub_date": "2022-07-21",
+      "title": "Transcriptomic analysis of deceptively pollinated Arum maculatum (Araceae) reveals association between terpene synthase expression in floral trap chamber and species-specific pollinator attraction",
+      "classification": "REPLAYED_SHIFT_ONLY",
+      "immunity_reason": null,
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.46.0",
+      "apeglm_version": "1.28.0",
+      "limma_version": "3.62.1",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 7,
+      "crosses_n_ge_7": true,
+      "design_formula": "~ REGION (male floret anthesis: North n=7, South n=4 vs Gavre_FR n=5; verbatim Objective 3)",
+      "accessions_checked": [
+        "Transcriptome tximport inputs (Trinity assembly)"
+      ],
+      "verification_evidence": "Replay of verbatim Objective 3: 416 transcripts replaced; North vs Gavre_FR 136 flips / 0 sig flips; South vs Gavre_FR 7 flips / 0 sig flips (2 significant |delta|>=1 up to 10.09, no sign change). Published DEG lists reproduced (87/87 up, 10/10 down for North; 327/327 up for South).",
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC9434142.R",
+      "live_output": "verification_reports/harvested_partial_runs/A04_PMC9434142_live.json",
+      "live_metrics": {
+        "pmcid": "PMC9434142",
+        "prefiltered_transcripts": 49779,
+        "versions": {
+          "DESeq2": "1.46.0",
+          "apeglm": "1.28.0",
+          "limma": "3.62.1"
+        },
+        "REGION_North_vs_Gavre_FR": {
+          "coef": "REGION_North_vs_Gavre_FR",
+          "n_numerator": 7,
+          "n_denominator": 5,
+          "n_genes_tested": 48500,
+          "n_padj_lt_05": 200,
+          "n_replaced": 416,
+          "n_total_flips": 136,
+          "n_sig_flips": 0,
+          "n_sig_delta_ge_1": 0,
+          "max_abs_delta_sig": 0,
+          "max_abs_delta_all": 8.0756,
+          "voom_fixed": 0,
+          "voom_total": 0,
+          "wilcox_fixed": 0,
+          "wilcox_total": 0,
+          "published_up_n": 87,
+          "published_up_overlap": 87,
+          "published_dn_n": 10,
+          "published_dn_overlap": 10,
+          "max_abs_lfc_diff_vs_published_up": 0.01134,
+          "top_sig_shifts": []
+        },
+        "REGION_South_vs_Gavre_FR": {
+          "coef": "REGION_South_vs_Gavre_FR",
+          "n_numerator": 4,
+          "n_denominator": 5,
+          "n_genes_tested": 49441,
+          "n_padj_lt_05": 1541,
+          "n_replaced": 416,
+          "n_total_flips": 7,
+          "n_sig_flips": 0,
+          "n_sig_delta_ge_1": 2,
+          "max_abs_delta_sig": 10.0876,
+          "max_abs_delta_all": 10.0876,
+          "voom_fixed": 0,
+          "voom_total": 0,
+          "wilcox_fixed": 0,
+          "wilcox_total": 0,
+          "published_up_n": 327,
+          "published_up_overlap": 327,
+          "published_dn_n": 175,
+          "published_dn_overlap": 164,
+          "max_abs_lfc_diff_vs_published_up": 0.00652,
+          "top_sig_shifts": [
+            {
+              "transcript": "TRINITY_DN13214_c1_g1_i40",
+              "replaced": true,
+              "baseMean": 39.02,
+              "unshrunk_lfc": -8.84864,
+              "buggy_lfc": -3.73957e-06,
+              "fixed_lfc": -10.0876,
+              "abs_delta": 10.0876,
+              "padj": 1.49156e-08,
+              "voom_lfc": -6.54702,
+              "wilcox_auc": 0,
+              "in_published_up": false,
+              "in_published_dn": false
+            },
+            {
+              "transcript": "TRINITY_DN6545_c0_g1_i21",
+              "replaced": true,
+              "baseMean": 11.14,
+              "unshrunk_lfc": 4.24149,
+              "buggy_lfc": 2.39273e-06,
+              "fixed_lfc": 3.38798,
+              "abs_delta": 3.38798,
+              "padj": 0.0206608,
+              "voom_lfc": 4.25267,
+              "wilcox_auc": 1,
+              "in_published_up": false,
+              "in_published_dn": false
+            }
+          ]
+        }
+      },
+      "sig_flip_summary": {
+        "primary_contrast": "REGION_South_vs_Gavre_FR",
+        "n_genes_tested": 49441,
+        "n_replaced": 416,
+        "n_total_flips": 7,
+        "n_sig_flips": 0,
+        "n_sig_delta_ge_1": 2,
+        "max_abs_delta_sig": 10.0876,
+        "voom_fixed": 0,
+        "voom_total": 0,
+        "wilcox_fixed": 0,
+        "wilcox_total": 0,
+        "top_sig_flips": []
+      },
+      "sensitivity_contrasts": [
+        {
+          "primary_contrast": "REGION_North_vs_Gavre_FR",
+          "n_genes_tested": 48500,
+          "n_replaced": 416,
+          "n_total_flips": 136,
+          "n_sig_flips": 0,
+          "n_sig_delta_ge_1": 0,
+          "max_abs_delta_sig": 0.0,
+          "voom_fixed": 0,
+          "voom_total": 0,
+          "wilcox_fixed": 0,
+          "wilcox_total": 0,
+          "top_sig_flips": []
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC9305067",
+      "pmid": "35873477",
+      "doi": "10.3389/fgene.2022.919188",
+      "journal": "Frontiers in Genetics",
+      "pub_date": "2022-07-08",
+      "title": "The Classification and Prediction of Ferroptosis-Related Genes in ALS: A Pilot Study",
+      "classification": "REPLAYED_SIG_FLIP",
+      "immunity_reason": null,
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.46.0",
+      "apeglm_version": "1.28.0",
+      "limma_version": "3.62.1",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 522,
+      "crosses_n_ge_7": true,
+      "design_formula": "~ group (GSE153960 GPL24676 ALS n=522 vs non-neurological controls n=190)",
+      "accessions_checked": [
+        "GEO GSE153960 (GPL24676)"
+      ],
+      "verification_evidence": "Live replay of 712 samples: 461 genes replaced, 115 sign flips, 5 padj<0.05 sign flips (LBP buggy -0.37 -> +0.83, ENSG00000274267, H3C8, KIF20A, GABRA6), 9 significant |delta|>=1 (max 3.22); voom 4/5 and Wilcoxon 4/5 agree. type=\"normal\" gives the same picture (114 flips, 5 sig flips). All 21 published FRGs are non-replaced and unaffected.",
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC9305067.R",
+      "live_output": "verification_reports/harvested_partial_runs/A04_PMC9305067_live.json",
+      "live_metrics": {
+        "pmcid": "PMC9305067",
+        "cohort": "GSE153960_GPL24676_ALS_vs_NonNeuroControl",
+        "versions": {
+          "DESeq2": "1.46.0",
+          "apeglm": "1.28.0",
+          "limma": "3.62.1"
+        },
+        "apeglm": {
+          "shrinkage_type": "apeglm",
+          "n_samples": 712,
+          "n_als": 522,
+          "n_control": 190,
+          "n_genes_tested": 31100,
+          "n_padj_lt_05": 19557,
+          "n_deg_lfc05_buggy": 5357,
+          "n_deg_lfc05_fixed": 5363,
+          "n_replaced": 461,
+          "n_total_flips": 115,
+          "n_sig_flips": 5,
+          "n_sig_delta_ge_1": 9,
+          "max_abs_delta_sig": 3.2202,
+          "max_abs_delta_all": 4.6675,
+          "voom_fixed": 4,
+          "voom_total": 5,
+          "wilcox_fixed": 4,
+          "wilcox_total": 5,
+          "pub21_frgs_padj05": 21,
+          "pub21_frgs_padj05_lfc05": 21,
+          "top_sig_flips": [
+            {
+              "gene": "ENSG00000129988",
+              "symbol": "LBP",
+              "replaced": true,
+              "baseMean": 0.83,
+              "unshrunk_lfc": 1.00248,
+              "buggy_lfc": -0.370328,
+              "fixed_lfc": 0.828354,
+              "abs_delta": 1.19868,
+              "padj": 0.00527448,
+              "voom_lfc": 0.362409,
+              "wilcox_auc": 0.5681,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene": "ENSG00000274267",
+              "symbol": null,
+              "replaced": true,
+              "baseMean": 9.41,
+              "unshrunk_lfc": 0.413187,
+              "buggy_lfc": -0.463615,
+              "fixed_lfc": 0.339807,
+              "abs_delta": 0.803422,
+              "padj": 0.0199934,
+              "voom_lfc": 0.312743,
+              "wilcox_auc": 0.5481,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene": "ENSG00000273983",
+              "symbol": "H3C8",
+              "replaced": true,
+              "baseMean": 7.38,
+              "unshrunk_lfc": 0.513444,
+              "buggy_lfc": -0.300679,
+              "fixed_lfc": 0.414955,
+              "abs_delta": 0.715634,
+              "padj": 0.0122764,
+              "voom_lfc": 0.397045,
+              "wilcox_auc": 0.5533,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene": "ENSG00000112984",
+              "symbol": "KIF20A",
+              "replaced": true,
+              "baseMean": 3.24,
+              "unshrunk_lfc": 0.446292,
+              "buggy_lfc": -0.255282,
+              "fixed_lfc": 0.337891,
+              "abs_delta": 0.593173,
+              "padj": 0.0397562,
+              "voom_lfc": 0.366843,
+              "wilcox_auc": 0.5651,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene": "ENSG00000145863",
+              "symbol": "GABRA6",
+              "replaced": true,
+              "baseMean": 244.2,
+              "unshrunk_lfc": 0.741297,
+              "buggy_lfc": -0.0482186,
+              "fixed_lfc": 0.413091,
+              "abs_delta": 0.46131,
+              "padj": 0.0463513,
+              "voom_lfc": -0.238479,
+              "wilcox_auc": 0.4824,
+              "voom_agrees_fixed": false,
+              "wilcox_agrees_fixed": false
+            }
+          ],
+          "published_frg_check": {
+            "NR4A1": {
+              "ensembl": "ENSG00000123358",
+              "padj": 3.23637e-07,
+              "unshrunk_lfc": -0.594936,
+              "buggy_lfc": -0.563856,
+              "fixed_lfc": -0.563856,
+              "replaced": false
+            },
+            "CYBB": {
+              "ensembl": "ENSG00000165168",
+              "padj": 4.46713e-15,
+              "unshrunk_lfc": 0.973017,
+              "buggy_lfc": 0.947578,
+              "fixed_lfc": 0.947578,
+              "replaced": false
+            },
+            "DRD4": {
+              "ensembl": "ENSG00000069696",
+              "padj": 7.94538e-11,
+              "unshrunk_lfc": -0.596658,
+              "buggy_lfc": -0.577321,
+              "fixed_lfc": -0.577321,
+              "replaced": false
+            },
+            "SETD1B": {
+              "ensembl": "ENSG00000139718",
+              "padj": 7.43189e-36,
+              "unshrunk_lfc": -0.591006,
+              "buggy_lfc": -0.585542,
+              "fixed_lfc": -0.585542,
+              "replaced": false
+            },
+            "LAMP2": {
+              "ensembl": "ENSG00000005893",
+              "padj": 1.81962e-13,
+              "unshrunk_lfc": 0.523591,
+              "buggy_lfc": 0.51209,
+              "fixed_lfc": 0.51209,
+              "replaced": false
+            },
+            "ACSL4": {
+              "ensembl": "ENSG00000068366",
+              "padj": 7.52814e-25,
+              "unshrunk_lfc": 0.532192,
+              "buggy_lfc": 0.525404,
+              "fixed_lfc": 0.525404,
+              "replaced": false
+            },
+            "MYB": {
+              "ensembl": "ENSG00000118513",
+              "padj": 7.79346e-05,
+              "unshrunk_lfc": -0.588627,
+              "buggy_lfc": -0.538909,
+              "fixed_lfc": -0.538909,
+              "replaced": false
+            },
+            "PROM2": {
+              "ensembl": "ENSG00000155066",
+              "padj": 1.37728e-25,
+              "unshrunk_lfc": -0.718267,
+              "buggy_lfc": -0.70827,
+              "fixed_lfc": -0.70827,
+              "replaced": false
+            },
+            "CHMP5": {
+              "ensembl": "ENSG00000086065",
+              "padj": 6.27009e-41,
+              "unshrunk_lfc": 0.550311,
+              "buggy_lfc": 0.546376,
+              "fixed_lfc": 0.546376,
+              "replaced": false
+            },
+            "ULK1": {
+              "ensembl": "ENSG00000177169",
+              "padj": 1.26394e-12,
+              "unshrunk_lfc": -0.523571,
+              "buggy_lfc": -0.510207,
+              "fixed_lfc": -0.510207,
+              "replaced": false
+            },
+            "AKR1C2": {
+              "ensembl": "ENSG00000151632",
+              "padj": 1.87623e-22,
+              "unshrunk_lfc": 0.795867,
+              "buggy_lfc": 0.784119,
+              "fixed_lfc": 0.784119,
+              "replaced": false
+            },
+            "TGFBR1": {
+              "ensembl": "ENSG00000106799",
+              "padj": 3.33857e-18,
+              "unshrunk_lfc": 0.739072,
+              "buggy_lfc": 0.724217,
+              "fixed_lfc": 0.724217,
+              "replaced": false
+            },
+            "TMBIM4": {
+              "ensembl": "ENSG00000155957",
+              "padj": 2.87647e-18,
+              "unshrunk_lfc": 0.521159,
+              "buggy_lfc": 0.512586,
+              "fixed_lfc": 0.512586,
+              "replaced": false
+            },
+            "MLLT1": {
+              "ensembl": "ENSG00000130382",
+              "padj": 5.7036e-38,
+              "unshrunk_lfc": -0.617354,
+              "buggy_lfc": -0.6118,
+              "fixed_lfc": -0.6118,
+              "replaced": false
+            },
+            "PSAT1": {
+              "ensembl": "ENSG00000135069",
+              "padj": 5.85221e-21,
+              "unshrunk_lfc": 0.600457,
+              "buggy_lfc": 0.59304,
+              "fixed_lfc": 0.59304,
+              "replaced": false
+            },
+            "HIF1A": {
+              "ensembl": "ENSG00000100644",
+              "padj": 3.10789e-24,
+              "unshrunk_lfc": 0.616171,
+              "buggy_lfc": 0.607899,
+              "fixed_lfc": 0.607899,
+              "replaced": false
+            },
+            "LINC00336": {
+              "ensembl": "ENSG00000197251",
+              "padj": 1.0578e-09,
+              "unshrunk_lfc": -0.927899,
+              "buggy_lfc": -0.88701,
+              "fixed_lfc": -0.88701,
+              "replaced": false
+            },
+            "AMN": {
+              "ensembl": "ENSG00000166126",
+              "padj": 6.44816e-21,
+              "unshrunk_lfc": -0.901901,
+              "buggy_lfc": -0.88502,
+              "fixed_lfc": -0.88502,
+              "replaced": false
+            },
+            "SLC38A1": {
+              "ensembl": "ENSG00000111371",
+              "padj": 1.8729e-24,
+              "unshrunk_lfc": 0.638714,
+              "buggy_lfc": 0.633935,
+              "fixed_lfc": 0.633935,
+              "replaced": false
+            },
+            "CISD1": {
+              "ensembl": "ENSG00000122873",
+              "padj": 9.21669e-14,
+              "unshrunk_lfc": 0.552587,
+              "buggy_lfc": 0.539806,
+              "fixed_lfc": 0.539806,
+              "replaced": false
+            },
+            "GABARAPL2": {
+              "ensembl": "ENSG00000034713",
+              "padj": 1.67302e-37,
+              "unshrunk_lfc": 0.509851,
+              "buggy_lfc": 0.506169,
+              "fixed_lfc": 0.506169,
+              "replaced": false
+            }
+          }
+        },
+        "normal": {
+          "shrinkage_type": "normal",
+          "n_samples": 712,
+          "n_als": 522,
+          "n_control": 190,
+          "n_genes_tested": 31100,
+          "n_padj_lt_05": 19557,
+          "n_deg_lfc05_buggy": 4877,
+          "n_deg_lfc05_fixed": 4878,
+          "n_replaced": 461,
+          "n_total_flips": 114,
+          "n_sig_flips": 5,
+          "n_sig_delta_ge_1": 4,
+          "max_abs_delta_sig": 2.8691,
+          "max_abs_delta_all": 2.8691,
+          "voom_fixed": 4,
+          "voom_total": 5,
+          "wilcox_fixed": 4,
+          "wilcox_total": 5,
+          "pub21_frgs_padj05": 21,
+          "pub21_frgs_padj05_lfc05": 21,
+          "top_sig_flips": [
+            {
+              "gene": "ENSG00000129988",
+              "symbol": "LBP",
+              "replaced": true,
+              "baseMean": 0.83,
+              "unshrunk_lfc": 1.00248,
+              "buggy_lfc": -0.382376,
+              "fixed_lfc": 0.562509,
+              "abs_delta": 0.944885,
+              "padj": 0.00527448,
+              "voom_lfc": 0.362409,
+              "wilcox_auc": 0.5681,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene": "ENSG00000274267",
+              "symbol": null,
+              "replaced": true,
+              "baseMean": 9.41,
+              "unshrunk_lfc": 0.413187,
+              "buggy_lfc": -0.452914,
+              "fixed_lfc": 0.349117,
+              "abs_delta": 0.80203,
+              "padj": 0.0199934,
+              "voom_lfc": 0.312743,
+              "wilcox_auc": 0.5481,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene": "ENSG00000273983",
+              "symbol": "H3C8",
+              "replaced": true,
+              "baseMean": 7.38,
+              "unshrunk_lfc": 0.513444,
+              "buggy_lfc": -0.31784,
+              "fixed_lfc": 0.411434,
+              "abs_delta": 0.729274,
+              "padj": 0.0122764,
+              "voom_lfc": 0.397045,
+              "wilcox_auc": 0.5533,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene": "ENSG00000112984",
+              "symbol": "KIF20A",
+              "replaced": true,
+              "baseMean": 3.24,
+              "unshrunk_lfc": 0.446292,
+              "buggy_lfc": -0.279459,
+              "fixed_lfc": 0.351152,
+              "abs_delta": 0.630611,
+              "padj": 0.0397562,
+              "voom_lfc": 0.366843,
+              "wilcox_auc": 0.5651,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene": "ENSG00000145863",
+              "symbol": "GABRA6",
+              "replaced": true,
+              "baseMean": 244.2,
+              "unshrunk_lfc": 0.741297,
+              "buggy_lfc": -0.0788783,
+              "fixed_lfc": 0.405269,
+              "abs_delta": 0.484147,
+              "padj": 0.0463513,
+              "voom_lfc": -0.238479,
+              "wilcox_auc": 0.4824,
+              "voom_agrees_fixed": false,
+              "wilcox_agrees_fixed": false
+            }
+          ],
+          "published_frg_check": {
+            "NR4A1": {
+              "ensembl": "ENSG00000123358",
+              "padj": 3.23637e-07,
+              "unshrunk_lfc": -0.594936,
+              "buggy_lfc": -0.548918,
+              "fixed_lfc": -0.548918,
+              "replaced": false
+            },
+            "CYBB": {
+              "ensembl": "ENSG00000165168",
+              "padj": 4.46713e-15,
+              "unshrunk_lfc": 0.973017,
+              "buggy_lfc": 0.884799,
+              "fixed_lfc": 0.884799,
+              "replaced": false
+            },
+            "DRD4": {
+              "ensembl": "ENSG00000069696",
+              "padj": 7.94538e-11,
+              "unshrunk_lfc": -0.596658,
+              "buggy_lfc": -0.566619,
+              "fixed_lfc": -0.566619,
+              "replaced": false
+            },
+            "SETD1B": {
+              "ensembl": "ENSG00000139718",
+              "padj": 7.43189e-36,
+              "unshrunk_lfc": -0.591006,
+              "buggy_lfc": -0.582666,
+              "fixed_lfc": -0.582666,
+              "replaced": false
+            },
+            "LAMP2": {
+              "ensembl": "ENSG00000005893",
+              "padj": 1.81962e-13,
+              "unshrunk_lfc": 0.523591,
+              "buggy_lfc": 0.507215,
+              "fixed_lfc": 0.507215,
+              "replaced": false
+            },
+            "ACSL4": {
+              "ensembl": "ENSG00000068366",
+              "padj": 7.52814e-25,
+              "unshrunk_lfc": 0.532192,
+              "buggy_lfc": 0.523188,
+              "fixed_lfc": 0.523188,
+              "replaced": false
+            },
+            "MYB": {
+              "ensembl": "ENSG00000118513",
+              "padj": 7.79346e-05,
+              "unshrunk_lfc": -0.588627,
+              "buggy_lfc": -0.519671,
+              "fixed_lfc": -0.519671,
+              "replaced": false
+            },
+            "PROM2": {
+              "ensembl": "ENSG00000155066",
+              "padj": 1.37728e-25,
+              "unshrunk_lfc": -0.718267,
+              "buggy_lfc": -0.697173,
+              "fixed_lfc": -0.697173,
+              "replaced": false
+            },
+            "CHMP5": {
+              "ensembl": "ENSG00000086065",
+              "padj": 6.27009e-41,
+              "unshrunk_lfc": 0.550311,
+              "buggy_lfc": 0.544438,
+              "fixed_lfc": 0.544438,
+              "replaced": false
+            },
+            "ULK1": {
+              "ensembl": "ENSG00000177169",
+              "padj": 1.26394e-12,
+              "unshrunk_lfc": -0.523571,
+              "buggy_lfc": -0.506123,
+              "fixed_lfc": -0.506123,
+              "replaced": false
+            },
+            "AKR1C2": {
+              "ensembl": "ENSG00000151632",
+              "padj": 1.87623e-22,
+              "unshrunk_lfc": 0.795867,
+              "buggy_lfc": 0.76305,
+              "fixed_lfc": 0.76305,
+              "replaced": false
+            },
+            "TGFBR1": {
+              "ensembl": "ENSG00000106799",
+              "padj": 3.33857e-18,
+              "unshrunk_lfc": 0.739072,
+              "buggy_lfc": 0.706241,
+              "fixed_lfc": 0.706241,
+              "replaced": false
+            },
+            "TMBIM4": {
+              "ensembl": "ENSG00000155957",
+              "padj": 2.87647e-18,
+              "unshrunk_lfc": 0.521159,
+              "buggy_lfc": 0.509472,
+              "fixed_lfc": 0.509472,
+              "replaced": false
+            },
+            "MLLT1": {
+              "ensembl": "ENSG00000130382",
+              "padj": 5.7036e-38,
+              "unshrunk_lfc": -0.617354,
+              "buggy_lfc": -0.608427,
+              "fixed_lfc": -0.608427,
+              "replaced": false
+            },
+            "PSAT1": {
+              "ensembl": "ENSG00000135069",
+              "padj": 5.85221e-21,
+              "unshrunk_lfc": 0.600457,
+              "buggy_lfc": 0.585071,
+              "fixed_lfc": 0.585071,
+              "replaced": false
+            },
+            "HIF1A": {
+              "ensembl": "ENSG00000100644",
+              "padj": 3.10789e-24,
+              "unshrunk_lfc": 0.616171,
+              "buggy_lfc": 0.601895,
+              "fixed_lfc": 0.601895,
+              "replaced": false
+            },
+            "LINC00336": {
+              "ensembl": "ENSG00000197251",
+              "padj": 1.0578e-09,
+              "unshrunk_lfc": -0.927899,
+              "buggy_lfc": -0.811418,
+              "fixed_lfc": -0.811418,
+              "replaced": false
+            },
+            "AMN": {
+              "ensembl": "ENSG00000166126",
+              "padj": 6.44816e-21,
+              "unshrunk_lfc": -0.901901,
+              "buggy_lfc": -0.851502,
+              "fixed_lfc": -0.851502,
+              "replaced": false
+            },
+            "SLC38A1": {
+              "ensembl": "ENSG00000111371",
+              "padj": 1.8729e-24,
+              "unshrunk_lfc": 0.638714,
+              "buggy_lfc": 0.622986,
+              "fixed_lfc": 0.622986,
+              "replaced": false
+            },
+            "CISD1": {
+              "ensembl": "ENSG00000122873",
+              "padj": 9.21669e-14,
+              "unshrunk_lfc": 0.552587,
+              "buggy_lfc": 0.533841,
+              "fixed_lfc": 0.533841,
+              "replaced": false
+            },
+            "GABARAPL2": {
+              "ensembl": "ENSG00000034713",
+              "padj": 1.67302e-37,
+              "unshrunk_lfc": 0.509851,
+              "buggy_lfc": 0.504722,
+              "fixed_lfc": 0.504722,
+              "replaced": false
+            }
+          }
+        }
+      },
+      "sig_flip_summary": {
+        "primary_contrast": "apeglm_primary",
+        "n_genes_tested": 31100,
+        "n_replaced": 461,
+        "n_total_flips": 115,
+        "n_sig_flips": 5,
+        "n_sig_delta_ge_1": 9,
+        "max_abs_delta_sig": 3.2202,
+        "voom_fixed": 4,
+        "voom_total": 5,
+        "wilcox_fixed": 4,
+        "wilcox_total": 5,
+        "top_sig_flips": [
+          {
+            "gene": "ENSG00000129988",
+            "symbol": "LBP",
+            "replaced": true,
+            "baseMean": 0.83,
+            "unshrunk_lfc": 1.00248,
+            "buggy_lfc": -0.370328,
+            "fixed_lfc": 0.828354,
+            "abs_delta": 1.19868,
+            "padj": 0.00527448,
+            "voom_lfc": 0.362409,
+            "wilcox_auc": 0.5681,
+            "voom_agrees_fixed": true,
+            "wilcox_agrees_fixed": true
+          },
+          {
+            "gene": "ENSG00000274267",
+            "symbol": null,
+            "replaced": true,
+            "baseMean": 9.41,
+            "unshrunk_lfc": 0.413187,
+            "buggy_lfc": -0.463615,
+            "fixed_lfc": 0.339807,
+            "abs_delta": 0.803422,
+            "padj": 0.0199934,
+            "voom_lfc": 0.312743,
+            "wilcox_auc": 0.5481,
+            "voom_agrees_fixed": true,
+            "wilcox_agrees_fixed": true
+          },
+          {
+            "gene": "ENSG00000273983",
+            "symbol": "H3C8",
+            "replaced": true,
+            "baseMean": 7.38,
+            "unshrunk_lfc": 0.513444,
+            "buggy_lfc": -0.300679,
+            "fixed_lfc": 0.414955,
+            "abs_delta": 0.715634,
+            "padj": 0.0122764,
+            "voom_lfc": 0.397045,
+            "wilcox_auc": 0.5533,
+            "voom_agrees_fixed": true,
+            "wilcox_agrees_fixed": true
+          },
+          {
+            "gene": "ENSG00000112984",
+            "symbol": "KIF20A",
+            "replaced": true,
+            "baseMean": 3.24,
+            "unshrunk_lfc": 0.446292,
+            "buggy_lfc": -0.255282,
+            "fixed_lfc": 0.337891,
+            "abs_delta": 0.593173,
+            "padj": 0.0397562,
+            "voom_lfc": 0.366843,
+            "wilcox_auc": 0.5651,
+            "voom_agrees_fixed": true,
+            "wilcox_agrees_fixed": true
+          },
+          {
+            "gene": "ENSG00000145863",
+            "symbol": "GABRA6",
+            "replaced": true,
+            "baseMean": 244.2,
+            "unshrunk_lfc": 0.741297,
+            "buggy_lfc": -0.0482186,
+            "fixed_lfc": 0.413091,
+            "abs_delta": 0.46131,
+            "padj": 0.0463513,
+            "voom_lfc": -0.238479,
+            "wilcox_auc": 0.4824,
+            "voom_agrees_fixed": false,
+            "wilcox_agrees_fixed": false
+          }
+        ]
+      },
+      "sensitivity_contrasts": [
+        {
+          "primary_contrast": "normal_sensitivity",
+          "n_genes_tested": 31100,
+          "n_replaced": 461,
+          "n_total_flips": 114,
+          "n_sig_flips": 5,
+          "n_sig_delta_ge_1": 4,
+          "max_abs_delta_sig": 2.8691,
+          "voom_fixed": 4,
+          "voom_total": 5,
+          "wilcox_fixed": 4,
+          "wilcox_total": 5,
+          "top_sig_flips": [
+            {
+              "gene": "ENSG00000129988",
+              "symbol": "LBP",
+              "replaced": true,
+              "baseMean": 0.83,
+              "unshrunk_lfc": 1.00248,
+              "buggy_lfc": -0.382376,
+              "fixed_lfc": 0.562509,
+              "abs_delta": 0.944885,
+              "padj": 0.00527448,
+              "voom_lfc": 0.362409,
+              "wilcox_auc": 0.5681,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene": "ENSG00000274267",
+              "symbol": null,
+              "replaced": true,
+              "baseMean": 9.41,
+              "unshrunk_lfc": 0.413187,
+              "buggy_lfc": -0.452914,
+              "fixed_lfc": 0.349117,
+              "abs_delta": 0.80203,
+              "padj": 0.0199934,
+              "voom_lfc": 0.312743,
+              "wilcox_auc": 0.5481,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene": "ENSG00000273983",
+              "symbol": "H3C8",
+              "replaced": true,
+              "baseMean": 7.38,
+              "unshrunk_lfc": 0.513444,
+              "buggy_lfc": -0.31784,
+              "fixed_lfc": 0.411434,
+              "abs_delta": 0.729274,
+              "padj": 0.0122764,
+              "voom_lfc": 0.397045,
+              "wilcox_auc": 0.5533,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene": "ENSG00000112984",
+              "symbol": "KIF20A",
+              "replaced": true,
+              "baseMean": 3.24,
+              "unshrunk_lfc": 0.446292,
+              "buggy_lfc": -0.279459,
+              "fixed_lfc": 0.351152,
+              "abs_delta": 0.630611,
+              "padj": 0.0397562,
+              "voom_lfc": 0.366843,
+              "wilcox_auc": 0.5651,
+              "voom_agrees_fixed": true,
+              "wilcox_agrees_fixed": true
+            },
+            {
+              "gene": "ENSG00000145863",
+              "symbol": "GABRA6",
+              "replaced": true,
+              "baseMean": 244.2,
+              "unshrunk_lfc": 0.741297,
+              "buggy_lfc": -0.0788783,
+              "fixed_lfc": 0.405269,
+              "abs_delta": 0.484147,
+              "padj": 0.0463513,
+              "voom_lfc": -0.238479,
+              "wilcox_auc": 0.4824,
+              "voom_agrees_fixed": false,
+              "wilcox_agrees_fixed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pmcid": "PMC9151702",
+      "pmid": "35642629",
+      "doi": "10.1172/JCI156243",
+      "journal": "The Journal of Clinical Investigation",
+      "pub_date": "2022-06-01",
+      "title": "α Cell dysfunction in islets from nondiabetic, glutamic acid decarboxylase autoantibody–positive individuals",
+      "classification": "REPLAYED_SHIFT_ONLY",
+      "immunity_reason": null,
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.46.0",
+      "apeglm_version": "1.28.0",
+      "limma_version": "3.62.1",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 9,
+      "crosses_n_ge_7": true,
+      "design_formula": "~ disease_state (9 Control vs 6 GADA+ AAB organ-donor pseudobulk)",
+      "accessions_checked": [
+        "HPAP pseudobulk UMI counts"
+      ],
+      "verification_evidence": "Pseudobulk replay: 112 replaced, 56 sign flips, 0 padj<0.05 sign flips (9 flips with |delta|>=1 among non-significant genes; PKIB published hit is not replaced).",
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC9151702.R",
+      "live_output": "verification_reports/harvested_partial_runs/A04_PMC9151702_live.json",
+      "live_metrics": {
+        "pmcid": "PMC9151702",
+        "versions": {
+          "DESeq2": "1.46.0",
+          "apeglm": "1.28.0",
+          "limma": "3.62.1"
+        },
+        "raw_gt0": {
+          "filter": "raw_gt0",
+          "n_samples": 15,
+          "n_control": 9,
+          "n_gada_aab": 6,
+          "n_genes_tested": 13236,
+          "n_padj_lt_05": 60,
+          "n_replaced": 112,
+          "n_total_flips": 56,
+          "n_sig_flips": 0,
+          "n_raw_p05_flips": 0,
+          "n_sig_delta_ge_1": 0,
+          "n_all_delta_ge_1": 9,
+          "max_abs_delta_sig": 0,
+          "max_abs_delta_all": 4.7454,
+          "voom_fixed": 0,
+          "voom_total": 0,
+          "wilcox_fixed": 0,
+          "wilcox_total": 0,
+          "all_flips_voom_fixed": 10,
+          "all_flips_wilcox_fixed": 40,
+          "spearman_all_lfc": 0.995009,
+          "spearman_replaced_lfc": 0.3083,
+          "pkib_check": {
+            "ensembl": "ENSG00000135549",
+            "unshrunk_lfc": -2.5211,
+            "buggy_lfc": -2.0996,
+            "fixed_lfc": -2.0996,
+            "padj": 0.03669,
+            "replaced": false
+          },
+          "top_all_flips": [
+            {
+              "gene": "ENSG00000166741",
+              "symbol": "NNMT",
+              "baseMean": 11.97,
+              "unshrunk_lfc": 0.477216,
+              "buggy_lfc": -1.43361,
+              "fixed_lfc": 0.0374395,
+              "abs_delta": 1.47105,
+              "pvalue": 0.43856,
+              "padj": 0.788041,
+              "voom_lfc": -1.03779,
+              "wilcox_auc": 0.4352
+            },
+            {
+              "gene": "ENSG00000116679",
+              "symbol": "IVNS1ABP",
+              "baseMean": 21.96,
+              "unshrunk_lfc": 0.30596,
+              "buggy_lfc": -1.00644,
+              "fixed_lfc": 0.0683758,
+              "abs_delta": 1.07481,
+              "pvalue": 0.382838,
+              "padj": 0.755515,
+              "voom_lfc": -0.375187,
+              "wilcox_auc": 0.5926
+            },
+            {
+              "gene": "ENSG00000139209",
+              "symbol": "SLC38A4",
+              "baseMean": 14.55,
+              "unshrunk_lfc": 0.323173,
+              "buggy_lfc": -0.793885,
+              "fixed_lfc": 0.058793,
+              "abs_delta": 0.852678,
+              "pvalue": 0.423482,
+              "padj": 0.78067,
+              "voom_lfc": -0.417277,
+              "wilcox_auc": 0.5833
+            },
+            {
+              "gene": "ENSG00000198682",
+              "symbol": "PAPSS2",
+              "baseMean": 99.9,
+              "unshrunk_lfc": 0.234614,
+              "buggy_lfc": -0.3866,
+              "fixed_lfc": 0.0908984,
+              "abs_delta": 0.477498,
+              "pvalue": 0.34129,
+              "padj": 0.731195,
+              "voom_lfc": -0.129711,
+              "wilcox_auc": 0.5741
+            },
+            {
+              "gene": "ENSG00000113552",
+              "symbol": "GNPDA1",
+              "baseMean": 45.36,
+              "unshrunk_lfc": 0.178685,
+              "buggy_lfc": -0.285911,
+              "fixed_lfc": 0.0523668,
+              "abs_delta": 0.338278,
+              "pvalue": 0.535031,
+              "padj": 0.83343,
+              "voom_lfc": -0.224331,
+              "wilcox_auc": 0.5926
+            },
+            {
+              "gene": "ENSG00000099860",
+              "symbol": "GADD45B",
+              "baseMean": 158.7,
+              "unshrunk_lfc": 1.02809,
+              "buggy_lfc": -0.0707626,
+              "fixed_lfc": 0.24514,
+              "abs_delta": 0.315903,
+              "pvalue": "NA",
+              "padj": null,
+              "voom_lfc": 0.788971,
+              "wilcox_auc": 0.7778
+            },
+            {
+              "gene": "ENSG00000040731",
+              "symbol": "CDH10",
+              "baseMean": 7.94,
+              "unshrunk_lfc": 0.359377,
+              "buggy_lfc": -0.235062,
+              "fixed_lfc": 0.0426173,
+              "abs_delta": 0.27768,
+              "pvalue": 0.481091,
+              "padj": 0.808599,
+              "voom_lfc": -0.392865,
+              "wilcox_auc": 0.5278
+            },
+            {
+              "gene": "ENSG00000015413",
+              "symbol": "DPEP1",
+              "baseMean": 23.71,
+              "unshrunk_lfc": 0.724343,
+              "buggy_lfc": -0.0505764,
+              "fixed_lfc": 0.181188,
+              "abs_delta": 0.231765,
+              "pvalue": 0.0681817,
+              "padj": 0.449877,
+              "voom_lfc": 0.733757,
+              "wilcox_auc": 0.6852
+            },
+            {
+              "gene": "ENSG00000204642",
+              "symbol": "HLA-F",
+              "baseMean": 3.61,
+              "unshrunk_lfc": 0.186397,
+              "buggy_lfc": -0.193332,
+              "fixed_lfc": 0.0164862,
+              "abs_delta": 0.209818,
+              "pvalue": 0.765566,
+              "padj": 0.92556,
+              "voom_lfc": -0.667951,
+              "wilcox_auc": 0.5278
+            },
+            {
+              "gene": "ENSG00000259663",
+              "symbol": "ISL1-DT",
+              "baseMean": 10.15,
+              "unshrunk_lfc": 0.457719,
+              "buggy_lfc": -0.110451,
+              "fixed_lfc": 0.0775173,
+              "abs_delta": 0.187969,
+              "pvalue": 0.286732,
+              "padj": 0.692478,
+              "voom_lfc": -0.196395,
+              "wilcox_auc": 0.6296
+            }
+          ]
+        },
+        "rowSums_ge10": {
+          "filter": "rowSums_ge10",
+          "n_samples": 15,
+          "n_control": 9,
+          "n_gada_aab": 6,
+          "n_genes_tested": 13017,
+          "n_padj_lt_05": 62,
+          "n_replaced": 113,
+          "n_total_flips": 56,
+          "n_sig_flips": 0,
+          "n_raw_p05_flips": 0,
+          "n_sig_delta_ge_1": 0,
+          "n_all_delta_ge_1": 9,
+          "max_abs_delta_sig": 0,
+          "max_abs_delta_all": 4.7494,
+          "voom_fixed": 0,
+          "voom_total": 0,
+          "wilcox_fixed": 0,
+          "wilcox_total": 0,
+          "all_flips_voom_fixed": 10,
+          "all_flips_wilcox_fixed": 41,
+          "spearman_all_lfc": 0.995093,
+          "spearman_replaced_lfc": 0.3166,
+          "pkib_check": {
+            "ensembl": "ENSG00000135549",
+            "unshrunk_lfc": -2.5211,
+            "buggy_lfc": -2.0997,
+            "fixed_lfc": -2.0997,
+            "padj": 0.0369,
+            "replaced": false
+          },
+          "top_all_flips": [
+            {
+              "gene": "ENSG00000166741",
+              "symbol": "NNMT",
+              "baseMean": 11.97,
+              "unshrunk_lfc": 0.472175,
+              "buggy_lfc": -1.47011,
+              "fixed_lfc": 0.0391783,
+              "abs_delta": 1.50929,
+              "pvalue": 0.437067,
+              "padj": 0.78419,
+              "voom_lfc": -1.02049,
+              "wilcox_auc": 0.4352
+            },
+            {
+              "gene": "ENSG00000116679",
+              "symbol": "IVNS1ABP",
+              "baseMean": 21.96,
+              "unshrunk_lfc": 0.30574,
+              "buggy_lfc": -1.00427,
+              "fixed_lfc": 0.06989,
+              "abs_delta": 1.07416,
+              "pvalue": 0.384592,
+              "padj": 0.754064,
+              "voom_lfc": -0.349801,
+              "wilcox_auc": 0.5926
+            },
+            {
+              "gene": "ENSG00000139209",
+              "symbol": "SLC38A4",
+              "baseMean": 14.55,
+              "unshrunk_lfc": 0.323357,
+              "buggy_lfc": -0.800161,
+              "fixed_lfc": 0.0624074,
+              "abs_delta": 0.862568,
+              "pvalue": 0.421753,
+              "padj": 0.776775,
+              "voom_lfc": -0.406473,
+              "wilcox_auc": 0.5833
+            },
+            {
+              "gene": "ENSG00000198682",
+              "symbol": "PAPSS2",
+              "baseMean": 99.9,
+              "unshrunk_lfc": 0.233176,
+              "buggy_lfc": -0.376031,
+              "fixed_lfc": 0.0896783,
+              "abs_delta": 0.465709,
+              "pvalue": 0.352451,
+              "padj": 0.735672,
+              "voom_lfc": -0.0701346,
+              "wilcox_auc": 0.5741
+            },
+            {
+              "gene": "ENSG00000099860",
+              "symbol": "GADD45B",
+              "baseMean": 158.7,
+              "unshrunk_lfc": 1.02878,
+              "buggy_lfc": -0.0734332,
+              "fixed_lfc": 0.260684,
+              "abs_delta": 0.334117,
+              "pvalue": "NA",
+              "padj": null,
+              "voom_lfc": 0.771677,
+              "wilcox_auc": 0.7778
+            },
+            {
+              "gene": "ENSG00000113552",
+              "symbol": "GNPDA1",
+              "baseMean": 45.36,
+              "unshrunk_lfc": 0.178933,
+              "buggy_lfc": -0.280594,
+              "fixed_lfc": 0.0529064,
+              "abs_delta": 0.3335,
+              "pvalue": 0.538147,
+              "padj": 0.832862,
+              "voom_lfc": -0.190147,
+              "wilcox_auc": 0.5926
+            },
+            {
+              "gene": "ENSG00000040731",
+              "symbol": "CDH10",
+              "baseMean": 7.94,
+              "unshrunk_lfc": 0.362163,
+              "buggy_lfc": -0.265966,
+              "fixed_lfc": 0.0450163,
+              "abs_delta": 0.310983,
+              "pvalue": 0.473811,
+              "padj": 0.801719,
+              "voom_lfc": -0.381586,
+              "wilcox_auc": 0.5278
+            },
+            {
+              "gene": "ENSG00000015413",
+              "symbol": "DPEP1",
+              "baseMean": 23.71,
+              "unshrunk_lfc": 0.724438,
+              "buggy_lfc": -0.0522857,
+              "fixed_lfc": 0.189111,
+              "abs_delta": 0.241397,
+              "pvalue": 0.0673544,
+              "padj": 0.445431,
+              "voom_lfc": 0.734173,
+              "wilcox_auc": 0.6852
+            },
+            {
+              "gene": "ENSG00000204642",
+              "symbol": "HLA-F",
+              "baseMean": 3.61,
+              "unshrunk_lfc": 0.188601,
+              "buggy_lfc": -0.22141,
+              "fixed_lfc": 0.0175303,
+              "abs_delta": 0.238941,
+              "pvalue": 0.760135,
+              "padj": 0.921983,
+              "voom_lfc": -0.670721,
+              "wilcox_auc": 0.5278
+            },
+            {
+              "gene": "ENSG00000259663",
+              "symbol": "ISL1-DT",
+              "baseMean": 10.15,
+              "unshrunk_lfc": 0.457807,
+              "buggy_lfc": -0.115115,
+              "fixed_lfc": 0.0804471,
+              "abs_delta": 0.195562,
+              "pvalue": 0.284868,
+              "padj": 0.687708,
+              "voom_lfc": -0.186875,
+              "wilcox_auc": 0.6296
+            }
+          ]
+        }
+      },
+      "sig_flip_summary": {
+        "primary_contrast": "raw_gt0",
+        "n_genes_tested": 13236,
+        "n_replaced": 112,
+        "n_total_flips": 56,
+        "n_sig_flips": 0,
+        "n_sig_delta_ge_1": 0,
+        "max_abs_delta_sig": 0.0,
+        "voom_fixed": 0,
+        "voom_total": 0,
+        "wilcox_fixed": 0,
+        "wilcox_total": 0,
+        "top_sig_flips": []
+      },
+      "sensitivity_contrasts": [
+        {
+          "primary_contrast": "rowSums_ge10",
+          "n_genes_tested": 13017,
+          "n_replaced": 113,
+          "n_total_flips": 56,
+          "n_sig_flips": 0,
+          "n_sig_delta_ge_1": 0,
+          "max_abs_delta_sig": 0.0,
+          "voom_fixed": 0,
+          "voom_total": 0,
+          "wilcox_fixed": 0,
+          "wilcox_total": 0,
+          "top_sig_flips": []
+        }
+      ]
+    }
+  ]
+}

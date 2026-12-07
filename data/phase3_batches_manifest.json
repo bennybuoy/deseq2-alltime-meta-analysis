@@ -1,0 +1,343 @@
+{
+  "A01": {
+    "worker": "replay-s1a",
+    "node": "compute-host",
+    "verifier": "verifier",
+    "pmcids": [
+      "PMC10510514",
+      "PMC10298524",
+      "PMC9719521",
+      "PMC9725098",
+      "PMC9669212",
+      "PMC9354612",
+      "PMC10071839",
+      "PMC9604512"
+    ]
+  },
+  "A02": {
+    "worker": "replay-s1b",
+    "node": "compute-host",
+    "verifier": "verifier-2",
+    "pmcids": [
+      "PMC9881876",
+      "PMC10393612",
+      "PMC10231792",
+      "PMC9980163",
+      "PMC8993844",
+      "PMC8834493",
+      "PMC8579697",
+      "PMC8184749",
+      "PMC7893180"
+    ]
+  },
+  "A03": {
+    "worker": "replay-s1c",
+    "node": "compute-host",
+    "verifier": "verifier-3",
+    "pmcids": [
+      "PMC10372881",
+      "PMC10258561",
+      "PMC9683900",
+      "PMC9305039",
+      "PMC8834136",
+      "PMC7441152",
+      "PMC13693685",
+      "PMC10509237"
+    ]
+  },
+  "A04": {
+    "worker": "replay-s1d",
+    "node": "compute-host",
+    "verifier": "verifier",
+    "pmcids": [
+      "PMC10421148",
+      "PMC10110685",
+      "PMC9465852",
+      "PMC9454756",
+      "PMC8350890",
+      "PMC9599154",
+      "PMC9434142",
+      "PMC9305067",
+      "PMC9151702"
+    ]
+  },
+  "A05": {
+    "worker": "replay-s2a",
+    "node": "compute-host",
+    "verifier": "verifier-2",
+    "pmcids": [
+      "PMC8595642",
+      "PMC7286741",
+      "PMC6942518",
+      "PMC11281781",
+      "PMC10579337",
+      "PMC10375692",
+      "PMC9772178",
+      "PMC9461268",
+      "PMC8977517"
+    ]
+  },
+  "A06": {
+    "worker": "replay-s2b",
+    "node": "compute-host",
+    "verifier": "verifier-3",
+    "pmcids": [
+      "PMC8550236",
+      "PMC8091542",
+      "PMC6298230",
+      "PMC10168239",
+      "PMC10694665",
+      "PMC10623012",
+      "PMC10443211",
+      "PMC10330240",
+      "PMC10077471"
+    ]
+  },
+  "A07": {
+    "worker": "replay-s2c",
+    "node": "compute-host",
+    "verifier": "verifier",
+    "pmcids": [
+      "PMC9264760",
+      "PMC9123517",
+      "PMC8635512",
+      "PMC8568100",
+      "PMC7928352",
+      "PMC7650662",
+      "PMC10653857",
+      "PMC10502152"
+    ]
+  },
+  "A08": {
+    "worker": "replay-s3b",
+    "node": "compute-host",
+    "verifier": "verifier-2",
+    "pmcids": [
+      "PMC9636743",
+      "PMC9828162",
+      "PMC9519050",
+      "PMC9496516",
+      "PMC9720889",
+      "PMC8928680",
+      "PMC8829779",
+      "PMC8846589",
+      "PMC8432849"
+    ]
+  },
+  "A09": {
+    "worker": "replay-s3c",
+    "node": "compute-host",
+    "verifier": "verifier-3",
+    "pmcids": [
+      "PMC8552689",
+      "PMC8172160",
+      "PMC8461636",
+      "PMC7835215",
+      "PMC7710658",
+      "PMC10499828",
+      "PMC10436499",
+      "PMC10418288",
+      "PMC10382942"
+    ]
+  },
+  "A10": {
+    "worker": "replay-s3d",
+    "node": "compute-host",
+    "verifier": "verifier",
+    "pmcids": [
+      "PMC10036311",
+      "PMC9038541",
+      "PMC8416041",
+      "PMC8202013",
+      "PMC7612252",
+      "PMC10478295",
+      "PMC10110607",
+      "PMC10025556"
+    ]
+  },
+  "A11": {
+    "worker": "replay-s3e",
+    "node": "compute-host",
+    "verifier": "verifier-2",
+    "pmcids": [
+      "PMC9892560",
+      "PMC9849269",
+      "PMC8917759",
+      "PMC8759566",
+      "PMC8688726",
+      "PMC7708076",
+      "PMC6703185",
+      "PMC12452109"
+    ]
+  },
+  "A12": {
+    "worker": "replay-s4a",
+    "node": "compute-host",
+    "verifier": "verifier-3",
+    "pmcids": [
+      "PMC10676314",
+      "PMC10652310",
+      "PMC10441416",
+      "PMC9748020",
+      "PMC9829245",
+      "PMC8553014",
+      "PMC8000255",
+      "PMC7762774"
+    ]
+  },
+  "A13": {
+    "worker": "replay-s4b",
+    "node": "compute-host",
+    "verifier": "verifier",
+    "pmcids": [
+      "PMC10682470",
+      "PMC10625637",
+      "PMC10581045",
+      "PMC10523025",
+      "PMC10499267",
+      "PMC10314392",
+      "PMC10502896",
+      "PMC9878320"
+    ]
+  },
+  "A14": {
+    "worker": "replay-s4c",
+    "node": "compute-host",
+    "verifier": "verifier-2",
+    "pmcids": [
+      "PMC9546880",
+      "PMC9374308",
+      "PMC9245712",
+      "PMC8599617",
+      "PMC8625573",
+      "PMC8244540",
+      "PMC8141812",
+      "PMC6697783"
+    ]
+  },
+  "A15": {
+    "worker": "replay-s5a",
+    "node": "compute-host",
+    "verifier": "verifier-3",
+    "pmcids": [
+      "PMC10498514",
+      "PMC9374303",
+      "PMC8413370",
+      "PMC7902765",
+      "PMC6531841",
+      "PMC10560290",
+      "PMC10542481",
+      "PMC10403911"
+    ]
+  },
+  "A16": {
+    "worker": "replay-s5b",
+    "node": "compute-host",
+    "verifier": "verifier",
+    "pmcids": [
+      "PMC10401952",
+      "PMC10416758",
+      "PMC10244377",
+      "PMC10234816",
+      "PMC10047545",
+      "PMC9998271",
+      "PMC9262879",
+      "PMC8791462",
+      "PMC8562047"
+    ]
+  },
+  "A17": {
+    "worker": "replay-s5c",
+    "node": "compute-host",
+    "verifier": "verifier-2",
+    "pmcids": [
+      "PMC8492302",
+      "PMC8111463",
+      "PMC7652241",
+      "PMC10843743",
+      "PMC10418546",
+      "PMC10201779",
+      "PMC9977299",
+      "PMC9731410",
+      "PMC8996906"
+    ]
+  },
+  "A18": {
+    "worker": "replay-s6a",
+    "node": "compute-host",
+    "verifier": "verifier-3",
+    "pmcids": [
+      "PMC9304985",
+      "PMC7431518",
+      "PMC10619931",
+      "PMC10559404",
+      "PMC10415281",
+      "PMC10259763",
+      "PMC9729884",
+      "PMC10087830",
+      "PMC9902330"
+    ]
+  },
+  "A19": {
+    "worker": "replay-s6b",
+    "node": "compute-host",
+    "verifier": "verifier",
+    "pmcids": [
+      "PMC9130782",
+      "PMC8908560",
+      "PMC12807000",
+      "PMC8203678",
+      "PMC10243058",
+      "PMC10199522",
+      "PMC9922463",
+      "PMC9947310",
+      "PMC9241843"
+    ]
+  },
+  "A20": {
+    "worker": "replay-s6c",
+    "node": "compute-host",
+    "verifier": "verifier-2",
+    "pmcids": [
+      "PMC8614022",
+      "PMC8106148",
+      "PMC8055015",
+      "PMC7704916",
+      "PMC10725186",
+      "PMC10394170",
+      "PMC10229128",
+      "PMC9289449",
+      "PMC8006058"
+    ]
+  },
+  "A21": {
+    "worker": "ashr-auditor",
+    "node": "compute-host",
+    "verifier": "verifier-3",
+    "pmcids": [
+      "PMC10529858",
+      "PMC8988201",
+      "PMC8026135",
+      "PMC7855995",
+      "PMC10491404",
+      "PMC10445230",
+      "PMC10146144",
+      "PMC9547805"
+    ]
+  },
+  "A22": {
+    "worker": "pmc-3yr-fetcher",
+    "node": "compute-host",
+    "verifier": "verifier",
+    "pmcids": [
+      "PMC9407554",
+      "PMC9540360",
+      "PMC9019032",
+      "PMC8742548",
+      "PMC8258630",
+      "PMC8487897",
+      "PMC7541594",
+      "PMC6892744"
+    ]
+  }
+}

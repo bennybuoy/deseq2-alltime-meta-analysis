@@ -1,0 +1,1406 @@
+{
+  "batch": "A08",
+  "worker": "replay-s3b",
+  "node": "compute-host",
+  "census": "census_alltime",
+  "description": "All-Time Census Phase 3 Replay Batch A08 (9 SILVER candidates: PMC9636743, PMC9828162, PMC9519050, PMC9496516, PMC9720889, PMC8928680, PMC8829779, PMC8846589, PMC8432849)",
+  "summary_counts": {
+    "total_papers": 9,
+    "REPLAYED_SIG_FLIP": 2,
+    "REPLAYED_SHIFT_ONLY": 0,
+    "REPLAYED_ZERO_REPLACED": 0,
+    "REPLAYED_NEARMISS": 0,
+    "IMMUNE_CONFIRMED": 4,
+    "BLOCKED_DATA": 3,
+    "DUPLICATE_PREPRINT": 0
+  },
+  "papers": [
+    {
+      "pmcid": "PMC9636743",
+      "pmid": "36333754",
+      "doi": "10.1186/s13071-022-05533-y",
+      "journal": "Parasites & Vectors",
+      "pub_date": "2022-11-04",
+      "title": "The microbial community associated with Parascaris spp. infecting juvenile horses",
+      "classification": "BLOCKED_DATA",
+      "immunity_reason": null,
+      "block_reason": "fastq_only_relative_abundances_only",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.34.0",
+      "apeglm_version": "1.16.0",
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 129,
+      "max_cell_n": 23,
+      "crosses_n_ge_7": true,
+      "count_matrix_type": "relative_abundance_only_and_sra_fastq",
+      "design_formula": "~ group (whole worm: H/M/F/I; organs: HJ/MG/MI/FG/FI; 16S ASV differential abundance)",
+      "verified_cell_counts": {
+        "whole_worm_26": {
+          "horse_jejunum": 3,
+          "male": 7,
+          "female": 8,
+          "immature": 8
+        },
+        "organs_83": {
+          "HJ": 3,
+          "MG": 20,
+          "MI": 23,
+          "FG": 15,
+          "FI": 22
+        }
+      },
+      "accessions_checked": [
+        "PRJNA851371",
+        "13071_2022_5533_MOESM1_ESM.xlsx",
+        "13071_2022_5533_MOESM2_ESM.xlsx"
+      ],
+      "verification_evidence": "Primary XML confirms 129 16S MiSeq samples (whole-worm n=26: 3 horse, 7 male, 8 female, 8 immature; organ n=83: 3 HJ, 20 MG, 23 MI, 15 FG, 22 FI; max_cell_n=23 >= 7) and lists DESeq2 (1.34.0) + apeglm (1.16.0) among differential abundance R packages (exact lfcShrink call not printed). Downloaded MOESM1_ESM.xlsx (55 KB) and MOESM2_ESM.xlsx (155 KB) directly on compute-host: sheets ['Genus', 'Family', 'Phylum'] contain only fractional relative abundances (e.g. 9.346e-4, 1.332e-2, 6.574e-3), zero raw integer ASV read counts. PRJNA851371 deposits raw 16S FASTQ reads only.",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC9828162",
+      "pmid": "36107442",
+      "doi": "10.1111/gcb.16431",
+      "journal": "Global Change Biology",
+      "pub_date": "2022-10-09",
+      "title": "Evidence for evolutionary adaptation of mixotrophic nanoflagellates to warmer temperatures",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.28.1",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 30,
+      "max_cell_n": 6,
+      "crosses_n_ge_7": false,
+      "count_matrix_type": "salmon_tximport_not_in_zenodo",
+      "design_formula": "~ treatment (pairwise & all-5-treatment DESeq2 models using 1 transcriptome per biological lineage)",
+      "verified_cell_counts": {
+        "evolved18": 6,
+        "evolved24": 6,
+        "evolved30": 6,
+        "adapted18": 6,
+        "adapted30": 6
+      },
+      "accessions_checked": [
+        "zenodo:7059246",
+        "SAMN25046786-SAMN25046826"
+      ],
+      "verification_evidence": "Primary XML explicitly states 6 evolutionary replicates per temperature treatment and that after verifying technical variance < biological variance, comparative RNA-seq analysis proceeded 'using only one transcriptome per lineage' (n=6 per treatment < 7; 5 treatments x 6 = 30 samples in DE). Downloaded and audited Zenodo 7059246 (mleporibui-OchEvo-fd85cd3/src/ochReboot.Rmd): every DESeq2 model (dds24, dds30, dds18, ddslow24, ddsall) fits design = ~ treatment with n=6/treatment < 7 (and exported CSVs/FullDifTable use unshrunk results(), calling lfcShrink(type='apeglm') / lfcShrink(type='normal') only for diagnostic MA plots). No quant.sf/count matrices are bundled in Zenodo.",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC9519050",
+      "pmid": "36170368",
+      "doi": "10.1126/sciadv.abo3991",
+      "journal": "Science Advances",
+      "pub_date": "2022-09-28",
+      "title": "Sex-specific epigenetic development in the mouse hypothalamic arcuate nucleus pinpoints human genomic regions associated with body mass index",
+      "classification": "BLOCKED_DATA",
+      "immunity_reason": null,
+      "block_reason": "norm_only_vsd_no_raw_rnaseq_counts",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.28.1",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 39,
+      "max_cell_n": 10,
+      "crosses_n_ge_7": true,
+      "count_matrix_type": "vsd_normalized_only_wgbs_in_raw_tar",
+      "design_formula": "~ cell_type + age + sex (cell n=4-5) AND ~ group where group=paste0(cell_type, age) (cell n=9-10) AND ~ group where group=paste0(cell_type, age, sex) (cell n=4-5)",
+      "verified_cell_counts": {
+        "group_cell_type_x_age": {
+          "glia12": 10,
+          "glia35": 10,
+          "neuron12": 10,
+          "neuron35": 9
+        },
+        "group_cell_type_x_age_x_sex": {
+          "range_per_cell": "4-5 across 8 cells"
+        }
+      },
+      "accessions_checked": [
+        "GSE189945",
+        "zenodo:6517177"
+      ],
+      "verification_evidence": "Downloaded Zenodo 6517177 (MacKay et al 2022 code archive.zip) and audited verbatim RNA-seq/DESeq2 analysis/1 - deseq2 analysis rev2.R (L108-181, L216): in addition to the 8-cell models (~ cell_type + age + sex and ~ paste0(cell_type, age, sex), cell n=4-5), L138-151 fit `dds$group <- factor(paste0(dds$cell_type, dds$age)); design(dds_int) <- ~ group; lfcShrink(dds_int, coef='group_glia35_vs_glia12'/'group_neuron35_vs_neuron12', type='apeglm')`, where all 4 cells have n=9-10 >= 7 (crosses_n_ge_7=true; L216 records all 9 comparison outputs). However, GEO GSE189945 (79 GSMs = 40 WGBS + 39 RNA-seq) deposits ONLY variance-stabilized floats (GSE189945_MacKay_ARH_RNAseq_VSD.csv.gz: 6.2787, 6.5102, ...); all 39 RNA GSMs list Sample_supplementary_file_1 = NONE, while the 8.99 GB GSE189945_RAW.tar contains only the 34 WGBS methylation .cov.csv.gz files.",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC9496516",
+      "pmid": "36140330",
+      "doi": "10.3390/biomedicines10092229",
+      "journal": "Biomedicines",
+      "pub_date": "2022-09-08",
+      "title": "Formal Meta-Analysis of Hypoxic Gene Expression Profiles Reveals a Universal Gene Signature",
+      "classification": "REPLAYED_SIG_FLIP",
+      "immunity_reason": null,
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.46.0 (replay; paper unspecified Bioconductor DESeq2)",
+      "apeglm_version": "1.28.0 (replay)",
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 430,
+      "max_cell_n": 21,
+      "crosses_n_ge_7": true,
+      "count_matrix_type": "geo_raw_integer_counts_constituent_subsets",
+      "design_formula": "~ Treatment (hypoxia vs normoxia per subset; DESeq(dds, fitType = 'local') + lfcShrink(..., type = 'apeglm'))",
+      "verified_cell_counts": {
+        "GSE144424_iPS_cardiomyocytes": {
+          "normoxia": 21,
+          "hypoxia": 21
+        },
+        "GSE117192_iPS_cardiomyocytes": {
+          "normoxia": 11,
+          "hypoxia": 11
+        },
+        "GSE145774_HUVEC": {
+          "normoxia": 20,
+          "hypoxia_6h": 10,
+          "hypoxia_24h": 10
+        }
+      },
+      "accessions_checked": [
+        "EuropePMC:PMC9496516/biomedicines-10-02229-s001.zip",
+        "GSE144424",
+        "GSE117192",
+        "GSE145774",
+        "GSE132624"
+      ],
+      "verification_evidence": "Downloaded official EuropePMC supplementary archive biomedicines-10-02229-s001.zip (S4_StudiesMetadata.csv, 430 samples across 70 subsets / 43 filtered GEO studies) and identified constituent subsets crossing n>=7: GSE144424 (iPS_cardiomyocytes, single cell-line subset: 21 normoxia vs 21 hypoxia, exact 42/42 GSM match to GSE144424_Counts_RNA_MCW_NEB.txt.gz), GSE117192 (iPS_cardiomyocytes: 11 normoxia vs 11 hypoxia, exact 22/22 GSM match to GSE117192_Counts_RNA_MCWard.txt.gz), and GSE145774 (HUVEC: 20 Nx vs 10 Hx-6h / 10 Hx-24h). Replayed exact paper DESeq2 pipeline (fitType='local' + lfcShrink(type='apeglm')) on GSE144424 (21v21) and GSE117192 (11v11) on compute-host. On primary large subset GSE144424: 17,857 genes tested, 1,102 padj<0.05, 1,443 Cook's-replaced, 813 total flips (all 813 replaced), 14 significant sign flips (all 14/14 replaced; 14/14 limma-voom agreement; 14/14 Wilcoxon AUC agreement; 11 with |delta|>0.21 up to 1.9012, including macroscopic opposite-sign flips ENSG00000111011 [RSRC2, -0.2631 vs +0.4330, padj=1.52e-4] and ENSG00000006704 [TAF9B, -0.2865 vs +0.3087, padj=2.74e-3] and complete hypoxic-induction collapses past zero on ENSG00000132002 [DNAJB1, baseMean=4655, -8.78e-6 vs +1.6154, padj=5.75e-7], ENSG00000204388 [HSPA1B, baseMean=4298, -3.56e-6 vs +1.2933, padj=5.01e-3], and ENSG00000162772 [ATF3, baseMean=1189, -6.72e-6 vs +0.9810, padj=5.14e-6]; 3 of the 14 are near-zero replaced genes with |delta|~2e-6..9e-6). On secondary subset GSE117192 (11v11): 22,639 tested, 253 replaced, 120 total flips, 0 sig flips, 2 sig |delta|>=1, max_abs_delta_sig=2.4629 (SHIFT_ONLY). Note: paper re-quantified SRA FASTQs with Salmon (hg38 RefSeq) before feeding subset apeglm LFC/SE estimates directly into 3-level metafor meta-analysis (S5_MetaAnRes.csv); replay uses exact GEO author raw integer counts for the exact S4 samples.",
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC9496516.R",
+      "sig_flip_summary": {
+        "primary_contrast": "GSE144424_hypoxia_vs_normoxia (21v21, fitType=local, apeglm)",
+        "n_genes_tested": 17857,
+        "n_replaced": 1443,
+        "n_total_flips": 813,
+        "n_sig_flips": 14,
+        "n_sig_delta_ge_1": 10,
+        "max_abs_delta_sig": 1.9447,
+        "voom_fixed": 14,
+        "voom_total": 14,
+        "wilcox_fixed": 14,
+        "wilcox_total": 14,
+        "top_sig_flips": [
+          {
+            "gene": "ENSG00000188039",
+            "baseMean": 2.11,
+            "unshrunk_lfc": 2.187,
+            "buggy_lfc": 0,
+            "fixed_lfc": 1.9012,
+            "abs_delta": 1.9012,
+            "padj": 0.0046,
+            "voom_lfc": 0.6021,
+            "wilcox_auc": 0.678
+          },
+          {
+            "gene": "ENSG00000132002",
+            "baseMean": 4654.99,
+            "unshrunk_lfc": 1.7157,
+            "buggy_lfc": 0,
+            "fixed_lfc": 1.6154,
+            "abs_delta": 1.6154,
+            "padj": 5.748e-07,
+            "voom_lfc": 1.1787,
+            "wilcox_auc": 0.7914
+          },
+          {
+            "gene": "ENSG00000089116",
+            "baseMean": 2.31,
+            "unshrunk_lfc": 1.7907,
+            "buggy_lfc": 0,
+            "fixed_lfc": 1.3896,
+            "abs_delta": 1.3896,
+            "padj": 0.0143,
+            "voom_lfc": 0.9239,
+            "wilcox_auc": 0.7528
+          },
+          {
+            "gene": "ENSG00000204388",
+            "baseMean": 4298.22,
+            "unshrunk_lfc": 1.5348,
+            "buggy_lfc": 0,
+            "fixed_lfc": 1.2933,
+            "abs_delta": 1.2933,
+            "padj": 0.005,
+            "voom_lfc": 1.3436,
+            "wilcox_auc": 0.7438
+          },
+          {
+            "gene": "ENSG00000162772",
+            "baseMean": 1188.6,
+            "unshrunk_lfc": 1.0472,
+            "buggy_lfc": 0,
+            "fixed_lfc": 0.981,
+            "abs_delta": 0.981,
+            "padj": 5.135e-06,
+            "voom_lfc": 0.9428,
+            "wilcox_auc": 0.8594
+          },
+          {
+            "gene": "ENSG00000111011",
+            "baseMean": 3040.99,
+            "unshrunk_lfc": 0.4762,
+            "buggy_lfc": -0.2631,
+            "fixed_lfc": 0.433,
+            "abs_delta": 0.6961,
+            "padj": 0.0002,
+            "voom_lfc": 0.3545,
+            "wilcox_auc": 0.8299
+          },
+          {
+            "gene": "ENSG00000006704",
+            "baseMean": 1203.32,
+            "unshrunk_lfc": 0.3624,
+            "buggy_lfc": -0.2865,
+            "fixed_lfc": 0.3087,
+            "abs_delta": 0.5952,
+            "padj": 0.0027,
+            "voom_lfc": 0.2901,
+            "wilcox_auc": 0.7846
+          },
+          {
+            "gene": "ENSG00000110172",
+            "baseMean": 925.22,
+            "unshrunk_lfc": 0.6451,
+            "buggy_lfc": 0,
+            "fixed_lfc": 0.4209,
+            "abs_delta": 0.4209,
+            "padj": 0.0459,
+            "voom_lfc": 0.475,
+            "wilcox_auc": 0.6757
+          },
+          {
+            "gene": "ENSG00000171970",
+            "baseMean": 86.25,
+            "unshrunk_lfc": 0.5287,
+            "buggy_lfc": 0,
+            "fixed_lfc": 0.3846,
+            "abs_delta": 0.3846,
+            "padj": 0.0278,
+            "voom_lfc": 0.361,
+            "wilcox_auc": 0.7143
+          },
+          {
+            "gene": "ENSG00000120071",
+            "baseMean": 1692.29,
+            "unshrunk_lfc": 0.3756,
+            "buggy_lfc": 0,
+            "fixed_lfc": 0.2807,
+            "abs_delta": 0.2807,
+            "padj": 0.0235,
+            "voom_lfc": 0.3288,
+            "wilcox_auc": 0.7596
+          },
+          {
+            "gene": "ENSG00000123268",
+            "baseMean": 536.37,
+            "unshrunk_lfc": 0.335,
+            "buggy_lfc": 0,
+            "fixed_lfc": 0.2123,
+            "abs_delta": 0.2123,
+            "padj": 0.0494,
+            "voom_lfc": 0.2922,
+            "wilcox_auc": 0.7528
+          },
+          {
+            "gene": "ENSG00000166866",
+            "baseMean": 1.31,
+            "unshrunk_lfc": 2.1165,
+            "buggy_lfc": 0,
+            "fixed_lfc": 0,
+            "abs_delta": 0,
+            "padj": 0.0426,
+            "voom_lfc": 0.4964,
+            "wilcox_auc": 0.6066
+          },
+          {
+            "gene": "ENSG00000145107",
+            "baseMean": 7.31,
+            "unshrunk_lfc": -1.3595,
+            "buggy_lfc": 0,
+            "fixed_lfc": 0,
+            "abs_delta": 0,
+            "padj": 0.0316,
+            "voom_lfc": -0.6736,
+            "wilcox_auc": 0.3367
+          },
+          {
+            "gene": "ENSG00000196326",
+            "baseMean": 3.32,
+            "unshrunk_lfc": -3.9392,
+            "buggy_lfc": 0,
+            "fixed_lfc": 0,
+            "abs_delta": 0,
+            "padj": 0.0322,
+            "voom_lfc": -0.46,
+            "wilcox_auc": 0.4671
+          }
+        ]
+      },
+      "replay_metrics": {
+        "primary_subset_GSE144424": {
+          "primary_contrast": "GSE144424_hypoxia_vs_normoxia (21v21, fitType=local, apeglm)",
+          "n_genes_tested": 17857,
+          "n_sig05": 1102,
+          "n_replaced": 1443,
+          "n_total_flips": 813,
+          "n_sig_flips": 14,
+          "n_sig_delta_ge_1": 10,
+          "max_abs_delta_sig": 1.9447,
+          "voom_fixed": 14,
+          "voom_total": 14,
+          "wilcox_fixed": 14,
+          "wilcox_total": 14,
+          "top_sig_flips": [
+            {
+              "gene": "ENSG00000188039",
+              "baseMean": 2.11,
+              "unshrunk_lfc": 2.187,
+              "buggy_lfc": 0,
+              "fixed_lfc": 1.9012,
+              "abs_delta": 1.9012,
+              "padj": 0.0046,
+              "voom_lfc": 0.6021,
+              "wilcox_auc": 0.678
+            },
+            {
+              "gene": "ENSG00000132002",
+              "baseMean": 4654.99,
+              "unshrunk_lfc": 1.7157,
+              "buggy_lfc": 0,
+              "fixed_lfc": 1.6154,
+              "abs_delta": 1.6154,
+              "padj": 5.748e-07,
+              "voom_lfc": 1.1787,
+              "wilcox_auc": 0.7914
+            },
+            {
+              "gene": "ENSG00000089116",
+              "baseMean": 2.31,
+              "unshrunk_lfc": 1.7907,
+              "buggy_lfc": 0,
+              "fixed_lfc": 1.3896,
+              "abs_delta": 1.3896,
+              "padj": 0.0143,
+              "voom_lfc": 0.9239,
+              "wilcox_auc": 0.7528
+            },
+            {
+              "gene": "ENSG00000204388",
+              "baseMean": 4298.22,
+              "unshrunk_lfc": 1.5348,
+              "buggy_lfc": 0,
+              "fixed_lfc": 1.2933,
+              "abs_delta": 1.2933,
+              "padj": 0.005,
+              "voom_lfc": 1.3436,
+              "wilcox_auc": 0.7438
+            },
+            {
+              "gene": "ENSG00000162772",
+              "baseMean": 1188.6,
+              "unshrunk_lfc": 1.0472,
+              "buggy_lfc": 0,
+              "fixed_lfc": 0.981,
+              "abs_delta": 0.981,
+              "padj": 5.135e-06,
+              "voom_lfc": 0.9428,
+              "wilcox_auc": 0.8594
+            },
+            {
+              "gene": "ENSG00000111011",
+              "baseMean": 3040.99,
+              "unshrunk_lfc": 0.4762,
+              "buggy_lfc": -0.2631,
+              "fixed_lfc": 0.433,
+              "abs_delta": 0.6961,
+              "padj": 0.0002,
+              "voom_lfc": 0.3545,
+              "wilcox_auc": 0.8299
+            },
+            {
+              "gene": "ENSG00000006704",
+              "baseMean": 1203.32,
+              "unshrunk_lfc": 0.3624,
+              "buggy_lfc": -0.2865,
+              "fixed_lfc": 0.3087,
+              "abs_delta": 0.5952,
+              "padj": 0.0027,
+              "voom_lfc": 0.2901,
+              "wilcox_auc": 0.7846
+            },
+            {
+              "gene": "ENSG00000110172",
+              "baseMean": 925.22,
+              "unshrunk_lfc": 0.6451,
+              "buggy_lfc": 0,
+              "fixed_lfc": 0.4209,
+              "abs_delta": 0.4209,
+              "padj": 0.0459,
+              "voom_lfc": 0.475,
+              "wilcox_auc": 0.6757
+            },
+            {
+              "gene": "ENSG00000171970",
+              "baseMean": 86.25,
+              "unshrunk_lfc": 0.5287,
+              "buggy_lfc": 0,
+              "fixed_lfc": 0.3846,
+              "abs_delta": 0.3846,
+              "padj": 0.0278,
+              "voom_lfc": 0.361,
+              "wilcox_auc": 0.7143
+            },
+            {
+              "gene": "ENSG00000120071",
+              "baseMean": 1692.29,
+              "unshrunk_lfc": 0.3756,
+              "buggy_lfc": 0,
+              "fixed_lfc": 0.2807,
+              "abs_delta": 0.2807,
+              "padj": 0.0235,
+              "voom_lfc": 0.3288,
+              "wilcox_auc": 0.7596
+            },
+            {
+              "gene": "ENSG00000123268",
+              "baseMean": 536.37,
+              "unshrunk_lfc": 0.335,
+              "buggy_lfc": 0,
+              "fixed_lfc": 0.2123,
+              "abs_delta": 0.2123,
+              "padj": 0.0494,
+              "voom_lfc": 0.2922,
+              "wilcox_auc": 0.7528
+            },
+            {
+              "gene": "ENSG00000166866",
+              "baseMean": 1.31,
+              "unshrunk_lfc": 2.1165,
+              "buggy_lfc": 0,
+              "fixed_lfc": 0,
+              "abs_delta": 0,
+              "padj": 0.0426,
+              "voom_lfc": 0.4964,
+              "wilcox_auc": 0.6066
+            },
+            {
+              "gene": "ENSG00000145107",
+              "baseMean": 7.31,
+              "unshrunk_lfc": -1.3595,
+              "buggy_lfc": 0,
+              "fixed_lfc": 0,
+              "abs_delta": 0,
+              "padj": 0.0316,
+              "voom_lfc": -0.6736,
+              "wilcox_auc": 0.3367
+            },
+            {
+              "gene": "ENSG00000196326",
+              "baseMean": 3.32,
+              "unshrunk_lfc": -3.9392,
+              "buggy_lfc": 0,
+              "fixed_lfc": 0,
+              "abs_delta": 0,
+              "padj": 0.0322,
+              "voom_lfc": -0.46,
+              "wilcox_auc": 0.4671
+            }
+          ],
+          "top_sig_shifts": [
+            {
+              "gene": "ENSG00000128917",
+              "baseMean": 20.97,
+              "unshrunk_lfc": 2.0623,
+              "buggy_lfc": 0,
+              "fixed_lfc": 1.9447,
+              "abs_delta": 1.9447,
+              "padj": 2.786e-07
+            },
+            {
+              "gene": "ENSG00000188039",
+              "baseMean": 2.11,
+              "unshrunk_lfc": 2.187,
+              "buggy_lfc": 0,
+              "fixed_lfc": 1.9012,
+              "abs_delta": 1.9012,
+              "padj": 0.0046
+            },
+            {
+              "gene": "ENSG00000157551",
+              "baseMean": 4.83,
+              "unshrunk_lfc": -2.2046,
+              "buggy_lfc": 0,
+              "fixed_lfc": -1.6625,
+              "abs_delta": 1.6625,
+              "padj": 0.0168
+            },
+            {
+              "gene": "ENSG00000132002",
+              "baseMean": 4654.99,
+              "unshrunk_lfc": 1.7157,
+              "buggy_lfc": 0,
+              "fixed_lfc": 1.6154,
+              "abs_delta": 1.6154,
+              "padj": 5.748e-07
+            },
+            {
+              "gene": "ENSG00000237330",
+              "baseMean": 13.41,
+              "unshrunk_lfc": 1.7253,
+              "buggy_lfc": 0,
+              "fixed_lfc": 1.4405,
+              "abs_delta": 1.4405,
+              "padj": 0.0049
+            },
+            {
+              "gene": "ENSG00000089116",
+              "baseMean": 2.31,
+              "unshrunk_lfc": 1.7907,
+              "buggy_lfc": 0,
+              "fixed_lfc": 1.3896,
+              "abs_delta": 1.3896,
+              "padj": 0.0143
+            },
+            {
+              "gene": "ENSG00000204388",
+              "baseMean": 4298.22,
+              "unshrunk_lfc": 1.5348,
+              "buggy_lfc": 0,
+              "fixed_lfc": 1.2933,
+              "abs_delta": 1.2933,
+              "padj": 0.005
+            },
+            {
+              "gene": "ENSG00000130222",
+              "baseMean": 1814.27,
+              "unshrunk_lfc": 2.1928,
+              "buggy_lfc": 0.8357,
+              "fixed_lfc": 2.1132,
+              "abs_delta": 1.2775,
+              "padj": 3.129e-11
+            },
+            {
+              "gene": "ENSG00000166401",
+              "baseMean": 235.27,
+              "unshrunk_lfc": -1.3219,
+              "buggy_lfc": 0,
+              "fixed_lfc": -1.1041,
+              "abs_delta": 1.1041,
+              "padj": 0.0044
+            },
+            {
+              "gene": "ENSG00000185022",
+              "baseMean": 628.39,
+              "unshrunk_lfc": 1.1124,
+              "buggy_lfc": 0,
+              "fixed_lfc": 1.0369,
+              "abs_delta": 1.0369,
+              "padj": 5.535e-06
+            }
+          ]
+        },
+        "secondary_subset_GSE117192": {
+          "primary_contrast": "GSE117192_hypoxia_vs_normoxia (11v11, fitType=local, apeglm)",
+          "n_genes_tested": 22639,
+          "n_sig05": 1557,
+          "n_replaced": 253,
+          "n_total_flips": 120,
+          "n_sig_flips": 0,
+          "n_sig_delta_ge_1": 2,
+          "max_abs_delta_sig": 2.4629,
+          "voom_fixed": 0,
+          "voom_total": 0,
+          "wilcox_fixed": 0,
+          "wilcox_total": 0,
+          "top_sig_flips": [],
+          "top_sig_shifts": [
+            {
+              "gene": "ENSG00000129152",
+              "baseMean": 4.04,
+              "unshrunk_lfc": 2.9455,
+              "buggy_lfc": 0.085,
+              "fixed_lfc": 2.5479,
+              "abs_delta": 2.4629,
+              "padj": 0.0014
+            },
+            {
+              "gene": "ENSG00000103460",
+              "baseMean": 9.12,
+              "unshrunk_lfc": 2.2019,
+              "buggy_lfc": 0.0111,
+              "fixed_lfc": 1.2825,
+              "abs_delta": 1.2714,
+              "padj": 0.0488
+            },
+            {
+              "gene": "ENSG00000164106",
+              "baseMean": 12.75,
+              "unshrunk_lfc": 1.2358,
+              "buggy_lfc": 0.0589,
+              "fixed_lfc": 0.8167,
+              "abs_delta": 0.7578,
+              "padj": 0.0493
+            },
+            {
+              "gene": "ENSG00000143590",
+              "baseMean": 106.3,
+              "unshrunk_lfc": 1.9576,
+              "buggy_lfc": 1.2981,
+              "fixed_lfc": 1.8372,
+              "abs_delta": 0.539,
+              "padj": 6.371e-07
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pmcid": "PMC9720889",
+      "pmid": "35931033",
+      "doi": "10.1016/j.stem.2022.06.013",
+      "journal": "Cell stem cell",
+      "pub_date": "2022-08-04",
+      "title": "Lymphatics and fibroblasts support intestinal stem cells in homeostasis and injury",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.24.0",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 36,
+      "max_cell_n": 3,
+      "crosses_n_ge_7": false,
+      "count_matrix_type": "raw_integer_counts",
+      "design_formula": "~ population (within-tissue pairwise comparisons of sorted stromal populations in SI and colon)",
+      "verified_cell_counts": {
+        "GSE185348_12_GSMs": {
+          "SI_GFPneg": 3,
+          "SI_GFPpos": 3,
+          "Colon_GFPneg": 3,
+          "Colon_GFPpos": 3
+        },
+        "GSE185350_24_GSMs": {
+          "SI_CD31-RSPO3-": 3,
+          "SI_CD31+RSPO3-": 3,
+          "SI_CD31-RSPO3+": 3,
+          "SI_CD31+RSPO3+": 3,
+          "Colon_CD31-RSPO3-": 3,
+          "Colon_CD31+RSPO3-": 3,
+          "Colon_CD31-RSPO3+": 3,
+          "Colon_CD31+RSPO3+": 3
+        }
+      },
+      "accessions_checked": [
+        "GSE185348",
+        "GSE185350",
+        "GSE185354"
+      ],
+      "verification_evidence": "Audited primary XML and live GEO GSM metadata for both bulk RNA-seq series: GSE185348 has 12 GSMs (2 tissues x 2 Rspo3-GFP populations x n=3 replicates) and GSE185350 has 24 GSMs (2 tissues x 4 CD31/RSPO3 populations x n=3 replicates; Fig. 3B explicitly confirms 'n = 3 mice per group'). GSE185354 is 10x scRNA-seq (7 GSMs, analyzed with Seurat). Every DESeq2 + apeglm cell has n=3 < 7.",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC8928680",
+      "pmid": "35300613",
+      "doi": "10.1186/s12870-022-03509-9",
+      "journal": "BMC Plant Biology",
+      "pub_date": "2022-03-17",
+      "title": "Comparative transcriptomics of wild and commercial Citrus during early ripening reveals how domestication shaped fruit gene expression",
+      "classification": "BLOCKED_DATA",
+      "immunity_reason": null,
+      "block_reason": "fastq_only_no_count_matrix",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.26",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 42,
+      "max_cell_n": 15,
+      "crosses_n_ge_7": true,
+      "count_matrix_type": "fastq_only",
+      "design_formula": "~ species/group (pairwise citrus cultivars n=3v3 AND grouped comparisons: citron+lemon 6 vs rest 15, yellow 9 vs red 12 per tissue)",
+      "verified_cell_counts": {
+        "per_tissue_21_samples": {
+          "yellow_citron_lemon_pummelo": 9,
+          "red_oranges_mandarins": 12,
+          "citron_lemon": 6,
+          "rest": 15
+        }
+      },
+      "accessions_checked": [
+        "PRJNA785525",
+        "12870_2022_3509_MOESM2_ESM.xlsx"
+      ],
+      "verification_evidence": "Primary XML confirms DESeq2 v1.26 + apeglm (svalue<0.01) on 7 citrus cultivars x 3 replicates = 21 samples per tissue (flavedo & pulp), including grouped comparisons crossing n>=7 (6 vs 15 and 9 vs 12; Fig. S2, Table S3). Downloaded and inspected MOESM2_ESM.xlsx on compute-host: sheets ['Table S1'..'Table S7'] contain only RT-qPCR, locus IDs, GO terms, ASE genes, promoter motifs, primers, and SRA accessions \u2014 zero raw gene count matrix. PRJNA785525 deposits raw SRA FASTQ reads only.",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC8829779",
+      "pmid": "35169685",
+      "doi": "10.1016/j.isci.2022.103780",
+      "journal": "iScience",
+      "pub_date": "2022-01-15",
+      "title": "Development of human alveolar epithelial cell models to study distal lung biology and disease",
+      "classification": "REPLAYED_SIG_FLIP",
+      "immunity_reason": null,
+      "block_reason": null,
+      "shrinkage_type": "normal",
+      "deseq2_version": "1.46.0 (replay; paper Bioconductor 3.14 / R 3.6.0)",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 17,
+      "max_cell_n": 8,
+      "crosses_n_ge_7": true,
+      "count_matrix_type": "geo_partek_flow_raw_integer_counts",
+      "design_formula": "~ group (reference = all 8 established AEC lines [n=8 >= 7] vs primary AT1-like [n=6], primary AT2 [n=2], HLF [n=1]; lfcShrink type='normal')",
+      "verified_cell_counts": {
+        "GSE164513_in_house_17": {
+          "AEC_lines": 8,
+          "AT1_like": 6,
+          "AT2": 2,
+          "HLF": 1
+        }
+      },
+      "accessions_checked": [
+        "GSE164513",
+        "GSE164515",
+        "GSE84273",
+        "EuropePMC:PMC8829779/mmc1.pdf"
+      ],
+      "verification_evidence": "Primary XML explicitly states DESeq2 default parameters with reference group = all established AEC lines (n=8 samples >= 7), genes with zero reads filtered out, and lfcShrink(..., type='normal') for visualization/ranking (published DEG cutoff |LFC|>2 & BH padj<0.05). Downloaded exact Partek Flow STAR/GENCODE v29 rounded integer count table GSE164513_AEC_lines-HLF-Primary_AECs_raw_counts_table.csv.gz (44,182 genes x 17 in-house samples: all 8 reference AEC lines, 6 primary AT1-like, 2 primary AT2, 1 HLF-133; note 3rd primary donor AEC-m in GSE84273 deposited .bw bigWig only and external ENCODE/DBTSS FASTQs were re-quantified in Partek Flow). Replayed exact DESeq2 + lfcShrink(type='normal') on compute-host: 43,633 genes retained (rowSums>0), 18,139 Cook's-replaced genes. Primary contrast group_AT1_like_vs_AEC_lines (6v8): 14,035 sig05, 225 total flips, 64 significant sign flips (64/64 = 100% limma-voom agreement, 64/64 = 100% Wilcoxon AUC agreement), 116 sig |delta|>=1, max_abs_delta_sig=7.4268 (43/64 flips exceed the paper's own |LFC|>2 & padj<0.05 threshold; top flips: ESRG -5.3238 vs +2.1030 |delta|=7.4268 padj=3.78e-3, ANKRD30BL -3.9386 vs +2.4764, KRT6A baseMean=251.8 -3.5411 vs +2.7563 |delta|=6.2974 padj=1.14e-3, NMNAT3, UPK1B, IGF1). Secondary contrast group_AT2_vs_AEC_lines (2v8): 18,099 sig05, 101 total flips, 29 significant sign flips (29/29 limma-voom, 29/29 Wilcoxon AUC), 242 sig |delta|>=1, max_abs_delta_sig=7.9359 (RHCG -3.8546 vs +4.0813, ESRG padj=4.73e-13, DSG3 -3.6568 vs +3.1896, IL1B baseMean=129.6 -0.0829 vs +5.0155 padj=3.31e-7); published DEG count cross-check yields 13,898 (buggy) / 14,009 (fixed) DEGs at |LFC|>2 & padj<0.05 vs 14,404 published in Fig. 2E.",
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC8829779.R",
+      "sig_flip_summary": {
+        "primary_contrast": "group_AT1_like_vs_AEC_lines",
+        "n_genes_tested": 43633,
+        "n_replaced": 18139,
+        "n_total_flips": 225,
+        "n_sig_flips": 64,
+        "n_sig_delta_ge_1": 116,
+        "max_abs_delta_sig": 7.4268,
+        "voom_fixed": 64,
+        "voom_total": 64,
+        "wilcox_fixed": 64,
+        "wilcox_total": 64,
+        "top_sig_flips": [
+          {
+            "gene": "ESRG",
+            "baseMean": 16.19,
+            "unshrunk_lfc": 2.4362,
+            "buggy_lfc": -5.3238,
+            "fixed_lfc": 2.103,
+            "abs_delta": 7.4268,
+            "padj": 0.0038,
+            "voom_lfc": 0.9103,
+            "wilcox_auc": 0.8542
+          },
+          {
+            "gene": "ANKRD30BL",
+            "baseMean": 6.55,
+            "unshrunk_lfc": 3.5117,
+            "buggy_lfc": -3.9386,
+            "fixed_lfc": 2.4764,
+            "abs_delta": 6.4151,
+            "padj": 0.012,
+            "voom_lfc": 0.7919,
+            "wilcox_auc": 0.8021
+          },
+          {
+            "gene": "KRT6A",
+            "baseMean": 251.82,
+            "unshrunk_lfc": 2.9747,
+            "buggy_lfc": -3.5411,
+            "fixed_lfc": 2.7563,
+            "abs_delta": 6.2974,
+            "padj": 0.0011,
+            "voom_lfc": 1.5052,
+            "wilcox_auc": 0.75
+          },
+          {
+            "gene": "AC019322.4",
+            "baseMean": 13.9,
+            "unshrunk_lfc": 2.4163,
+            "buggy_lfc": -4.004,
+            "fixed_lfc": 1.8983,
+            "abs_delta": 5.9023,
+            "padj": 0.0339,
+            "voom_lfc": 0.8356,
+            "wilcox_auc": 0.7917
+          },
+          {
+            "gene": "AD000090.1",
+            "baseMean": 1.95,
+            "unshrunk_lfc": 3.5016,
+            "buggy_lfc": -2.5226,
+            "fixed_lfc": 2.7234,
+            "abs_delta": 5.246,
+            "padj": 0.0091,
+            "voom_lfc": 1.4722,
+            "wilcox_auc": 0.8542
+          },
+          {
+            "gene": "OR1A1",
+            "baseMean": 7.44,
+            "unshrunk_lfc": 3.0467,
+            "buggy_lfc": -2.6079,
+            "fixed_lfc": 2.1153,
+            "abs_delta": 4.7232,
+            "padj": 0.0316,
+            "voom_lfc": 0.623,
+            "wilcox_auc": 0.7083
+          },
+          {
+            "gene": "NMNAT3",
+            "baseMean": 44.88,
+            "unshrunk_lfc": 1.5736,
+            "buggy_lfc": -3.0237,
+            "fixed_lfc": 1.5026,
+            "abs_delta": 4.5263,
+            "padj": 0.0018,
+            "voom_lfc": 0.6166,
+            "wilcox_auc": 0.8333
+          },
+          {
+            "gene": "AL583827.1",
+            "baseMean": 6.65,
+            "unshrunk_lfc": 3.4297,
+            "buggy_lfc": -1.9656,
+            "fixed_lfc": 2.5595,
+            "abs_delta": 4.5251,
+            "padj": 0.0051,
+            "voom_lfc": 1.314,
+            "wilcox_auc": 0.875
+          },
+          {
+            "gene": "AC008507.3",
+            "baseMean": 8.14,
+            "unshrunk_lfc": 2.8973,
+            "buggy_lfc": -2.5694,
+            "fixed_lfc": 1.9242,
+            "abs_delta": 4.4936,
+            "padj": 0.0388,
+            "voom_lfc": 0.404,
+            "wilcox_auc": 0.7292
+          },
+          {
+            "gene": "AL158064.1",
+            "baseMean": 9.44,
+            "unshrunk_lfc": 3.1825,
+            "buggy_lfc": -1.8576,
+            "fixed_lfc": 2.5521,
+            "abs_delta": 4.4097,
+            "padj": 0.0039,
+            "voom_lfc": 1.951,
+            "wilcox_auc": 0.875
+          },
+          {
+            "gene": "UPK1B",
+            "baseMean": 25.78,
+            "unshrunk_lfc": 2.2216,
+            "buggy_lfc": -2.5222,
+            "fixed_lfc": 1.8792,
+            "abs_delta": 4.4014,
+            "padj": 0.039,
+            "voom_lfc": 0.5784,
+            "wilcox_auc": 0.6667
+          },
+          {
+            "gene": "LINC01427",
+            "baseMean": 10.07,
+            "unshrunk_lfc": 3.4257,
+            "buggy_lfc": -1.8148,
+            "fixed_lfc": 2.3921,
+            "abs_delta": 4.2069,
+            "padj": 0.0056,
+            "voom_lfc": 1.1919,
+            "wilcox_auc": 0.875
+          },
+          {
+            "gene": "IGF1",
+            "baseMean": 4.23,
+            "unshrunk_lfc": 3.0911,
+            "buggy_lfc": -1.7681,
+            "fixed_lfc": 2.4073,
+            "abs_delta": 4.1753,
+            "padj": 0.0036,
+            "voom_lfc": 1.2325,
+            "wilcox_auc": 0.875
+          },
+          {
+            "gene": "OR5AS1",
+            "baseMean": 19.74,
+            "unshrunk_lfc": 3.127,
+            "buggy_lfc": -1.5604,
+            "fixed_lfc": 2.4936,
+            "abs_delta": 4.054,
+            "padj": 0.0046,
+            "voom_lfc": 2.1382,
+            "wilcox_auc": 0.8542
+          },
+          {
+            "gene": "PCAT14",
+            "baseMean": 10.6,
+            "unshrunk_lfc": 3.5525,
+            "buggy_lfc": -1.2628,
+            "fixed_lfc": 2.7104,
+            "abs_delta": 3.9732,
+            "padj": 0.0026,
+            "voom_lfc": 1.8106,
+            "wilcox_auc": 0.875
+          }
+        ]
+      },
+      "replay_metrics": {
+        "primary_contrast_AT1_like_vs_AEC_lines": {
+          "primary_contrast": "group_AT1_like_vs_AEC_lines",
+          "n_genes_tested": 43633,
+          "n_sig05": 14035,
+          "n_replaced": 18139,
+          "n_total_flips": 225,
+          "n_sig_flips": 64,
+          "n_sig_delta_ge_1": 116,
+          "max_abs_delta_sig": 7.4268,
+          "voom_fixed": 64,
+          "voom_total": 64,
+          "wilcox_fixed": 64,
+          "wilcox_total": 64,
+          "n_pub_lfc2_bug": 6494,
+          "n_pub_lfc2_fix": 6545,
+          "n_flips_at_pub_lfc2": 43,
+          "top_sig_flips": [
+            {
+              "gene": "ESRG",
+              "baseMean": 16.19,
+              "unshrunk_lfc": 2.4362,
+              "buggy_lfc": -5.3238,
+              "fixed_lfc": 2.103,
+              "abs_delta": 7.4268,
+              "padj": 0.0038,
+              "voom_lfc": 0.9103,
+              "wilcox_auc": 0.8542
+            },
+            {
+              "gene": "ANKRD30BL",
+              "baseMean": 6.55,
+              "unshrunk_lfc": 3.5117,
+              "buggy_lfc": -3.9386,
+              "fixed_lfc": 2.4764,
+              "abs_delta": 6.4151,
+              "padj": 0.012,
+              "voom_lfc": 0.7919,
+              "wilcox_auc": 0.8021
+            },
+            {
+              "gene": "KRT6A",
+              "baseMean": 251.82,
+              "unshrunk_lfc": 2.9747,
+              "buggy_lfc": -3.5411,
+              "fixed_lfc": 2.7563,
+              "abs_delta": 6.2974,
+              "padj": 0.0011,
+              "voom_lfc": 1.5052,
+              "wilcox_auc": 0.75
+            },
+            {
+              "gene": "AC019322.4",
+              "baseMean": 13.9,
+              "unshrunk_lfc": 2.4163,
+              "buggy_lfc": -4.004,
+              "fixed_lfc": 1.8983,
+              "abs_delta": 5.9023,
+              "padj": 0.0339,
+              "voom_lfc": 0.8356,
+              "wilcox_auc": 0.7917
+            },
+            {
+              "gene": "AD000090.1",
+              "baseMean": 1.95,
+              "unshrunk_lfc": 3.5016,
+              "buggy_lfc": -2.5226,
+              "fixed_lfc": 2.7234,
+              "abs_delta": 5.246,
+              "padj": 0.0091,
+              "voom_lfc": 1.4722,
+              "wilcox_auc": 0.8542
+            },
+            {
+              "gene": "OR1A1",
+              "baseMean": 7.44,
+              "unshrunk_lfc": 3.0467,
+              "buggy_lfc": -2.6079,
+              "fixed_lfc": 2.1153,
+              "abs_delta": 4.7232,
+              "padj": 0.0316,
+              "voom_lfc": 0.623,
+              "wilcox_auc": 0.7083
+            },
+            {
+              "gene": "NMNAT3",
+              "baseMean": 44.88,
+              "unshrunk_lfc": 1.5736,
+              "buggy_lfc": -3.0237,
+              "fixed_lfc": 1.5026,
+              "abs_delta": 4.5263,
+              "padj": 0.0018,
+              "voom_lfc": 0.6166,
+              "wilcox_auc": 0.8333
+            },
+            {
+              "gene": "AL583827.1",
+              "baseMean": 6.65,
+              "unshrunk_lfc": 3.4297,
+              "buggy_lfc": -1.9656,
+              "fixed_lfc": 2.5595,
+              "abs_delta": 4.5251,
+              "padj": 0.0051,
+              "voom_lfc": 1.314,
+              "wilcox_auc": 0.875
+            },
+            {
+              "gene": "AC008507.3",
+              "baseMean": 8.14,
+              "unshrunk_lfc": 2.8973,
+              "buggy_lfc": -2.5694,
+              "fixed_lfc": 1.9242,
+              "abs_delta": 4.4936,
+              "padj": 0.0388,
+              "voom_lfc": 0.404,
+              "wilcox_auc": 0.7292
+            },
+            {
+              "gene": "AL158064.1",
+              "baseMean": 9.44,
+              "unshrunk_lfc": 3.1825,
+              "buggy_lfc": -1.8576,
+              "fixed_lfc": 2.5521,
+              "abs_delta": 4.4097,
+              "padj": 0.0039,
+              "voom_lfc": 1.951,
+              "wilcox_auc": 0.875
+            },
+            {
+              "gene": "UPK1B",
+              "baseMean": 25.78,
+              "unshrunk_lfc": 2.2216,
+              "buggy_lfc": -2.5222,
+              "fixed_lfc": 1.8792,
+              "abs_delta": 4.4014,
+              "padj": 0.039,
+              "voom_lfc": 0.5784,
+              "wilcox_auc": 0.6667
+            },
+            {
+              "gene": "LINC01427",
+              "baseMean": 10.07,
+              "unshrunk_lfc": 3.4257,
+              "buggy_lfc": -1.8148,
+              "fixed_lfc": 2.3921,
+              "abs_delta": 4.2069,
+              "padj": 0.0056,
+              "voom_lfc": 1.1919,
+              "wilcox_auc": 0.875
+            },
+            {
+              "gene": "IGF1",
+              "baseMean": 4.23,
+              "unshrunk_lfc": 3.0911,
+              "buggy_lfc": -1.7681,
+              "fixed_lfc": 2.4073,
+              "abs_delta": 4.1753,
+              "padj": 0.0036,
+              "voom_lfc": 1.2325,
+              "wilcox_auc": 0.875
+            },
+            {
+              "gene": "OR5AS1",
+              "baseMean": 19.74,
+              "unshrunk_lfc": 3.127,
+              "buggy_lfc": -1.5604,
+              "fixed_lfc": 2.4936,
+              "abs_delta": 4.054,
+              "padj": 0.0046,
+              "voom_lfc": 2.1382,
+              "wilcox_auc": 0.8542
+            },
+            {
+              "gene": "PCAT14",
+              "baseMean": 10.6,
+              "unshrunk_lfc": 3.5525,
+              "buggy_lfc": -1.2628,
+              "fixed_lfc": 2.7104,
+              "abs_delta": 3.9732,
+              "padj": 0.0026,
+              "voom_lfc": 1.8106,
+              "wilcox_auc": 0.875
+            }
+          ]
+        },
+        "secondary_contrast_AT2_vs_AEC_lines": {
+          "primary_contrast": "group_AT2_vs_AEC_lines",
+          "n_genes_tested": 43633,
+          "n_sig05": 18099,
+          "n_replaced": 18139,
+          "n_total_flips": 101,
+          "n_sig_flips": 29,
+          "n_sig_delta_ge_1": 242,
+          "max_abs_delta_sig": 7.9359,
+          "voom_fixed": 29,
+          "voom_total": 29,
+          "wilcox_fixed": 29,
+          "wilcox_total": 29,
+          "n_pub_lfc2_bug": 13898,
+          "n_pub_lfc2_fix": 14009,
+          "n_flips_at_pub_lfc2": 27,
+          "top_sig_flips": [
+            {
+              "gene": "RHCG",
+              "baseMean": 2.55,
+              "unshrunk_lfc": 4.737,
+              "buggy_lfc": -3.8546,
+              "fixed_lfc": 4.0813,
+              "abs_delta": 7.9359,
+              "padj": 0.0022,
+              "voom_lfc": 2.1075,
+              "wilcox_auc": 0.75
+            },
+            {
+              "gene": "ESRG",
+              "baseMean": 16.19,
+              "unshrunk_lfc": 6.9894,
+              "buggy_lfc": -0.9548,
+              "fixed_lfc": 6.4989,
+              "abs_delta": 7.4537,
+              "padj": 4.728e-13,
+              "voom_lfc": 5.8145,
+              "wilcox_auc": 0.875
+            },
+            {
+              "gene": "DSG3",
+              "baseMean": 19.35,
+              "unshrunk_lfc": 3.5129,
+              "buggy_lfc": -3.6568,
+              "fixed_lfc": 3.1896,
+              "abs_delta": 6.8463,
+              "padj": 0.009,
+              "voom_lfc": 2.4484,
+              "wilcox_auc": 0.75
+            },
+            {
+              "gene": "ANKRD30BL",
+              "baseMean": 6.55,
+              "unshrunk_lfc": 7.3783,
+              "buggy_lfc": -0.5388,
+              "fixed_lfc": 5.9571,
+              "abs_delta": 6.496,
+              "padj": 0,
+              "voom_lfc": 5.411,
+              "wilcox_auc": 0.875
+            },
+            {
+              "gene": "TMEM212",
+              "baseMean": 3.84,
+              "unshrunk_lfc": 7.1073,
+              "buggy_lfc": -0.225,
+              "fixed_lfc": 5.8652,
+              "abs_delta": 6.0902,
+              "padj": 5.88e-06,
+              "voom_lfc": 4.72,
+              "wilcox_auc": 0.875
+            },
+            {
+              "gene": "AC010970.1",
+              "baseMean": 2.09,
+              "unshrunk_lfc": 6.4302,
+              "buggy_lfc": -1.7486,
+              "fixed_lfc": 4.3052,
+              "abs_delta": 6.0538,
+              "padj": 0.0493,
+              "voom_lfc": 3.1347,
+              "wilcox_auc": 0.875
+            },
+            {
+              "gene": "AC019322.4",
+              "baseMean": 13.9,
+              "unshrunk_lfc": 6.5923,
+              "buggy_lfc": -0.2007,
+              "fixed_lfc": 5.7331,
+              "abs_delta": 5.9338,
+              "padj": 3.815e-06,
+              "voom_lfc": 5.7119,
+              "wilcox_auc": 0.875
+            },
+            {
+              "gene": "MIR663AHG",
+              "baseMean": 4.46,
+              "unshrunk_lfc": 3.2274,
+              "buggy_lfc": -2.9135,
+              "fixed_lfc": 2.9823,
+              "abs_delta": 5.8958,
+              "padj": 0.0011,
+              "voom_lfc": 2.1279,
+              "wilcox_auc": 0.875
+            },
+            {
+              "gene": "AC087473.1",
+              "baseMean": 7.99,
+              "unshrunk_lfc": 4.8587,
+              "buggy_lfc": -1.2442,
+              "fixed_lfc": 4.617,
+              "abs_delta": 5.8612,
+              "padj": 5.37e-07,
+              "voom_lfc": 3.5431,
+              "wilcox_auc": 0.875
+            },
+            {
+              "gene": "LINC02503",
+              "baseMean": 3.05,
+              "unshrunk_lfc": 6.7802,
+              "buggy_lfc": -0.6198,
+              "fixed_lfc": 5.225,
+              "abs_delta": 5.8447,
+              "padj": 0.0019,
+              "voom_lfc": 4.4276,
+              "wilcox_auc": 0.875
+            },
+            {
+              "gene": "CLCA4",
+              "baseMean": 2.66,
+              "unshrunk_lfc": 4.6185,
+              "buggy_lfc": -2.1108,
+              "fixed_lfc": 3.7028,
+              "abs_delta": 5.8137,
+              "padj": 0.0158,
+              "voom_lfc": 1.6455,
+              "wilcox_auc": 0.75
+            },
+            {
+              "gene": "IL1B",
+              "baseMean": 129.58,
+              "unshrunk_lfc": 5.2792,
+              "buggy_lfc": -0.0829,
+              "fixed_lfc": 5.0155,
+              "abs_delta": 5.0984,
+              "padj": 3.306e-07,
+              "voom_lfc": 4.2147,
+              "wilcox_auc": 0.75
+            },
+            {
+              "gene": "LINC01873",
+              "baseMean": 6.95,
+              "unshrunk_lfc": 4.5782,
+              "buggy_lfc": -0.6683,
+              "fixed_lfc": 4.345,
+              "abs_delta": 5.0134,
+              "padj": 5.315e-06,
+              "voom_lfc": 3.4422,
+              "wilcox_auc": 0.875
+            },
+            {
+              "gene": "AC090099.1",
+              "baseMean": 7.18,
+              "unshrunk_lfc": 5.7147,
+              "buggy_lfc": -0.0335,
+              "fixed_lfc": 4.8654,
+              "abs_delta": 4.899,
+              "padj": 0.0002,
+              "voom_lfc": 4.5713,
+              "wilcox_auc": 0.875
+            },
+            {
+              "gene": "LINC00504",
+              "baseMean": 17.2,
+              "unshrunk_lfc": 4.2646,
+              "buggy_lfc": -0.6112,
+              "fixed_lfc": 4.1326,
+              "abs_delta": 4.7438,
+              "padj": 5.23e-08,
+              "voom_lfc": 3.3738,
+              "wilcox_auc": 0.875
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pmcid": "PMC8846589",
+      "pmid": "34939935",
+      "doi": "10.7554/eLife.74336",
+      "journal": "eLife",
+      "pub_date": "2021-12-23",
+      "title": "Cnidarian hair cell development illuminates an ancient role for the class IV POU transcription factor in defining mechanoreceptor identity",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "unspecified (paper)",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 8,
+      "max_cell_n": 4,
+      "crosses_n_ge_7": false,
+      "count_matrix_type": "raw_integer_counts",
+      "design_formula": "~ condition (POU_ko vs POU_wt, n=4 vs 4)",
+      "verified_cell_counts": {
+        "POU_ko": 4,
+        "POU_wt": 4
+      },
+      "accessions_checked": [
+        "E-MTAB-8658",
+        "github:pyrosilesl97/POU-IV_analysis",
+        "PRJNA767103"
+      ],
+      "verification_evidence": "Audited verbatim GitHub pyrosilesl97/POU-IV_analysis Data_analysis.R (L160-179) and alignment/counts_table_DGE.txt directly on compute-host: exact 8 samples = 4 POU_ko (ERR3809532-35) vs 4 POU_wt (ERR3809536-39) with `design = ~ condition` and `lfcShrink(dds, coef=2, type='apeglm')`. Max cell size n=4 < 7 (minReplicatesForReplace=7); PRJNA767103 is ChIP-seq (n=3).",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC8432849",
+      "pmid": "34506481",
+      "doi": "10.1371/journal.pgen.1009785",
+      "journal": "PLoS Genetics",
+      "pub_date": "2021-09-10",
+      "title": "Mediator complex proximal Tail subunit MED30 is critical for Mediator core stability and cardiomyocyte transcriptional network",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.12.4 (paper text; also states apeglm)",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 12,
+      "max_cell_n": 3,
+      "crosses_n_ge_7": false,
+      "count_matrix_type": "rpkm_summary_on_geo",
+      "design_formula": "~ genotype (E10.5 MED30-cKO vs WT, n=3v3; 4wk post-TAM MED30-icKO vs WT, n=3v3)",
+      "verified_cell_counts": {
+        "E10.5": {
+          "WT": 3,
+          "MED30_cKO": 3
+        },
+        "4wk_post_TAM": {
+          "WT": 3,
+          "MED30_icKO": 3
+        }
+      },
+      "accessions_checked": [
+        "GSE181534"
+      ],
+      "verification_evidence": "Live GEO GSM audit of GSE181534 confirms exact 12 RNA-seq samples = E10.5 WT (rep1-3) vs E10.5 MED30-cKO (rep1-3), and 4wk post-TAM WT (rep1-3) vs 4wk post-TAM MED30-icKO (rep1-3). Both DESeq2 + apeglm comparisons have n=3 per group < 7 (minReplicatesForReplace=7).",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    }
+  ]
+}

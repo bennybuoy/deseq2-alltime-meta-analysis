@@ -1,0 +1,537 @@
+{
+  "batch": "replay_alltime_A16",
+  "batch_id": "A16",
+  "worker": "replay-s5b",
+  "verifier": "verifier",
+  "compute_node": "compute-host",
+  "census": "census_alltime",
+  "summary_counts": {
+    "total": 9,
+    "REPLAYED_SIG_FLIP": 1,
+    "REPLAYED_SHIFT_ONLY": 2,
+    "REPLAYED_ZERO_REPLACED": 0,
+    "REPLAYED_NEARMISS": 0,
+    "IMMUNE_CONFIRMED": 3,
+    "BLOCKED_DATA": 2,
+    "DUPLICATE_PREPRINT": 1,
+    "crosses_n_ge_7_true": 5,
+    "crosses_n_ge_7_false": 3,
+    "crosses_n_ge_7_uncertain": 1
+  },
+  "papers": [
+    {
+      "pmcid": "PMC10401952",
+      "pmid": "37546938",
+      "doi": "10.1101/2023.07.21.549930",
+      "journal": "bioRxiv",
+      "pub_date": "2023-07-25",
+      "title": "APOE4/4 is linked to damaging lipid droplets in Alzheimer\u2019s microglia",
+      "classification": "DUPLICATE_PREPRINT",
+      "duplicate_of_pmcid": "PMC10990924",
+      "duplicate_of_doi": "10.1038/s41586-024-07185-7",
+      "duplicate_verified_in": "census_3yr/results/replay_3yr_06a.json (REPLAYED_SHIFT_ONLY)",
+      "immunity_reason": null,
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 10,
+      "crosses_n_ge_7": true,
+      "design_formula": "~ group (Control n=8, AD-APOE3/3 n=8, AD-APOE4/4 n=10 microglia pseudobulk)",
+      "accessions_checked": [
+        "XML batch_16.xml",
+        "census_3yr/results/replay_3yr_06a.json (PMC10990924, GSE254205, github.com/twclab/LDAM)"
+      ],
+      "verification_evidence": "bioRxiv preprint (2023-07-25, DOI 10.1101/2023.07.21.549930) of Nature 2024 PMC10990924 (DOI 10.1038/s41586-024-07185-7, 'APOE4/4 is linked to damaging lipid droplets in Alzheimer's disease microglia'). Identical microglia pseudobulk DESeq2 + apeglm analysis (Control n=8, AD-APOE3/3 n=8, AD-APOE4/4 n=10; GSE254205) already live-replayed and verified as REPLAYED_SHIFT_ONLY in census_3yr/results/replay_3yr_06a.json.",
+      "replay_script": null,
+      "per_paper_json": null,
+      "sig_flip_summary": {
+        "primary_contrast": null,
+        "n_genes_tested": null,
+        "n_replaced": null,
+        "n_total_flips": null,
+        "n_sig_flips": null,
+        "n_sig_delta_ge_1": null,
+        "max_abs_delta_sig": null,
+        "voom_fixed": null,
+        "voom_total": null,
+        "wilcox_fixed": null,
+        "wilcox_total": null,
+        "top_sig_flips": []
+      }
+    },
+    {
+      "pmcid": "PMC10416758",
+      "pmid": "37306759",
+      "doi": "10.1158/0008-5472.CAN-22-3645",
+      "journal": "Cancer Research",
+      "pub_date": "2023-06-12",
+      "title": "Syk Inhibition Reprograms Tumor-Associated Macrophages and Overcomes Gemcitabine-Induced Immunosuppression in Pancreatic Ductal Adenocarcinoma",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 2,
+      "crosses_n_ge_7": false,
+      "design_formula": "~ syk_genetics (IL4-exposed SykMC-WT flox-flox n=2 vs SykMC-KO cre n=2 BMDMs)",
+      "verified_cell_counts": {
+        "GSE115109_BMDM_IL4_flox": 2,
+        "GSE115109_BMDM_IL4_cre": 2,
+        "GSE115109_other_10_conditions_range": "2-3 per cell (30 samples total across 12 biological cells; max cell n=3 < 7)"
+      },
+      "accessions_checked": [
+        "XML batch_16.xml",
+        "GEO GSE115109 (GSE115109_series_matrix.txt.gz, GSE115109_rnaseq_readcounts_trimmed.tsv.gz)"
+      ],
+      "verification_evidence": "Primary XML (batch_16.xml) states verbatim: 'Differential gene expression in the IL4-exposed SykMC-WT and SykMC-KO BMDMs were compared using DESeq2 with apeglm... The results are available at GSE115109.' GEO GSE115109_series_matrix.txt.gz confirms all 30 samples span 12 distinct (cell_type x stimulation x syk_genetics) cells with n=2-3 replicates each; specifically IL4 BMDMs have n=2 flox (S13, S15) vs n=2 cre (S16, S18). Max cell n=2 in target contrast (3 across entire series), strictly < minReplicatesForReplace=7.",
+      "replay_script": null,
+      "per_paper_json": null,
+      "sig_flip_summary": {
+        "primary_contrast": null,
+        "n_genes_tested": null,
+        "n_replaced": null,
+        "n_total_flips": null,
+        "n_sig_flips": null,
+        "n_sig_delta_ge_1": null,
+        "max_abs_delta_sig": null,
+        "voom_fixed": null,
+        "voom_total": null,
+        "wilcox_fixed": null,
+        "wilcox_total": null,
+        "top_sig_flips": []
+      }
+    },
+    {
+      "pmcid": "PMC10244377",
+      "pmid": "37280197",
+      "doi": "10.1038/s41467-023-38797-8",
+      "journal": "Nature Communications",
+      "pub_date": "2023-06-06",
+      "title": "LIS1 RNA-binding orchestrates the mechanosensitive properties of embryonic stem cells in AGO2-dependent and independent ways",
+      "classification": "REPLAYED_SHIFT_ONLY",
+      "immunity_reason": null,
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.46.0",
+      "apeglm_version": "1.28.0",
+      "limma_version": "3.62.1",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 8,
+      "crosses_n_ge_7": true,
+      "design_formula": "~ genotype (OE n=8 [OE1.1-4, OE2.1-4], WT n=4 [WT1.1-4], FLX [F/-] n=8 [F/-1.1-4, F/-2.1-4]; 16/20 replaceable)",
+      "verified_cell_counts": {
+        "OE": 8,
+        "WT": 4,
+        "FLX_F_minus": 8,
+        "total": 20
+      },
+      "accessions_checked": [
+        "XML batch_15.xml",
+        "Springer Nature Supplementary Data 10 (41467_2023_38797_MOESM13_ESM.xlsx: 10a. RNAseqA, 42,655 genes x 20 ComBat_seq-adjusted samples + published OE.vs.F/- apeglm DEGs)",
+        "Springer Nature Supplementary Data 9 (41467_2023_38797_MOESM12_ESM.xlsx: 9a. miRs.A, small RNA-seq unshrunk nbinomWaldTest)",
+        "GEO GSE198390 (GSE198390_RAW.tar: GSM5945441..GSM5945460 unadjusted raw bulk RNA-seq counts)"
+      ],
+      "verification_evidence": "Primary XML (batch_15.xml) confirms bulk RNA-seq used ComBat_seq + DESeq2 v1.34 + lfcShrink(type='apeglm') (whereas MARS-seq used ashr and small RNA-seq used nbinomWaldTest). Published Supplementary Data 10 (MOESM13_ESM.xlsx, 10a. RNAseqA) pools 2 clones x 4 reps for OE (n=8 >= 7) and F/- (n=8 >= 7) alongside WT (n=4), omitting the stat column (apeglm signature). Bit-exact integer counts recovered from MOESM13 DESeq2-normalized counts (max_int_err=9.779e-9 across all 20 samples) reproduce published OE.vs.F/- log2FC with r_all=0.996173 (MAE=0.00840) for buggy apeglm vs r_all=0.995322 for fixed; on replaced genes matched in MOESM13 (n=3 of 6 replaced), published LFCs match BUGGY apeglm (r=0.999753, MAE=0.03622) vs FIXED (r=0.388717, MAE=2.62604), proving split-brain LFCs were published! Live replay yields 32,380 tested, 6,722 sig05, 6 replaced, 2 non-sig sign-flips, 0 sig05 flips, max|\u0394|_sig=0, max|\u0394|_all=4.4310. Unadjusted GSE198390_RAW.tar sensitivity: 32,729 tested, 12 replaced, 6 non-sig flips, 0 sig05 flips, max|\u0394|_all=3.1754.",
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC10244377.R",
+      "per_paper_json": "<ARCHIVE_DIR>/replay_PMC10244377.json",
+      "remote_inputs": "compute-host:<ARCHIVE_DIR>/",
+      "published_match": {
+        "n_matched": 32380,
+        "r_pub_bug_all": 0.9961731,
+        "r_pub_fix_all": 0.99532237,
+        "mae_pub_bug_all": 0.00840007,
+        "mae_pub_fix_all": 0.00864002,
+        "n_replaced_matched": 3,
+        "r_pub_bug_rep": 0.99975304,
+        "r_pub_fix_rep": 0.38871681,
+        "mae_pub_bug_rep": 0.03622101,
+        "mae_pub_fix_rep": 2.62603742,
+        "pub_sig_flips_match_buggy_sign": 0,
+        "pub_sig_flips_match_fixed_sign": 0
+      },
+      "sensitivity_raw_geo": {
+        "n_genes_tested": 32729,
+        "n_sig05": 8017,
+        "n_replaced": 12,
+        "n_total_flips": 6,
+        "n_sig_flips": 0,
+        "max_abs_delta_sig": 0,
+        "max_abs_delta_all": 3.17544813
+      },
+      "sig_flip_summary": {
+        "primary_contrast": "MOESM13_ComBatSeq_OE8_vs_FLX8_in_3grp",
+        "n_genes_tested": 32380,
+        "n_replaced": 6,
+        "n_total_flips": 2,
+        "n_sig_flips": 0,
+        "n_sig_delta_ge_1": 0,
+        "max_abs_delta_sig": 0,
+        "max_abs_delta_all": 4.43103971,
+        "voom_fixed": null,
+        "voom_total": 0,
+        "wilcox_fixed": null,
+        "wilcox_total": 0,
+        "top_sig_flips": []
+      }
+    },
+    {
+      "pmcid": "PMC10234816",
+      "pmid": "37217719",
+      "doi": "10.1038/s41564-023-01393-z",
+      "journal": "Nature Microbiology",
+      "pub_date": "2023-05-22",
+      "title": "Atlas of mRNA translation and decay for bacteria",
+      "classification": "REPLAYED_SHIFT_ONLY",
+      "immunity_reason": null,
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.46.0",
+      "apeglm_version": "1.28.0",
+      "limma_version": "3.62.1",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 9,
+      "crosses_n_ge_7": true,
+      "design_formula": "~ Group (per species in verbatim gsea/stress_FPI-DEG.Rmd: ecol ctr n=9 [>=7], cam=6, frag=3, hs=3, mup=3; bsub ctr n=8 [>=7] + 8 stresses)",
+      "verified_cell_counts": {
+        "ecol": {
+          "ctr": 9,
+          "cam": 6,
+          "frag": 3,
+          "hs": 3,
+          "mup": 3
+        },
+        "bsub": {
+          "ctr": 8,
+          "cam": 5,
+          "frag": 3,
+          "hs": 3,
+          "mup": 2,
+          "salt": 3,
+          "stat24": 3,
+          "stat48": 3,
+          "statd8": 3
+        }
+      },
+      "accessions_checked": [
+        "XML batch_14.xml",
+        "GitHub lilit-nersisyan/Atlas-of-mRNA-translation-and-decay-for-bacteria (gsea/stress_FPI-DEG.Rmd L225-242, gsea/tr_descriptors.zip, gsea/go/{ecol,bsub}/ref/)",
+        "GEO GSE153497 (series matrices verified)"
+      ],
+      "verification_evidence": "Cloned author GitHub repo lilit-nersisyan/Atlas-of-mRNA-translation-and-decay-for-bacteria contains exact input counts (gsea/tr_descriptors.zip, NumOfReadsDownsampled) and verbatim gsea/stress_FPI-DEG.Rmd calling DESeq(dds) + lfcShrink(dds, coef=..., type='apeglm', lfcThreshold=log2(2)) under ~ Group. Both E. coli (ctr n=9 >= 7 across 24 samples) and B. subtilis (ctr n=8 >= 7 across 33 samples) cross minReplicatesForReplace=7. Live replay on compute-host: E. coli triggers Cook's replacement on 2 genes across all 4 stress-vs-ctr contrasts (frag_vs_ctr: 3,198 tested, 1 non-sig sign-flip, 0 sig05 flips, 0 svalue<0.005 flips, max|\u0394|_all=0.3991; hs_vs_ctr: 3,777 tested, 0 flips, max|\u0394|_all=0.9003; mup_vs_ctr: max|\u0394|_all=0.6539; cam_vs_ctr: max|\u0394|_all=0.4702; all max|\u0394|_sig=0). B. subtilis has 0 replaced genes across all 8 stress-vs-ctr contrasts.",
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC10234816.R",
+      "per_paper_json": "<ARCHIVE_DIR>/replay_PMC10234816.json",
+      "remote_inputs": "compute-host:<ARCHIVE_DIR>/",
+      "all_species_summary": {
+        "ecol_contrasts": {
+          "cam_vs_ctr": {
+            "n_genes_tested": 3033,
+            "n_sig05": 423,
+            "n_replaced": 2,
+            "n_total_flips": 0,
+            "n_sig_flips": 0,
+            "n_sval005_flips": 0,
+            "max_abs_delta_sig": 0,
+            "max_abs_delta_all": 0.47019341
+          },
+          "frag_vs_ctr": {
+            "n_genes_tested": 3198,
+            "n_sig05": 339,
+            "n_replaced": 2,
+            "n_total_flips": 1,
+            "n_sig_flips": 0,
+            "n_sval005_flips": 0,
+            "max_abs_delta_sig": 0,
+            "max_abs_delta_all": 0.39914317
+          },
+          "hs_vs_ctr": {
+            "n_genes_tested": 3777,
+            "n_sig05": 763,
+            "n_replaced": 2,
+            "n_total_flips": 0,
+            "n_sig_flips": 0,
+            "n_sval005_flips": 0,
+            "max_abs_delta_sig": 0,
+            "max_abs_delta_all": 0.90032216
+          },
+          "mup_vs_ctr": {
+            "n_genes_tested": 3529,
+            "n_sig05": 813,
+            "n_replaced": 2,
+            "n_total_flips": 0,
+            "n_sig_flips": 0,
+            "n_sval005_flips": 0,
+            "max_abs_delta_sig": 0,
+            "max_abs_delta_all": 0.65389817
+          }
+        },
+        "bsub_n_replaced": 0,
+        "bsub_n_contrasts": 8
+      },
+      "sig_flip_summary": {
+        "primary_contrast": "ecol_frag_vs_ctr (and ecol_hs_vs_ctr max|\u0394|_all=0.9003)",
+        "n_genes_tested": 3198,
+        "n_replaced": 2,
+        "n_total_flips": 1,
+        "n_sig_flips": 0,
+        "n_sig_delta_ge_1": 0,
+        "max_abs_delta_sig": 0.0,
+        "max_abs_delta_all": 0.90032216,
+        "voom_fixed": null,
+        "voom_total": 0,
+        "wilcox_fixed": null,
+        "wilcox_total": 0,
+        "top_sig_flips": []
+      }
+    },
+    {
+      "pmcid": "PMC10047545",
+      "pmid": "36928188",
+      "doi": "10.1371/journal.pgen.1010680",
+      "journal": "PLOS Genetics",
+      "pub_date": "2023-03-16",
+      "title": "Multimodal CRISPR perturbations of GWAS loci associated with coronary artery disease in vascular endothelial cells",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 2,
+      "crosses_n_ge_7": false,
+      "design_formula": "~ experiment_id (9 experiment_id levels x n=2 unique replicates = 18 samples in verbatim scripts/rnaseq.de_analysis.Rmd)",
+      "verified_cell_counts": {
+        "exp1_safe_FES_FURIN": 2,
+        "exp1_sgRNA_06939_FES_FURIN": 2,
+        "exp2_safe_ZNF664_CNNM2": 2,
+        "exp2_sgRNA_06147_ZNF664": 2,
+        "exp3_sgRNA_25344_CNNM2": 2,
+        "exp4_safe_DHX38": 2,
+        "exp4_sgRNA_10966_DHX38": 2,
+        "exp5_safe_MAT2A": 2,
+        "exp5_sgRNA_02249_MAT2A": 2
+      },
+      "accessions_checked": [
+        "XML batch_13.xml",
+        "GitHub FloWuenne/multimodal_CRISPR_CAD (scripts/rnaseq.de_analysis.Rmd L75-245, data/rnaseq.validation_samples_overview.tsv, data/GSE165924_teloHAEC_CRISPR.RNAseq.counts.tsv.gz)"
+      ],
+      "verification_evidence": "Cloned author GitHub repo FloWuenne/multimodal_CRISPR_CAD confirms verbatim in scripts/rnaseq.de_analysis.Rmd (L75-245) that all 5 CRISPR validation RNA-seq DESeq2 + apeglm comparisons fit a single design (~ experiment_id) over 18 unique samples (data/rnaseq.validation_samples_overview.tsv & data/GSE165924_teloHAEC_CRISPR.RNAseq.counts.tsv.gz: 18 columns = 9 experiment_id levels x n=2 replicates each; paired-end FASTQs appear as 2 rows per sample_name before unique()). Max design cell n=2 < minReplicatesForReplace=7.",
+      "replay_script": null,
+      "per_paper_json": null,
+      "sig_flip_summary": {
+        "primary_contrast": null,
+        "n_genes_tested": null,
+        "n_replaced": null,
+        "n_total_flips": null,
+        "n_sig_flips": null,
+        "n_sig_delta_ge_1": null,
+        "max_abs_delta_sig": null,
+        "voom_fixed": null,
+        "voom_total": null,
+        "wilcox_fixed": null,
+        "wilcox_total": null,
+        "top_sig_flips": []
+      }
+    },
+    {
+      "pmcid": "PMC9998271",
+      "pmid": "36702857",
+      "doi": "10.1038/s41559-022-01975-w",
+      "journal": "Nature Ecology & Evolution",
+      "pub_date": "2023-01-26",
+      "title": "Genetic assimilation of ancestral plasticity during parallel adaptation to zinc contamination in Silene uniflora",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "ashr_only_and_max_cell_n_lt_7",
+      "block_reason": null,
+      "shrinkage_type": "ashr",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 3,
+      "crosses_n_ge_7": false,
+      "design_formula": "~ Pop_Cond (24 samples across 4 populations x 2 treatments = 8 Pop_Cond cells of n=3 each; all 12 lfcShrink calls use type='ashr')",
+      "verified_cell_counts": {
+        "total_samples": 24,
+        "n_Pop_Cond_cells": 8,
+        "n_per_Pop_Cond_cell": 3
+      },
+      "accessions_checked": [
+        "XML batch_13.xml",
+        "GitHub danielwood1992/Silene_RNASeq (DESEq2_script_formal_v13.R L826-851, L1570-1592)"
+      ],
+      "verification_evidence": "Cloned author GitHub repo danielwood1992/Silene_RNASeq (DESEq2_script_formal_v13.R) proves double immunity: (1) ALL 12/12 lfcShrink() calls (lfcA..lfcL, L1570-1592) explicitly pass type='ashr' (0 apeglm, 0 normal); (2) samples table (L833-838) has 24 total samples (12 Coastal, 12 Mine) across 4 populations x 2 conditions = 8 Pop_Cond cells of n=3 each (max cell n=3 < 7).",
+      "replay_script": null,
+      "per_paper_json": null,
+      "sig_flip_summary": {
+        "primary_contrast": null,
+        "n_genes_tested": null,
+        "n_replaced": null,
+        "n_total_flips": null,
+        "n_sig_flips": null,
+        "n_sig_delta_ge_1": null,
+        "max_abs_delta_sig": null,
+        "voom_fixed": null,
+        "voom_total": null,
+        "wilcox_fixed": null,
+        "wilcox_total": null,
+        "top_sig_flips": []
+      }
+    },
+    {
+      "pmcid": "PMC9262879",
+      "pmid": "35798722",
+      "doi": "10.1038/s41467-022-31414-0",
+      "journal": "Nature Communications",
+      "pub_date": "2022-07-07",
+      "title": "Mutations in DNA polymerase \u03b4 subunit 1 co-segregate with CMD2-type resistance to Cassava Mosaic Geminiviruses",
+      "classification": "REPLAYED_SIG_FLIP",
+      "immunity_reason": null,
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.46.0",
+      "apeglm_version": "1.28.0",
+      "limma_version": "3.62.1",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": 9,
+      "crosses_n_ge_7": true,
+      "design_formula": "~ genotype (RNAseq4 Exp 1: 3 WT resistant vs 9 FEC susceptible [n=9 >= 7]; RNAseq10 Exp 2: 4 res vs 6 sus excl. line 3604)",
+      "verified_cell_counts": {
+        "RNAseq4_Exp1": {
+          "WT_res": 3,
+          "FEC_sus": 9
+        },
+        "RNAseq10_Exp2": {
+          "res": 4,
+          "sus": 6
+        }
+      },
+      "accessions_checked": [
+        "XML batch_09.xml",
+        "EuropePMC Source Data MOESM10_ESM.zip (figure_data/SupFig5_data/sup_fig_5_code.R + RNAseq4/quant/* [12 Salmon quant.sf] + RNAseq10/quant/* [12 Salmon quant.sf])",
+        "ENA PRJNA787456 (24 RNA-Seq FASTQ runs verified)"
+      ],
+      "verification_evidence": "Source Data MOESM10_ESM.zip provides verbatim author script figure_data/SupFig5_data/sup_fig_5_code.R and all Salmon quant.sf files for both RNA-seq experiments. Verbatim RNAseq4 pipeline (3 WT resistant vs 9 FEC susceptible; DESeqDataSetFromMatrix(round(txiAll$counts), ~genotype) -> DESeq() -> filter rowSums>=50 -> default lfcShrink(..., 'genotype_WT_vs_FEC') [apeglm]) triggers Cook's replacement on the n=9 FEC group: 22,271 tested genes, 107 padj<0.05, 18 replaced, 11 total flips, and 1 padj<0.05 sign-flip (Manes.S040716: padj=0.0101, mle=+2.4941, buggy -2.832e-07 DOWN \u274c -> fixed +2.1700 UP \u2705, |\u0394|=2.1700; limma-voom +2.4300 [1/1 \u2705], Wilcoxon AUC 0.8889 [1/1 \u2705]). Identical when pre-filtering rowSums>=50 before DESeq() (1 sig05 flip Manes.S040716, |\u0394|=2.1669, voom 1/1 \u2705, Wilcox 1/1 \u2705). RNAseq10 (4 res vs 6 sus, max cell 6 < 7) has 0 replaced genes. All 6 CMD2 QTL candidate genes incl. POLD1 (Manes.12G077400) remain padj=0.99997 (unreplaced).",
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC9262879.R",
+      "per_paper_json": "<ARCHIVE_DIR>/replay_PMC9262879.json",
+      "remote_inputs": "compute-host:<ARCHIVE_DIR>/",
+      "sensitivity_contrasts": {
+        "RNAseq4_prefilt": {
+          "n_genes_tested": 22271,
+          "n_sig05": 107,
+          "n_replaced": 18,
+          "n_total_flips": 11,
+          "n_sig_flips": 1,
+          "max_abs_delta_sig": 2.16688623,
+          "voom_fixed": 1,
+          "wilcox_fixed": 1
+        },
+        "RNAseq10_exact_4v6": {
+          "n_genes_tested": 22433,
+          "n_sig05": 559,
+          "n_replaced": 0,
+          "n_total_flips": 0,
+          "n_sig_flips": 0,
+          "max_abs_delta_sig": 0
+        }
+      },
+      "sig_flip_summary": {
+        "primary_contrast": "RNAseq4_exact_supfig5_3WT_vs_9FEC",
+        "n_genes_tested": 22271,
+        "n_replaced": 18,
+        "n_total_flips": 11,
+        "n_sig_flips": 1,
+        "n_sig_delta_ge_1": 1,
+        "max_abs_delta_sig": 2.16998145,
+        "max_abs_delta_all": 2.4075333,
+        "voom_fixed": 1,
+        "voom_total": 1,
+        "wilcox_fixed": 1,
+        "wilcox_total": 1,
+        "top_sig_flips": [
+          {
+            "gene": "Manes.S040716",
+            "baseMean": 9.65553908,
+            "mle_lfc": 2.49410059,
+            "buggy_lfc": -2.83200799e-07,
+            "fixed_lfc": 2.16998116,
+            "delta_lfc": 2.16998145,
+            "padj": 0.01009595,
+            "voom_lfc": 2.43002658,
+            "wilcox_auc": 0.88888889
+          }
+        ]
+      }
+    },
+    {
+      "pmcid": "PMC8791462",
+      "pmid": "35080970",
+      "doi": "10.1126/sciadv.abj3671",
+      "journal": "Science Advances",
+      "pub_date": "2022-01-26",
+      "title": "Identification of shared tumor epitopes from endogenous retroviruses inducing high-avidity cytotoxic T cells for cancer immunotherapy",
+      "classification": "BLOCKED_DATA",
+      "immunity_reason": null,
+      "block_reason": "controlled_access_tcga_bams_no_open_hervquant_counts",
+      "shrinkage_type": "apeglm",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": null,
+      "crosses_n_ge_7": true,
+      "design_formula": "Pan-cancer TCGA tumor vs matched peritumoral normal across 14 cancer types (each >=10 normals; 8,893 total TCGA tumors) quantified via HervQuant (3,173 HERV loci) + DESeq2 v1.24.0 + apeglm",
+      "accessions_checked": [
+        "XML batch_07.xml (Data and materials availability)",
+        "EuropePMC PMC8791462 supplementaryFiles (contains only sciadv.abj3671_sm.pdf [Tables S1-S4, Figs S1-S7] and sciadv.abj3671_movies_s1_to_s5.zip; 0 raw HERV count matrices)"
+      ],
+      "verification_evidence": "Primary XML (batch_07.xml) confirms DESeq2 v1.24.0 + apeglm differential HERV expression on 14 TCGA cancer types with >=10 matched peritumoral normal samples each (clearly crosses minReplicatesForReplace=7), quantified via STAR v2.7.3a + Salmon v0.7.2 (HervQuant, 3,173 HERVs) from TCGA RNA-seq alignments. EuropePMC supplementaryFiles contains only sciadv.abj3671_sm.pdf and movies_s1_to_s5.zip (0 raw HERV count tables), and TCGA raw BAMs/FASTQs required to run HervQuant are dbGaP controlled-access (not bypassed).",
+      "replay_script": null,
+      "per_paper_json": null,
+      "sig_flip_summary": {
+        "primary_contrast": null,
+        "n_genes_tested": null,
+        "n_replaced": null,
+        "n_total_flips": null,
+        "n_sig_flips": null,
+        "n_sig_delta_ge_1": null,
+        "max_abs_delta_sig": null,
+        "voom_fixed": null,
+        "voom_total": null,
+        "wilcox_fixed": null,
+        "wilcox_total": null,
+        "top_sig_flips": []
+      }
+    },
+    {
+      "pmcid": "PMC8562047",
+      "pmid": "34740873",
+      "doi": "10.1016/j.trsl.2021.10.007",
+      "journal": "Translational Research",
+      "pub_date": "2021-11-02",
+      "title": "Syrian hamsters as a model of lung injury with SARS-CoV-2 infection: Pathologic, physiologic, and detailed molecular profiling",
+      "classification": "BLOCKED_DATA",
+      "immunity_reason": null,
+      "block_reason": "no_open_counts_or_accession",
+      "shrinkage_type": "apeglm",
+      "minReplicatesForReplace": 7,
+      "max_cell_n": null,
+      "crosses_n_ge_7": "uncertain",
+      "design_formula": "SARS-CoV-2 infected vs control Syrian hamster lungs at 4, 7, 14 dpi (STAR 2.7.7a -> DESeq2 + apeglm; Fig 4C states 'n >= 6 hamsters and/or group for all panels')",
+      "accessions_checked": [
+        "XML batch_06.xml (0 GEO/SRA/BioProject accessions)",
+        "EuropePMC PMC8562047 supplementaryFiles (mmc1.docx [primer/antibody tables & Supp Fig legends only], mmc2.zip [contains only Bednash_SuppFigs_102121.pptx])",
+        "NCBI GEO/GDS & BioProject search for Bednash + hamster + SARS-CoV-2 (0 matching depositions)"
+      ],
+      "verification_evidence": "Primary XML (batch_06.xml) confirms STAR 2.7.7a gene counts -> DESeq2 + apeglm shrinkage on Syrian golden hamster lung RNA-seq (4, 7, 14 dpi). Fig 4C legend states 'n >= 6 hamsters and/or group for all panels' without giving exact RNA-seq group sizes (crosses_n_ge_7='uncertain'). No GEO, SRA, BioProject, or raw count table is deposited in XML, mmc1.docx, mmc2.zip (Bednash_SuppFigs_102121.pptx only), or NCBI GEO/BioProject.",
+      "replay_script": null,
+      "per_paper_json": null,
+      "sig_flip_summary": {
+        "primary_contrast": null,
+        "n_genes_tested": null,
+        "n_replaced": null,
+        "n_total_flips": null,
+        "n_sig_flips": null,
+        "n_sig_delta_ge_1": null,
+        "max_abs_delta_sig": null,
+        "voom_fixed": null,
+        "voom_total": null,
+        "wilcox_fixed": null,
+        "wilcox_total": null,
+        "top_sig_flips": []
+      }
+    }
+  ]
+}

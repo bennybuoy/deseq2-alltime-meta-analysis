@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Not Just Sign Flips: Hidden DEGs, Fold-Change Shifts, and 21,685 Perturbed Pathway Calls Across 190 Re-Executed DESeq2 Studies"
+message: "If you use this audit, dataset, or compendium, please cite it as below."
+type: dataset
+authors:
+  - family-names: Kamholtz
+    given-names: Ben
+    orcid: "https://orcid.org/0009-0002-7144-2239"
+    affiliation: "Independent Researcher (Whetstone)"
+date-released: "2026-12-08"
+license: CC-BY-4.0
+url: "https://whetstone.com.au/deseq2/"
+keywords:
+  - DESeq2
+  - lfcShrink
+  - apeglm
+  - RNA-seq
+  - differential expression
+  - meta-analysis
+  - reproducibility

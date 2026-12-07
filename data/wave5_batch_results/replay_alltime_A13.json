@@ -1,0 +1,351 @@
+{
+  "batch": "replay_alltime_A13",
+  "worker": "replay-s4b",
+  "shard": "A13",
+  "census": "census_alltime",
+  "compute_node": "compute-host",
+  "description": "All-Time Census Phase 3 Batch A13 (8 SILVER papers from triage_results_06.json): PMC10502896 (Pain 2023 DRG subtypes GSE216444), PMC10682470 (Sci Rep 2023 DESeq2 interaction methods paper), PMC10625637 (Nat Commun 2023 GSE234070), PMC10523025 (Front Immunol 2023 GSE220433), PMC9878320 (Front Immunol 2023 PRJNA893568), PMC10581045 (Microbiol Spectr 2023 PRJNA955389), PMC10499267 (PLOS Biol 2023 PRJEB64217), and PMC10314392 (Epigenetics & Chromatin 2023 PRJNA957711).",
+  "summary_counts": {
+    "total_papers": 8,
+    "REPLAYED_SIG_FLIP": 1,
+    "REPLAYED_SHIFT_ONLY": 1,
+    "REPLAYED_ZERO_REPLACED": 0,
+    "REPLAYED_NEARMISS": 0,
+    "IMMUNE_CONFIRMED": 3,
+    "BLOCKED_DATA": 3,
+    "DUPLICATE_PREPRINT": 0
+  },
+  "papers": [
+    {
+      "pmcid": "PMC10502896",
+      "doi": "10.1097/j.pain.0000000000002934",
+      "journal": "Pain",
+      "pub_date": "2023-06-06",
+      "title": "Deep RNA-seq of male and female murine sensory neuron subtypes after nerve injury",
+      "classification": "REPLAYED_SIG_FLIP",
+      "immunity_reason": null,
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.32.0 (paper) / 1.46.0 (replay)",
+      "apeglm_version": "1.28.0 (replay)",
+      "minReplicatesForReplace": 7,
+      "total_rnaseq_samples": 154,
+      "max_cell_n": 39,
+      "crosses_n_ge_7": true,
+      "design_formula": "Batch-adjusted General Injury design ~ batch + Time_Cond (factor(batch), ref='3D_Cont' / '4W_Cont', DESeq() + lfcShrink(type='apeglm')) across all 154 QC-passed murine DRG sensory neuron samples (3D_Cont: 32 b1 + 8 b2 = 40; 3D_Ipsi: 29 b1 + 7 b2 = 36; 4W_Cont: 39 b1; 4W_Ipsi: 39 b1 -> all 154/154 samples replaceable). Sensitivity also run without batch (~ Time_Cond per thesis-supp README).",
+      "verified_cell_counts": {
+        "3D_Cont_batch1": 32,
+        "3D_Cont_batch2": 8,
+        "3D_Ipsi_batch1": 29,
+        "3D_Ipsi_batch2": 7,
+        "4W_Cont_batch1": 39,
+        "4W_Ipsi_batch1": 39
+      },
+      "accessions_checked": {
+        "GEO": "GSE216444 (GSE216444_subtypes_TOC_postQC.csv.gz: 55,401 ENSEMBL genes x 154 integer count matrix + GSE216444_subtypes_colData_postQC.csv.gz)",
+        "GitHub_Shiny": "https://github.com/aliibarry/shiny (codedata.md points to thesis-supp)",
+        "GitHub_Supp": "https://github.com/aliibarry/thesis-supp (DRGsubtype_general-injury_DEG.xlsx README confirms 'All LFC are shrunk via the apeglm method using lfcShrink (Zhu2018)' & IHW; 3D=1,011 DEGs, 4W=275 DEGs; DRGsubtype_subtype-injury_DEG.xlsx)"
+      },
+      "verification_evidence": [
+        "XML Methods 2.6.3 explicitly specifies DESeq2 v1.32.0 with batch adjustment ('a model that included this batch effect was fitted to every gene') and apeglm Bayesian shrinkage; thesis-supp/DRGsubtype_general-injury_DEG.xlsx README confirms apeglm shrinkage on 3D_Ipsi vs 3D_Cont (1,011 published DEGs) and 4W_Ipsi vs 4W_Cont (275 published DEGs).",
+        "Forensic cross-check locks ~ batch + Time_Cond (factor(batch)) to machine precision on all 154 samples: baseMean matches published 3D (med_diff=3.55e-14, r=1.000000) and 4W (med_diff=1.78e-14, r=1.000000), 4W shrunken LFC reproduces published values to 5 digits (r=0.99999534, med_diff=0.00003732), and 3D p-values match at r=0.999894 (vs r=0.7266 without batch).",
+        "Live replay_PMC10502896.R on compute-host (DESeq2 1.46.0 / apeglm 1.28.0 / limma 3.62.1, rowSums>=10 retaining 39,083 genes including 100% of published DEGs) comparing buggy default lfcShrink(apeglm) vs fixed counts(dds_rep) <- counts(dds, replaced = TRUE): primary General_3D_Ipsi_vs_Cont_batch replaces 5,054 genes (127 sig at padj<0.05), producing 1,367 total flips, 1 significant (padj<0.05) sign flip (ENSMUSG00000105395: padj=0.0459, wald=-1.6606, near-zero buggy +4.72e-7 ❌ -> fixed -5.11e-6 ✅, |delta|=5.58e-6, voom=+0.1192 [0/1], AUC=0.5170 [0/1]), 26 significant genes with |delta|>=1, and max_abs_delta_sig=6.1142 (max_abs_delta_all=6.1142). Secondary General_4W_Ipsi_vs_Cont_batch: 24,639 tested, 5,054 replaced (0 sig), 776 total flips, 0 sig flips, max_abs_delta_all=5.4533.",
+        "Note on unadjusted ~ Time_Cond sensitivity (literal README formula without batch): 28,445 tested, 6,333 replaced (336 sig), 2,304 total flips, 50 sig05 flips (voom 44/50 [88.0%] ✅, Wilcoxon AUC 47/50 [94.0%] ✅), 188 sig |delta|>=1, max_abs_delta_sig=10.3773. Primary classification uses the batch-adjusted model (~ batch + Time_Cond, n_sig_flips=1 -> REPLAYED_SIG_FLIP, transparently noting the single sig flip is near-zero |delta|=5.58e-6 alongside 26 sig |delta|>=1 shifts up to 6.1142)."
+      ],
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC10502896.R",
+      "replay_output_json": "<ARCHIVE_DIR>/replay_PMC10502896_out.json",
+      "sig_flip_summary": {
+        "primary_contrast": "General_3D_Ipsi_vs_Cont_batch (~ batch + Time_Cond)",
+        "n_genes_tested": 28447,
+        "n_replaced": 5054,
+        "n_total_flips": 1367,
+        "n_sig_flips": 1,
+        "n_sig_delta_ge_1": 26,
+        "max_abs_delta_sig": 6.11424053,
+        "max_abs_delta_all": 6.11424053,
+        "voom_fixed": 0,
+        "voom_total": 1,
+        "wilcox_fixed": 0,
+        "wilcox_total": 1,
+        "top_sig_flips": [
+          {
+            "gene_id": "ENSMUSG00000105395",
+            "gene_symbol": null,
+            "baseMean": 5.76868358,
+            "padj": 0.04594358,
+            "wald_lfc": -1.6606465,
+            "buggy_lfc": 4.71881005e-07,
+            "fixed_lfc": -5.10616999e-06,
+            "abs_delta": 5.57805099e-06,
+            "direction_buggy": "UP (❌)",
+            "direction_fixed": "DOWN (✅)",
+            "voom_lfc": 0.11921102,
+            "wilcox_auc": 0.51701389
+          }
+        ]
+      }
+    },
+    {
+      "pmcid": "PMC10682470",
+      "doi": "10.1038/s41598-023-47057-0",
+      "journal": "Scientific Reports",
+      "pub_date": "2023-11-27",
+      "title": "Benefit of using interaction effects for the analysis of high-dimensional time-response or dose-response data for two-group comparisons",
+      "classification": "REPLAYED_SHIFT_ONLY",
+      "immunity_reason": null,
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.38.1 (paper) / 1.46.0 (replay)",
+      "apeglm_version": "1.28.0 (replay)",
+      "minReplicatesForReplace": 7,
+      "total_rnaseq_samples": 64,
+      "max_cell_n": 8,
+      "crosses_n_ge_7": true,
+      "design_formula": "Model 2 interaction design ~ diet + weeks + diet:weeks (<=50% zeros filter -> 17,128 genes x 64 mouse liver samples across 6 weeks x 2 diets) + lfcShrink(dds_method2, coef='dietHFD.weeks6' | 'diet_HFD_vs_SD', type='apeglm') per verbatim GitHub 02_code/00_functions.R & 01_code_main.R L569-570; also Model 1 per-week ~ diet + apeglm on n>=7 weeks (wk3 7v5, wk36 7v5, wk48 5v8).",
+      "verified_cell_counts": {
+        "SD_wk3": 7,
+        "HFD_wk3": 5,
+        "SD_wk6": 5,
+        "HFD_wk6": 5,
+        "SD_wk30": 5,
+        "HFD_wk30": 5,
+        "SD_wk36": 7,
+        "HFD_wk36": 5,
+        "SD_wk42": 3,
+        "HFD_wk42": 4,
+        "SD_wk48": 5,
+        "HFD_wk48": 8
+      },
+      "accessions_checked": {
+        "GitHub": "https://github.com/jcduda/gene_expression_interaction (01_data/010_gse.RData [gse_without_weeks: 35,727 x 64 tximeta RSE], 02_code/00_functions.R, 02_code/01_code_main.R, 02_code/070_res_mod2_shrink.RData [authors' saved res_mod2_main_shrink & res_mod2_ia_shrink])",
+        "BioProject": "PRJNA953810"
+      },
+      "verification_evidence": [
+        "Verbatim author DESeq2 methods-paper code (jcduda/gene_expression_interaction 02_code/01_code_main.R L569-570 & 00_functions.R) fits Model 2 (~ diet + weeks + diet:weeks, <=50% zeros filter -> 17,128 genes) and Model 1 (per-week ~ diet) using default DESeq() and buggy lfcShrink(..., type='apeglm') without updating counts(dds) <- counts(dds, replaced = TRUE). Three cells cross minReplicatesForReplace=7 (SD wk3 n=7, SD wk36 n=7, HFD wk48 n=8 -> 22/64 replaceable samples).",
+        "Direct forensic comparison against authors' saved 02_code/070_res_mod2_shrink.RData proves their published/saved shrunken LFCs are the BUGGY unreplaced-count outputs: on diet_HFD_vs_SD, buggy matches saved at r=0.999797 (maxDiff=0.5982) vs fixed r=0.931204 (maxDiff=9.4092); on dietHFD.weeks6, buggy matches saved at r=0.998065 (maxDiff=3.5946) vs fixed r=0.975404 (maxDiff=7.6727).",
+        "Live replay_PMC10682470.R on compute-host (DESeq2 1.46.0 / apeglm 1.28.0) across all 6 Model 2 coefficients and all 3 n>=7 Model 1 weeks finds 0 significant (padj<0.05) sign flips but severe magnitude distortion on Cook-replaced significant genes: primary Model2_interaction_wk6_vs_wk3 (dietHFD.weeks6): 16,453 tested, 18 replaced (1 sig), 3 non-sig flips, 0 sig flips, 1 sig |delta|>=1, max_abs_delta_sig=4.2059 (Pkp1 [ENSMUSG00000026413]: padj=0.0406, wald=+2.2482, buggy +5.5770 ❌ vs fixed +1.3710 ✅, voom=+2.6021), max_abs_delta_all=7.6731. Model2_interaction_wk36_vs_wk3: Pkp1 |delta|=4.0887 (padj=0.0271); Model1_week36: 17 replaced (4 sig), 2 sig |delta|>=1, max_abs_delta_sig=3.1936; Model1_week48: 37 replaced (11 sig), 5 sig |delta|>=1, max_abs_delta_sig=2.0941. Strictly REPLAYED_SHIFT_ONLY."
+      ],
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC10682470.R",
+      "replay_output_json": "<ARCHIVE_DIR>/replay_PMC10682470_out.json",
+      "sig_flip_summary": {
+        "primary_contrast": "Model2_interaction_wk6_vs_wk3 (~ diet + weeks + diet:weeks, coef=dietHFD.weeks6)",
+        "n_genes_tested": 16453,
+        "n_replaced": 18,
+        "n_total_flips": 3,
+        "n_sig_flips": 0,
+        "n_sig_delta_ge_1": 1,
+        "max_abs_delta_sig": 4.20593836,
+        "max_abs_delta_all": 7.67311728,
+        "voom_fixed": 0,
+        "voom_total": 0,
+        "wilcox_fixed": 0,
+        "wilcox_total": 0,
+        "top_sig_flips": []
+      }
+    },
+    {
+      "pmcid": "PMC10625637",
+      "doi": "10.1038/s41467-023-42714-4",
+      "journal": "Nature Communications",
+      "pub_date": "2023-11-04",
+      "title": "Rational design of a JAK1-selective siRNA inhibitor for the modulation of autoimmunity in the skin",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.34.0",
+      "apeglm_version": "1.16.0",
+      "minReplicatesForReplace": 7,
+      "total_rnaseq_samples": 28,
+      "max_cell_n": 4,
+      "crosses_n_ge_7": false,
+      "design_formula": "Pairwise treatment/stimulation comparisons with DESeq2 v1.34.0 + apeglm v1.16.0 (plus LRT interaction model ~ StimulationandInjection + StimulationandInjection:si3033) on human skin explants (n=4 per treatment x stimulation group).",
+      "verified_cell_counts": {
+        "Naive_Unstimulated_4Days": 4,
+        "PBS_Unstimulated_4Days": 4,
+        "siNTC_Unstimulated_4Days": 4,
+        "si3033_Unstimulated_4Days": 4,
+        "PBS_Stimulated_4Days": 4,
+        "siNTC_Stimulated_4Days": 4,
+        "si3033_Stimulated_4Days": 4
+      },
+      "accessions_checked": {
+        "GEO": "GSE234070 (GSE234070_series_matrix.txt.gz: exact 28 GSMs GSM7445026..GSM7445053 across 7 treatment x stimulation cells of n=4 each)"
+      },
+      "verification_evidence": [
+        "GEO GSE234070_series_matrix.txt.gz confirms exact 28 RNA-seq samples partitioned into 7 treatment x stimulation groups with strictly n = 4 biologically independent replicates per cell (matching XML Figure caption 'n = 4 biologically independent samples per treatment').",
+        "Because max_cell_n = 4 < 7 (DESeq2 minReplicatesForReplace = 7), Cook's outlier replacement can never trigger in any pairwise apeglm contrast. Strictly IMMUNE_CONFIRMED."
+      ],
+      "replay_script": null,
+      "sig_flip_summary": null
+    },
+    {
+      "pmcid": "PMC10523025",
+      "doi": "10.3389/fimmu.2023.1201415",
+      "journal": "Frontiers in Immunology",
+      "pub_date": "2023-09-12",
+      "title": "Ibrutinib directly reduces CD8+T cell exhaustion independent of BTK",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.30.0",
+      "apeglm_version": "unspecified",
+      "minReplicatesForReplace": 7,
+      "total_rnaseq_samples": 20,
+      "max_cell_n": 6,
+      "crosses_n_ge_7": false,
+      "design_formula": "Pairwise single-factor ~ Exp DESeq2 v1.30.0 + lfcShrink(type='apeglm', coef=2) on subsetted pairs (r_BTK_inh vs s_BTK_inh [5v4], r_DMSO vs s_DMSO [6v5], r_BTK_inh vs r_DMSO [5v6]) per verbatim Bitbucket R_publication/DESeq2visualization_RNAs.Rmd L356-368, L664-672, L976-984.",
+      "verified_cell_counts": {
+        "r_DMSO": 6,
+        "r_BTK_inh": 5,
+        "s_DMSO": 5,
+        "s_BTK_inh": 4
+      },
+      "accessions_checked": {
+        "GEO": "GSE220433 (GSE220433_series_matrix.txt.gz: exact 20 GSMs GSM6801643..GSM6801662)",
+        "Bitbucket": "https://bitbucket.org/immunology-emc/btk_ctl_publication/ (cloned; R_publication/DESeq2visualization_RNAs.Rmd audited verbatim)"
+      },
+      "verification_evidence": [
+        "Cloned author Bitbucket repo (R_publication/DESeq2visualization_RNAs.Rmd L130, L356-368, L664-672, L976-984) confirms all three lfcShrink(type='apeglm') contrasts are run on pairwise subsets of the 4 Exp levels: r_BTK_inh vs s_BTK_inh, r_DMSO vs s_DMSO, and r_BTK_inh vs r_DMSO.",
+        "GEO GSE220433_series_matrix.txt.gz confirms exact 20 GSMs: r_DMSO n=6 (GSM6801643..48), r_BTK_inh n=5 (GSM6801649..53), s_DMSO n=5 (GSM6801654..58), s_BTK_inh n=4 (GSM6801659..62). Every cell has strictly n <= 6 < 7 (minReplicatesForReplace = 7), so Cook's outlier replacement cannot fire. Strictly IMMUNE_CONFIRMED."
+      ],
+      "replay_script": null,
+      "sig_flip_summary": null
+    },
+    {
+      "pmcid": "PMC9878320",
+      "doi": "10.3389/fimmu.2022.1100092",
+      "journal": "Frontiers in Immunology",
+      "pub_date": "2023-01-12",
+      "title": "An environmentally relevant concentration of antibiotics impairs the immune system of zebrafish (Danio rerio) and increases susceptibility to virus infection",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "unspecified (R v4.1.3, DESeq2 + apeglm)",
+      "apeglm_version": "unspecified",
+      "minReplicatesForReplace": 7,
+      "total_rnaseq_samples": 28,
+      "max_cell_n": 4,
+      "crosses_n_ge_7": false,
+      "design_formula": "Pairwise DESeq2 + lfcShrink(type='apeglm') comparisons between SVCV-infected vs uninfected and antibiotic (SMX+CLA) vs DMSO zebrafish within each tissue (intestine and head kidney; 14 individual fish x 2 tissues = 28 libraries across 8 condition cells of n=3 or n=4).",
+      "verified_cell_counts": {
+        "ANTIB_CHK": 4,
+        "ANTIB_CINT": 4,
+        "ANTIB_SVCVHK": 3,
+        "ANTIB_SVCVINT": 3,
+        "DMSO_CHK": 3,
+        "DMSO_CINT": 3,
+        "DMSO_SVCVHK": 4,
+        "DMSO_SVCVINT": 4
+      },
+      "accessions_checked": {
+        "ENA_SRA": "PRJNA893568 (exact 28 RNA-seq runs SRR22029277..SRR22029304 verified via ENA portal API)"
+      },
+      "verification_evidence": [
+        "ENA BioProject PRJNA893568 confirms exactly 28 RNA-seq runs corresponding to 14 zebrafish x 2 tissues (head kidney HK and intestine INT), divided across 8 (treatment, infection, tissue) cells of strictly n = 3 or n = 4 replicates (ANTIB_CHK=4, ANTIB_CINT=4, ANTIB_SVCVHK=3, ANTIB_SVCVINT=3, DMSO_CHK=3, DMSO_CINT=3, DMSO_SVCVHK=4, DMSO_SVCVINT=4).",
+        "XML Section 2.4-2.5 confirms DESeq2 + apeglm contrasts compare SVCV-infected vs uninfected (and SMX+CLA vs DMSO) within each tissue, so max_cell_n = 4 < 7 (minReplicatesForReplace = 7). Strictly IMMUNE_CONFIRMED."
+      ],
+      "replay_script": null,
+      "sig_flip_summary": null
+    },
+    {
+      "pmcid": "PMC10581045",
+      "doi": "10.1128/spectrum.02352-23",
+      "journal": "Microbiology Spectrum",
+      "pub_date": "2023-09-27",
+      "title": "Investigating the cecal microbiota of broilers raised in extensive and intensive production systems",
+      "classification": "BLOCKED_DATA",
+      "immunity_reason": null,
+      "block_reason": "fastq_only_no_count_matrix",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.36.0",
+      "apeglm_version": "unspecified",
+      "minReplicatesForReplace": 7,
+      "total_rnaseq_samples": 103,
+      "max_cell_n": 58,
+      "crosses_n_ge_7": true,
+      "design_formula": "Broiler cecal 16S rRNA differential abundance comparing intensive (IPS n=58) vs extensive (EPS n=45) production systems (103 rarefied samples) using DESeq2 v1.36.0 + apeglm.",
+      "verified_cell_counts": {
+        "IPS": 58,
+        "EPS": 45
+      },
+      "accessions_checked": {
+        "ENA_SRA": "PRJNA955389 (105 raw 16S amplicon FASTQ runs only; 0 processed ASV count matrices)",
+        "ASM_Supplement": "spectrum.02352-23-s0002.xlsx (XML states Tables S1-S7 summary tables; direct PMC bin endpoint returned HTML/JS gate, not bypassed)"
+      },
+      "verification_evidence": [
+        "XML Methods & Results confirm IPS (n=58) vs EPS (n=45) broiler cecal 16S differential abundance with DESeq2 v1.36.0 + apeglm (crosses_n_ge_7 = true).",
+        "ENA BioProject PRJNA955389 contains strictly 105 raw 16S FASTQ runs with zero deposited ASV count matrices or phyloseq objects, and no GitHub/Zenodo repository is provided. Strictly BLOCKED_DATA (fastq_only_no_count_matrix)."
+      ],
+      "replay_script": null,
+      "sig_flip_summary": null
+    },
+    {
+      "pmcid": "PMC10499267",
+      "doi": "10.1371/journal.pbio.3002253",
+      "journal": "PLOS Biology",
+      "pub_date": "2023-08-31",
+      "title": "The microbiota conditions a gut milieu that selects for wild-type Salmonella Typhimurium virulence",
+      "classification": "BLOCKED_DATA",
+      "immunity_reason": null,
+      "block_reason": "fastq_only_no_count_matrix",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.28.1",
+      "apeglm_version": "unspecified",
+      "minReplicatesForReplace": 7,
+      "total_rnaseq_samples": 246,
+      "max_cell_n": 11,
+      "crosses_n_ge_7": true,
+      "design_formula": "Mouse gut 16S rRNA ASV differential abundance across Salmonella-infected/co-housed/CONX groups (n >= 11 mice per group) using DESeq2 v1.28.1 + apeglm.",
+      "verified_cell_counts": {
+        "mouse_16S_groups_XML": "n >= 11 per group"
+      },
+      "accessions_checked": {
+        "ENA": "PRJEB64217 (246 raw 16S amplicon FASTQ runs only; 0 analysis/count matrices)",
+        "PLOS_Supp": "pbio.3002253.s001.xlsx (downloaded & inspected all 23 sheets: figure-panel plotting numbers such as Shannon index & PCoA axes only, zero ASV count matrix); pbio.3002253.s027-s030.xlsx (S7-S10 Tables: DESeq2 differentially enriched ASV outputs only)"
+      },
+      "verification_evidence": [
+        "XML Methods confirm DESeq2 v1.28.1 + apeglm differential abundance testing on 16S ASVs across mouse groups with n >= 11 (crosses_n_ge_7 = true).",
+        "ENA PRJEB64217 hosts strictly 246 raw 16S FASTQ runs, and direct inspection of downloaded PLOS S1 Data (pbio.3002253.s001.xlsx, 23 sheets) confirms only summary plotting values (Shannon diversity, PCoA coordinates, CFU/pathology), while S7-S10 Tables are DESeq2 output tables only. Zero raw ASV count table deposited; strictly BLOCKED_DATA (fastq_only_no_count_matrix)."
+      ],
+      "replay_script": null,
+      "sig_flip_summary": null
+    },
+    {
+      "pmcid": "PMC10314392",
+      "doi": "10.1186/s13072-023-00496-5",
+      "journal": "Epigenetics & Chromatin",
+      "pub_date": "2023-07-01",
+      "title": "The role of Dmnt1 during spermatogenesis of the insect Oncopeltus fasciatus",
+      "classification": "BLOCKED_DATA",
+      "immunity_reason": null,
+      "block_reason": "fastq_only_no_count_matrix",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.32.0",
+      "apeglm_version": "unspecified",
+      "minReplicatesForReplace": 7,
+      "total_rnaseq_samples": 52,
+      "max_cell_n": 15,
+      "crosses_n_ge_7": true,
+      "design_formula": "Oncopeltus fasciatus testes Dnmt1 RNAi vs eGFP control at 7-day (13 vs 10) and 14-day (15 vs 14) post-injection using StringTie -> DESeq2 v1.32.0 + apeglm (s-value < 0.05).",
+      "verified_cell_counts": {
+        "day7_Dnmt1_RNAi": 13,
+        "day7_eGFP": 10,
+        "day14_Dnmt1_RNAi": 15,
+        "day14_eGFP": 14
+      },
+      "accessions_checked": {
+        "ENA_SRA": "PRJNA957711 (52 raw RNA-seq FASTQ runs only; 0 count tables)",
+        "Springer_ESM": "13072_2023_496_MOESM1_ESM.txt (library metadata, 51 samples), MOESM3_ESM.txt (14,940 rows: Gene_Accession, log2_Fold_Change, S_value — 7d DESeq2 output only), MOESM4_ESM.txt (14,282 rows: Gene_Accession, log2_Fold_Change, S_value — 14d DESeq2 output only); MOESM2/5/6/7/8 are GO/topGO/microscopy only"
+      },
+      "verification_evidence": [
+        "XML Methods & Springer Additional file 1 (MOESM1_ESM.txt) confirm Dnmt1 RNAi vs eGFP testes RNA-seq with 7-day (13 vs 10) and 14-day (15 vs 14) replicates analyzed with DESeq2 v1.32.0 + apeglm (crosses_n_ge_7 = true).",
+        "Direct inspection of downloaded Springer Additional files 1, 3, and 4 confirms MOESM3/4 contain strictly DESeq2 output columns (Gene_Accession, log2_Fold_Change, S_value) with zero raw gene count matrix, and ENA PRJNA957711 contains strictly 52 raw FASTQ runs. Strictly BLOCKED_DATA (fastq_only_no_count_matrix)."
+      ],
+      "replay_script": null,
+      "sig_flip_summary": null
+    }
+  ]
+}

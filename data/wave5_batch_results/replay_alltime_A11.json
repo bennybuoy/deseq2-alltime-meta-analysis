@@ -1,0 +1,446 @@
+{
+  "batch": "A11",
+  "worker": "replay-s3e",
+  "node": "compute-host",
+  "census": "census_alltime",
+  "description": "All-Time Census Phase 3 Replay Batch A11 (8 SILVER candidates: PMC9892560, PMC9849269, PMC8917759, PMC8759566, PMC8688726, PMC7708076, PMC6703185, PMC12452109)",
+  "summary_counts": {
+    "total_papers": 8,
+    "REPLAYED_SIG_FLIP": 1,
+    "REPLAYED_SHIFT_ONLY": 1,
+    "REPLAYED_ZERO_REPLACED": 0,
+    "REPLAYED_NEARMISS": 1,
+    "IMMUNE_CONFIRMED": 4,
+    "BLOCKED_DATA": 1,
+    "DUPLICATE_PREPRINT": 0
+  },
+  "papers": [
+    {
+      "pmcid": "PMC7708076",
+      "pmid": "33179750",
+      "doi": "10.1093/nar/gkaa1055",
+      "journal": "Nucleic Acids Research",
+      "pub_date": "2020-11-12",
+      "title": "Comprehensive mapping of the human cytokine gene regulatory network",
+      "classification": "REPLAYED_SIG_FLIP",
+      "immunity_reason": null,
+      "block_reason": null,
+      "nearmiss_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.24.0",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 57,
+      "max_cell_n": 16,
+      "crosses_n_ge_7": true,
+      "count_matrix_type": "raw_integer_counts",
+      "design_formula": "~ disease (ref = healthy; levels: healthy n=14, obese n=12, NAFLD n=15, NASH n=16)",
+      "verified_cell_counts": {
+        "healthy": 14,
+        "obese": 12,
+        "NAFLD": 15,
+        "NASH": 16
+      },
+      "accessions_checked": [
+        "GSE126848"
+      ],
+      "verification_evidence": "GEO GSE126848_Gene_counts_raw.txt.gz (19,786 Ensembl genes x 57 human liver biopsies) aligned 57/57 to GSE126848_series_matrix.txt.gz via zero-padded 4-digit Sample_description IDs (healthy=14, obese=12, NAFLD=15, NASH=16). Exact Methods pre-filter (rowSums >= 10 & sd > 0 -> 16,452 genes) + DESeq2 (~ disease) + lfcShrink(type='apeglm') reproduces published Fig. 3D-E biology cleanly (SPIC LFC=-2.68 padj=1.19e-15, CCL23 LFC=-1.80 padj=1.91e-8, CCL24 LFC=-2.19 padj=2.09e-6 in NASH; all strongly downregulated in NAFLD too). In primary NASH_vs_healthy (16 vs 14): 15,806 tested, 142 Cook's-replaced, 42 total flips, 3 padj<0.05 sign flips (ENSG00000221890: buggy -0.2580 -> fixed +1.9529, padj=9.93e-7; ENSG00000186081: buggy -0.3535 -> fixed +1.0017, padj=0.0325; ENSG00000110777: buggy -0.0199 -> fixed +0.8895, padj=0.0177), 14 sig |delta|>=1, max|delta|_sig=5.1817, with 3/3 (100%) limma-voom and 3/3 (100%) Wilcoxon AUC agreement with fixed. Secondary NAFLD_vs_healthy (15 vs 14): 142 replaced, 33 non-sig flips, 0 sig flips, 8 sig |delta|>=1, max|delta|_sig=3.5516; obese_vs_healthy (12 vs 14): 142 replaced, 41 non-sig flips, 0 sig flips. Staged data on <ARCHIVE_DIR>/.",
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC7708076.R",
+      "sig_flip_summary": {
+        "primary_contrast": "NASH_vs_healthy (GSE126848, n=16 vs 14)",
+        "n_genes_tested": 15806,
+        "n_replaced": 142,
+        "n_total_flips": 42,
+        "n_sig_flips": 3,
+        "n_sig_delta_ge_1": 14,
+        "max_abs_delta_sig": 5.1817,
+        "voom_fixed": 3,
+        "voom_total": 3,
+        "wilcox_fixed": 3,
+        "wilcox_total": 3,
+        "top_sig_flips": [
+          {
+            "gene": "ENSG00000221890",
+            "lfc_unshrunk": 2.0973,
+            "lfc_buggy": -0.258,
+            "lfc_fixed": 1.9529,
+            "delta": 2.2108,
+            "padj": 9.927e-07,
+            "voom_lfc": 1.0084,
+            "wilcox_dir": 1
+          },
+          {
+            "gene": "ENSG00000186081",
+            "lfc_unshrunk": 2.1972,
+            "lfc_buggy": -0.3535,
+            "lfc_fixed": 1.0017,
+            "delta": 1.3552,
+            "padj": 0.0325,
+            "voom_lfc": 0.5513,
+            "wilcox_dir": 1
+          },
+          {
+            "gene": "ENSG00000110777",
+            "lfc_unshrunk": 1.1803,
+            "lfc_buggy": -0.0199,
+            "lfc_fixed": 0.8895,
+            "delta": 0.9093,
+            "padj": 0.0177,
+            "voom_lfc": 0.2216,
+            "wilcox_dir": 1
+          }
+        ]
+      },
+      "replay_metrics": {
+        "secondary_contrasts": {
+          "NAFLD_vs_healthy": {
+            "n_g1": 15,
+            "n_g2": 14,
+            "n_genes_tested": 15806,
+            "n_replaced": 142,
+            "n_total_flips": 33,
+            "n_sig_flips": 0,
+            "n_sig_delta_ge_1": 8,
+            "max_abs_delta_sig": 3.5516
+          },
+          "obese_vs_healthy": {
+            "n_g1": 12,
+            "n_g2": 14,
+            "n_genes_tested": 14850,
+            "n_replaced": 142,
+            "n_total_flips": 41,
+            "n_sig_flips": 0,
+            "n_sig_delta_ge_1": 0,
+            "max_abs_delta_sig": 0.0
+          }
+        }
+      }
+    },
+    {
+      "pmcid": "PMC8759566",
+      "pmid": "35047825",
+      "doi": "10.1093/narcan/zcab051",
+      "journal": "NAR Cancer",
+      "pub_date": "2022-01-14",
+      "title": "A comprehensive framework for analysis of microRNA sequencing data in metastatic colorectal cancer",
+      "classification": "REPLAYED_SHIFT_ONLY",
+      "immunity_reason": null,
+      "block_reason": null,
+      "nearmiss_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.26",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 268,
+      "max_cell_n": 120,
+      "crosses_n_ge_7": true,
+      "count_matrix_type": "raw_integer_counts",
+      "design_formula": "~ type.tissue (DESeq(..., modelMatrixType='standard'), ref_pCRC & ref_nCR across 7 tissue types)",
+      "verified_cell_counts": {
+        "pCRC": 120,
+        "mLi": 35,
+        "PM": 30,
+        "mLu": 28,
+        "nCR": 25,
+        "nLi": 20,
+        "nLu": 10
+      },
+      "accessions_checked": [
+        "github:eirikhoye/mirna_pipeline"
+      ],
+      "verification_evidence": "Exact verbatim pipeline from author repo eirikhoye/mirna_pipeline (Supplementary_file_4_figures.Rmd, Supplementary_Files/miR.Counts1..7.csv + sample_info_v9.csv filtered qc_report=='keep', stripping '*' and 'chr' rows -> 389 canonical MirGeneDB miRNAs x 268 samples; DESeq(~ type.tissue, modelMatrixType='standard') + lfcShrink(dds, coef=coef, res=res) [default type='apeglm' in DESeq2 >=1.26]). Exact Table 1 published parity confirmed (Hsa-Mir-191_5p mLi pub +0.74 vs +0.740, mLu +0.74 vs +0.753, PM +0.61 vs +0.618; Hsa-Mir-210_3p mLi +1.26 vs +1.297; Hsa-Mir-1307_5p mLi +0.85 vs +0.853; Hsa-Mir-8-P1b_3p mLi +0.64 vs +0.630, mLu +0.75 vs +0.755; Hsa-Mir-155_5p mLu +0.76 vs +0.770). Across all 9 published contrasts: 6 Cook's-replaced miRNAs (Hsa-Mir-204-P1_5p, Hsa-Mir-430-P2_3p, Hsa-Mir-430-P4_3p, Hsa-Mir-430-P5_5p, Hsa-Mir-499_5p, Hsa-Mir-582_3p), 0 significant (padj<0.05) sign flips, but real non-significant sign flips (3 in mLi.vs.pCRC and pCRC.vs.nCR, 2 in mLu.vs.pCRC) and substantial significant LFC shifts on Hsa-Mir-204-P1_5p (mLi.vs.pCRC: padj=1.21e-6, buggy +0.9734 vs fixed +1.9619, delta=+0.9885; PM.vs.pCRC: padj=0.0493, buggy +0.0345 [misses paper |LFC|>0.585 cutoff] vs fixed +0.7201 [passes cutoff], delta=+0.6856; nLi.vs.pCRC: padj=1.25e-4, delta=+0.9036). Sensitivity with type='normal' also yields 0 sig flips (max|delta|_sig=0.6905 in mLi.vs.pCRC). Staged data on <ARCHIVE_DIR>/.",
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC8759566.R",
+      "sig_flip_summary": {
+        "primary_contrast": "mLi.vs.pCRC (n=35 vs 120)",
+        "n_genes_tested": 387,
+        "n_replaced": 6,
+        "n_total_flips": 3,
+        "n_sig_flips": 0,
+        "n_sig_delta_ge_1": 0,
+        "max_abs_delta_sig": 0.9885,
+        "voom_fixed": 0,
+        "voom_total": 0,
+        "wilcox_fixed": 0,
+        "wilcox_total": 0,
+        "top_sig_flips": []
+      },
+      "replay_metrics": {
+        "all_9_contrasts_apeglm": {
+          "mLi.vs.pCRC": {"n_genes_tested": 387, "n_replaced": 6, "n_total_flips": 3, "n_sig_flips": 0, "max_abs_delta_sig": 0.9885},
+          "mLu.vs.pCRC": {"n_genes_tested": 387, "n_replaced": 6, "n_total_flips": 2, "n_sig_flips": 0, "max_abs_delta_sig": 0.0011},
+          "PM.vs.pCRC":  {"n_genes_tested": 372, "n_replaced": 6, "n_total_flips": 1, "n_sig_flips": 0, "max_abs_delta_sig": 0.6856},
+          "nCR.vs.pCRC": {"n_genes_tested": 379, "n_replaced": 6, "n_total_flips": 1, "n_sig_flips": 0, "max_abs_delta_sig": 0.2551},
+          "nLi.vs.pCRC": {"n_genes_tested": 387, "n_replaced": 6, "n_total_flips": 0, "n_sig_flips": 0, "max_abs_delta_sig": 0.9036},
+          "nLu.vs.pCRC": {"n_genes_tested": 387, "n_replaced": 6, "n_total_flips": 1, "n_sig_flips": 0, "max_abs_delta_sig": 0.2636},
+          "pCRC.vs.nCR": {"n_genes_tested": 379, "n_replaced": 6, "n_total_flips": 3, "n_sig_flips": 0, "max_abs_delta_sig": 0.2607},
+          "nLi.vs.nCR":  {"n_genes_tested": 387, "n_replaced": 6, "n_total_flips": 0, "n_sig_flips": 0, "max_abs_delta_sig": 0.0003},
+          "nLu.vs.nCR":  {"n_genes_tested": 387, "n_replaced": 6, "n_total_flips": 0, "n_sig_flips": 0, "max_abs_delta_sig": 0.0}
+        },
+        "normal_sensitivity_mLi_vs_pCRC": {
+          "n_total_flips": 2,
+          "n_sig_flips": 0,
+          "max_abs_delta_sig": 0.6905
+        }
+      }
+    },
+    {
+      "pmcid": "PMC9849269",
+      "pmid": "36653487",
+      "doi": "10.1038/s42003-022-04362-0",
+      "journal": "Communications Biology",
+      "pub_date": "2023-01-18",
+      "title": "Transcriptomic survey of key reproductive and metabolic tissues in mouse models of polycystic ovary syndrome",
+      "classification": "REPLAYED_NEARMISS",
+      "immunity_reason": null,
+      "block_reason": null,
+      "nearmiss_reason": "saved_by_unshrunk_export",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.34.0",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 197,
+      "max_cell_n": 68,
+      "crosses_n_ge_7": true,
+      "count_matrix_type": "lossless_inverted_integer_counts_from_h5ad",
+      "design_formula": "~ group (4 separate MII oocyte models: PP 68v56, 17NF 16v16, HFHS 15v8, PNA 10v8; bulk tissues Fat/Hypothalamus/Ovary all n=2-4 < 7)",
+      "verified_cell_counts": {
+        "PP_oocytes": {"DHT": 68, "ctl": 56},
+        "17NF_oocytes": {"17NF": 16, "17NFCtl": 16},
+        "HFHS_oocytes": {"HV": 15, "HVCtl": 8},
+        "PNA_oocytes": {"PNA": 10, "PNACtl": 8},
+        "bulk_tissues_max_cell_n": 4
+      },
+      "accessions_checked": [
+        "github:lunapei520/Transcriptomic-survey-of-key-reproductive-and-metabolic-tissues-in-mouse-models-of-polycystic-ovary-",
+        "PRJNA856805",
+        "Springer:42003_2022_4362_MOESM1_ESM.pdf",
+        "Springer:42003_2022_4362_MOESM3_ESM.xlsx"
+      ],
+      "verification_evidence": "Saved-by-Unshrunk Export (REPLAYED_NEARMISS) proven by both verbatim author code and empirical published-marker parity. All bulk tissue count files in author repo (Fat, Hypothalamus, Ovary) have n=2-4/group (<7); only the 4 Smart-seq2/Smart-seq3 MII oocyte h5ad files cross n>=7 (PP 68v56, 17NF 16v16, HFHS 15v8, PNA 10v8). All 4 h5ad raw/X matrices store log1p(1e4 * count / (total_counts - total_counts_mt)) and invert losslessly to exact integers with 0.00 max error against var/total_counts across 100% of genes. Although Methods prose states 'apeglm-shrunk Wald test p < 0.05 with |log2FC| > 0.5', verbatim GitHub script `Differential gene analysis.R` ('# Same code as Ovary, Hypothalamus, adipose tissue and oocyte') calls `res <- results(dds2); resSig <- res[which(res$pvalue < 0.05), ]` with zero lfcShrink() calls. Empirical cross-check against all 10 published cross-model shared MII oocyte DEGs (Fig. 4a: Obox5, Tcl1b1, Mki67, Rapgef5, Mphosph6, Afap1l2, Gmnn, Mfap1b, Gadd45gip1, Ints9) plus Hsd3b1 (explicitly reported upregulated in PNA and HFHS MII oocytes in Results/Table S12) proves unshrunk results() was exported: 10/10 (17NF), 10/10 (HFHS), and 9/10 (PNA; 10th Gmnn p=0.0509) pass unshrunk p<0.05, and Hsd3b1 has unshrunk LFC=+4.780 (p=1.29e-4) in PNA and +2.936 (p=0.0325) in HFHS, whereas apeglm shrinks Hsd3b1 to 0.000 (PNA) and +0.008 (HFHS) and shrinks 5/10 shared PNA DEGs to exact 0.000 (leaving only 2/10 passing |apeglm LFC|>0.5 in PNA and HFHS, and 0/10 in PP). Counterfactual apeglm replay on 17NF (16v16) would have triggered 2 padj<0.05 sign flips (H2-Eb1: -0.2728 -> +1.4620, padj=0.0182; Limch1: -0.2623 -> +1.1408, padj=0.0286; 2/2 voom, 2/2 Wilcox, 4 sig |delta|>=1, max|delta|_sig=2.0868). Staged TSVs on <ARCHIVE_DIR>/.",
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC9849269.R",
+      "sig_flip_summary": {
+        "primary_contrast": "17NF_vs_17NFCtl counterfactual apeglm (n=16 vs 16; published export is unshrunk results())",
+        "n_genes_tested": 11331,
+        "n_replaced": 142,
+        "n_total_flips": 52,
+        "n_sig_flips": 2,
+        "n_sig_delta_ge_1": 4,
+        "max_abs_delta_sig": 2.0868,
+        "voom_fixed": 2,
+        "voom_total": 2,
+        "wilcox_fixed": 2,
+        "wilcox_total": 2,
+        "top_sig_flips": [
+          {
+            "gene": "H2-Eb1",
+            "lfc_unshrunk": 1.8863,
+            "lfc_buggy": -0.2728,
+            "lfc_fixed": 1.462,
+            "delta": 1.7348,
+            "padj": 0.0182,
+            "voom_lfc": 0.5784,
+            "wilcox_dir": 1
+          },
+          {
+            "gene": "Limch1",
+            "lfc_unshrunk": 1.6329,
+            "lfc_buggy": -0.2623,
+            "lfc_fixed": 1.1408,
+            "delta": 1.403,
+            "padj": 0.0286,
+            "voom_lfc": 0.7441,
+            "wilcox_dir": 1
+          }
+        ]
+      },
+      "replay_metrics": {
+        "counterfactual_apeglm_all_4_oocyte_models": {
+          "17NF": {"n_g1": 16, "n_g2": 16, "n_genes_tested": 11331, "n_replaced": 142, "n_total_flips": 52, "n_sig_flips": 2, "n_sig_delta_ge_1": 4, "max_abs_delta_sig": 2.0868, "voom_fixed": 2, "voom_total": 2, "wilcox_fixed": 2, "wilcox_total": 2},
+          "PP":   {"n_g1": 68, "n_g2": 56, "n_genes_tested": 6650,  "n_replaced": 64,  "n_total_flips": 29, "n_sig_flips": 0, "n_sig_delta_ge_1": 0, "max_abs_delta_sig": 0.0},
+          "HFHS": {"n_g1": 15, "n_g2": 8,  "n_genes_tested": 8697,  "n_replaced": 373, "n_total_flips": 137, "n_sig_flips": 0, "n_sig_delta_ge_1": 0, "max_abs_delta_sig": 0.0},
+          "PNA":  {"n_g1": 10, "n_g2": 8,  "n_genes_tested": 9766,  "n_replaced": 59,  "n_total_flips": 26, "n_sig_flips": 0, "n_sig_delta_ge_1": 0, "max_abs_delta_sig": 0.0}
+        }
+      }
+    },
+    {
+      "pmcid": "PMC8917759",
+      "pmid": "35279090",
+      "doi": "10.1186/s12864-021-08233-6",
+      "journal": "BMC Genomics",
+      "pub_date": "2022-03-12",
+      "title": "The expanded inhibitor of apoptosis gene family in oysters possesses novel domain architectures and may play diverse roles in apoptosis following immune challenge",
+      "classification": "BLOCKED_DATA",
+      "immunity_reason": null,
+      "block_reason": "fastq_only_no_count_matrix",
+      "nearmiss_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.24.0",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 62,
+      "max_cell_n": 9,
+      "crosses_n_ge_7": true,
+      "count_matrix_type": "none_fastq_only",
+      "design_formula": "~ Library_Prep_Date + Treat + FamCode (Dermo challenge; lfcShrink coef='FamCode_LB_vs_DA', type='apeglm')",
+      "verified_cell_counts": {
+        "Dermo_unique_Sample_ID_cells_max_n": 9,
+        "Dermo_uncollapsed_rows_max_n": 18,
+        "Dermo_unique_Sample_ID_breakdown": {
+          "12_15_2020_Control_DA": 9,
+          "12_17_2020_Control_DA": 8,
+          "12_15_2020_Injected_DA": 8,
+          "12_17_2020_Injected_DA": 7,
+          "12_15_2020_Control_LB": 9,
+          "12_17_2020_Control_LB": 6,
+          "12_15_2020_Injected_LB": 9,
+          "12_17_2020_Injected_LB": 6
+        }
+      },
+      "accessions_checked": [
+        "github:erinroberts/apoptosis_data_pipeline",
+        "BMC:Additional_files_1-19"
+      ],
+      "verification_evidence": "Audited full git tree of erinroberts/apoptosis_data_pipeline and verbatim DESeq2/2020_Transcriptome_ANALYSIS/C_gig_C_vir_transcriptome_DE_GO_Plotting.R (L826-928) + Dermo_coldata.csv. Dermo experiment runs DESeq2 v1.24.0 (~ Library_Prep_Date + Treat + FamCode) + lfcShrink(..., coef='FamCode_LB_vs_DA', type='apeglm') on 62 unique biological Sample_IDs (97 technical-replicate rows), crossing n>=7 even after collapsing technical replicates (per-design-cell sizes 9, 8, 8, 7, 9, 6, 9, 6; max_cell_n=9 unique / 18 uncollapsed). All other 7 oyster datasets in coldata have max_cell_n <= 4. However, full git tree (git ls-tree -r) holds zero raw count matrices (script loads from author's local `/Users/erinroberts/Documents/...`), and BMC Genomics Additional files 1-19 contain only summary DEG/WGCNA tables and protein MSAs; XML Availability of data states raw reads are on NCBI SRA only (FASTQ-only). Cached repo metadata on <ARCHIVE_DIR>/.",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC8688726",
+      "pmid": "34700030",
+      "doi": "10.1016/j.jcmgh.2021.10.008",
+      "journal": "Cellular and Molecular Gastroenterology and Hepatology",
+      "pub_date": "2021-10-23",
+      "title": "Disease Modeling on Tumor Organoids Implicates AURKA as a Therapeutic Target in Liver Metastatic Colorectal Cancer",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "collapsed_bio_replicates_max_cell_n_lt_7",
+      "block_reason": null,
+      "nearmiss_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.18.1",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 18,
+      "max_cell_n": 3,
+      "crosses_n_ge_7": false,
+      "count_matrix_type": "raw_integer_counts",
+      "design_formula": "~ status per PDTO line after collapseReplicates across technical replicates (3 biological replicates per condition)",
+      "verified_cell_counts": {
+        "PDTO1_collapsed_bio": {"parental": 3, "chemo-tolerant": 3},
+        "PDTO2_collapsed_bio": {"parental": 3, "chemo-tolerant": 3},
+        "PDTO5_collapsed_bio": {"parental": 3, "chemo-tolerant": 3},
+        "uncollapsed_tech_cols_in_mmc5": {"PDTO1": "6v6", "PDTO2": "9v9", "PDTO5": "6v6"}
+      },
+      "accessions_checked": [
+        "EuropePMC:PMC8688726/supplementaryFiles (mmc1-mmc5.xlsx)"
+      ],
+      "verification_evidence": "Downloaded EuropePMC supplementaryFiles (mmc1-mmc5.xlsx) on <ARCHIVE_DIR>/. mmc5.xlsx provides raw integer count matrices and annotations for PDTO1 (3 bio x 2 tech = 6v6), PDTO2 (3 bio x 3 tech = 9v9), and PDTO5 (3 bio x 2 tech = 6v6), while mmc2-mmc4.xlsx publish the exact DESeq2 baseMean, log2FoldChange, and log2ShrinkedFC_apeglm tables. Direct numerical parity test on PDTO2 proves technical replicates were collapsed via collapseReplicates() to n=3 vs 3 biological replicates before DESeq2: collapsed 3v3 reproduces published mmc3.xlsx baseMean with r=0.9999998 (e.g., ENTPD8 pub 351.40 vs collapsed 350.68, whereas uncollapsed 9v9 gives 116.22 [3x lower]), unshrunk LFC with r=0.9999985, apeglm LFC with r=0.9970, and log10(pvalue) with r=0.9991, with replaceCounts=FALSE (0 Cook's replacements; max_cell_n=3 < 7 across all 3 lines).",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC6703185",
+      "pmid": "31474834",
+      "doi": "10.3389/fncel.2019.00370",
+      "journal": "Frontiers in Cellular Neuroscience",
+      "pub_date": "2019-08-14",
+      "title": "Interplay of LIS1 and MeCP2: Interactions and Implications With the Neurodevelopmental Disorders Lissencephaly and Rett Syndrome",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "nearmiss_reason": null,
+      "shrinkage_type": "normal",
+      "deseq2_version": null,
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 12,
+      "max_cell_n": 3,
+      "crosses_n_ge_7": false,
+      "count_matrix_type": "raw_integer_counts",
+      "design_formula": "~ genotype (4 mouse genotypes x n=3)",
+      "verified_cell_counts": {
+        "Double_mutant": 3,
+        "Lis1_het": 3,
+        "MeCP2_null": 3,
+        "Control": 3
+      },
+      "accessions_checked": [
+        "GSE124521"
+      ],
+      "verification_evidence": "GEO GSE124521_series_matrix.txt.gz verified directly on compute-host: exactly 12 mouse RNA-seq samples spanning 4 genotypes with n=3 per group (Double mutant=3, Lis1+/-=3, MeCP2 Y/-=3, Control=3; max_cell_n=3 < 7). Cook's outlier replacement cannot trigger under default minReplicatesForReplace=7.",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC9892560",
+      "pmid": "36726011",
+      "doi": "10.1038/s41467-023-36265-x",
+      "journal": "Nature Communications",
+      "pub_date": "2023-02-01",
+      "title": "Transcriptional reprogramming of skeletal muscle stem cells by the niche environment",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "nearmiss_reason": null,
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.28.1",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 21,
+      "max_cell_n": 6,
+      "crosses_n_ge_7": false,
+      "count_matrix_type": "raw_integer_counts",
+      "design_formula": "~ time + age + time:age (bulk SMART-seq GSE171997; scRNA-seq GSE171794 uses ashr on 3v4)",
+      "verified_cell_counts": {
+        "Young_T0": 6,
+        "Young_T21": 5,
+        "Aged_T0": 5,
+        "Aged_T21": 5
+      },
+      "accessions_checked": [
+        "GSE171997",
+        "GSE171794"
+      ],
+      "verification_evidence": "Verified both GEO multi-platform series matrices for bulk SMART-seq GSE171997 (GSE171997-GPL19057_series_matrix.txt.gz n=9 and GSE171997-GPL24247_series_matrix.txt.gz n=12) on compute-host: exactly 21 total samples across the 4 (time, age) interaction design cells under ~ time + age + time:age (Young T0=6, Young T21=5, Aged T0=5, Aged T21=5; max_cell_n=6 < 7). Separate scRNA-seq dataset GSE171794 has n=3 young vs n=4 aged and explicitly uses lfcShrink(type='ashr').",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    },
+    {
+      "pmcid": "PMC12452109",
+      "pmid": "30936549",
+      "doi": "10.1038/s41591-019-0379-5",
+      "journal": "Nature Medicine",
+      "pub_date": "2019-04-01",
+      "title": "Platelet GPIb\u03b1 is a mediator and potential interventional target for NASH and subsequent liver cancer",
+      "classification": "IMMUNE_CONFIRMED",
+      "immunity_reason": "max_cell_n_lt_7",
+      "block_reason": null,
+      "nearmiss_reason": null,
+      "shrinkage_type": "normal",
+      "deseq2_version": "1.18.1",
+      "apeglm_version": null,
+      "minReplicatesForReplace": "default (7)",
+      "total_rnaseq_samples": 7,
+      "max_cell_n": 4,
+      "crosses_n_ge_7": false,
+      "count_matrix_type": "none_not_deposited_immune_n_lt_7",
+      "design_formula": "~ diet (ND vs CD-HFD mouse eWAT UMI RNA-seq; E-MTAB-6073 is separate liver Agilent microarray)",
+      "verified_cell_counts": {
+        "eWAT_RNAseq_PCA": {"ND": 3, "CD_HFD": 4},
+        "eWAT_RNAseq_DEG_GSEA": {"ND": 2, "CD_HFD": 3}
+      },
+      "accessions_checked": [
+        "Springer:41591_2019_379_MOESM1_ESM.pdf",
+        "Springer:41591_2019_379_MOESM2_ESM.pdf",
+        "E-MTAB-6073"
+      ],
+      "verification_evidence": "Primary Nature Medicine Supplementary Information PDF (41591_2019_379_MOESM1_ESM.pdf, Supplementary Figure 6d legend verbatim) states: 'RNASeq analysis of fat tissue derived from ND- and CD-HFD-fed mice (PCA - ND n=3 mice; CD-HFD n=4 mice; Gene Set Enrichment Analysis: ND n=2 mice; CD-HFD n=3 mice)'. Thus max_cell_n=4 < 7 (and n=2 vs 3 in DE/GSEA) for the sole DESeq2 v1.18.1 + lfcShrink(type='normal') RNA-seq assay (E-MTAB-6073 is the separate liver Agilent microarray). Cook's replacement cannot trigger under default minReplicatesForReplace=7.",
+      "replay_script": null,
+      "sig_flip_summary": null,
+      "replay_metrics": null
+    }
+  ]
+}

@@ -1,0 +1,899 @@
+{
+  "description": "Exact unreplaced arithmetic mean, group median, and multi-method concordance on pooled padj<0.05 DESeq2 sign flips across 132 biological flip-positive datasets (190 biological standardized datasets, excluding diagnostic methods benchmark PMC12089695 mirrorCheck).",
+  "n_biological_bundles": 190,
+  "n_bundles_with_flips": 132,
+  "flip_total": 5769,
+  "raw_count_arithmetic_mean": {
+    "agree_fixed": 1881,
+    "total": 5769,
+    "pct": 32.61
+  },
+  "cpm_arithmetic_mean": {
+    "agree_fixed": 1754,
+    "total": 5769,
+    "pct": 30.4,
+    "median_bundle_pct": 3.62
+  },
+  "cpm_group_median": {
+    "agree_fixed": 4968,
+    "total": 5769,
+    "pct": 86.12,
+    "median_bundle_pct": 96.86
+  },
+  "wilcoxon_auc": {
+    "agree_fixed": 5539,
+    "total": 5769,
+    "pct": 96.01
+  },
+  "limma_voom_exact": {
+    "agree_fixed": 5453,
+    "total": 5769,
+    "pct": 94.52
+  },
+  "limma_voomqw_exact": {
+    "agree_fixed": 5493,
+    "total": 5763,
+    "pct": 95.31
+  },
+  "edger_ql_default": {
+    "agree_fixed": 894,
+    "total": 5760,
+    "pct": 15.52
+  },
+  "comparator_fallbacks": [
+    {
+      "pmcid": "PMC10199522",
+      "voom_ok": true,
+      "voom_agree": [
+        1,
+        1
+      ],
+      "voomqw_ok": false,
+      "voomqw_error": "N=1529 single cells (edgeR / voomQW REML timeout)",
+      "edger_ok": false,
+      "edger_error": "N=1529 single cells (edgeR / voomQW REML timeout)"
+    },
+    {
+      "pmcid": "PMC13588362",
+      "voom_ok": true,
+      "voom_agree": [
+        0,
+        2
+      ],
+      "voomqw_ok": true,
+      "voomqw_error": null,
+      "edger_ok": false,
+      "edger_error": "SIGBUS (address nil, rc=-7) in edgeR 4.4.0 glmQLFit.default"
+    },
+    {
+      "pmcid": "PMC8055015",
+      "voom_ok": true,
+      "voom_agree": [
+        0,
+        0
+      ],
+      "voomqw_ok": false,
+      "voomqw_error": "N=11215 GTEx samples (>35m edgeR / voomQW REML timeout; 0 flips)",
+      "edger_ok": false,
+      "edger_error": "N=11215 GTEx samples (>35m edgeR / voomQW REML timeout; 0 flips)"
+    },
+    {
+      "pmcid": "PMC9305067",
+      "voom_ok": true,
+      "voom_agree": [
+        4,
+        5
+      ],
+      "voomqw_ok": false,
+      "voomqw_error": "N=712 samples (>55m edgeR / >10m voomQW REML timeout)",
+      "edger_ok": false,
+      "edger_error": "N=712 samples (>55m edgeR / >10m voomQW REML timeout)"
+    },
+    {
+      "pmcid": "PMC9374303",
+      "voom_ok": true,
+      "voom_agree": [
+        1,
+        1
+      ],
+      "voomqw_ok": true,
+      "voomqw_error": null,
+      "edger_ok": false,
+      "edger_error": "native signal rc=-7 during edgeR fit"
+    }
+  ],
+  "per_bundle_arith": {
+    "PMC10036311": {
+      "flip_total": 13,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 2,
+      "cpm_med_agree": 1
+    },
+    "PMC10077471": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC10199522": {
+      "flip_total": 1,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 0
+    },
+    "PMC10201779": {
+      "flip_total": 4,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 4
+    },
+    "PMC10229128": {
+      "flip_total": 3,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 2
+    },
+    "PMC10231792": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC10243058": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC10298524": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC10330240": {
+      "flip_total": 2,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 2
+    },
+    "PMC10382942": {
+      "flip_total": 8,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 3
+    },
+    "PMC10421148": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC10436499": {
+      "flip_total": 152,
+      "raw_mean_agree": 47,
+      "cpm_mean_agree": 32,
+      "cpm_med_agree": 137
+    },
+    "PMC10441416": {
+      "flip_total": 4,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 4
+    },
+    "PMC10443211": {
+      "flip_total": 2,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 2
+    },
+    "PMC10502896": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 0
+    },
+    "PMC10510514": {
+      "flip_total": 2,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC10579337": {
+      "flip_total": 7,
+      "raw_mean_agree": 3,
+      "cpm_mean_agree": 2,
+      "cpm_med_agree": 3
+    },
+    "PMC10694665": {
+      "flip_total": 2,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 2
+    },
+    "PMC10721793": {
+      "flip_total": 610,
+      "raw_mean_agree": 598,
+      "cpm_mean_agree": 594,
+      "cpm_med_agree": 604
+    },
+    "PMC10772820": {
+      "flip_total": 2,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 2
+    },
+    "PMC10814462": {
+      "flip_total": 161,
+      "raw_mean_agree": 52,
+      "cpm_mean_agree": 32,
+      "cpm_med_agree": 103
+    },
+    "PMC10843743": {
+      "flip_total": 14,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 13
+    },
+    "PMC10894962": {
+      "flip_total": 1,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC10982989": {
+      "flip_total": 88,
+      "raw_mean_agree": 13,
+      "cpm_mean_agree": 5,
+      "cpm_med_agree": 60
+    },
+    "PMC11058813": {
+      "flip_total": 12,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 0
+    },
+    "PMC11073506": {
+      "flip_total": 60,
+      "raw_mean_agree": 17,
+      "cpm_mean_agree": 23,
+      "cpm_med_agree": 45
+    },
+    "PMC11127974": {
+      "flip_total": 2,
+      "raw_mean_agree": 2,
+      "cpm_mean_agree": 2,
+      "cpm_med_agree": 2
+    },
+    "PMC11128059": {
+      "flip_total": 2,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 2
+    },
+    "PMC11186631": {
+      "flip_total": 42,
+      "raw_mean_agree": 8,
+      "cpm_mean_agree": 12,
+      "cpm_med_agree": 29
+    },
+    "PMC11511894": {
+      "flip_total": 80,
+      "raw_mean_agree": 19,
+      "cpm_mean_agree": 16,
+      "cpm_med_agree": 58
+    },
+    "PMC11515559": {
+      "flip_total": 13,
+      "raw_mean_agree": 3,
+      "cpm_mean_agree": 2,
+      "cpm_med_agree": 9
+    },
+    "PMC11578155": {
+      "flip_total": 22,
+      "raw_mean_agree": 10,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 0
+    },
+    "PMC11603064": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC11607634": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC11613732": {
+      "flip_total": 4,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 4
+    },
+    "PMC11801271": {
+      "flip_total": 86,
+      "raw_mean_agree": 4,
+      "cpm_mean_agree": 4,
+      "cpm_med_agree": 78
+    },
+    "PMC11882983": {
+      "flip_total": 12,
+      "raw_mean_agree": 2,
+      "cpm_mean_agree": 3,
+      "cpm_med_agree": 7
+    },
+    "PMC11917113": {
+      "flip_total": 1,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 1
+    },
+    "PMC11922754": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC11924119": {
+      "flip_total": 4,
+      "raw_mean_agree": 2,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 3
+    },
+    "PMC11970547": {
+      "flip_total": 145,
+      "raw_mean_agree": 13,
+      "cpm_mean_agree": 9,
+      "cpm_med_agree": 140
+    },
+    "PMC11987708": {
+      "flip_total": 2,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 2
+    },
+    "PMC11994452": {
+      "flip_total": 8,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 8
+    },
+    "PMC12063443": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC12103653": {
+      "flip_total": 61,
+      "raw_mean_agree": 12,
+      "cpm_mean_agree": 13,
+      "cpm_med_agree": 44
+    },
+    "PMC12312178": {
+      "flip_total": 9,
+      "raw_mean_agree": 8,
+      "cpm_mean_agree": 2,
+      "cpm_med_agree": 9
+    },
+    "PMC12334212": {
+      "flip_total": 5,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 5
+    },
+    "PMC12357944": {
+      "flip_total": 213,
+      "raw_mean_agree": 100,
+      "cpm_mean_agree": 80,
+      "cpm_med_agree": 176
+    },
+    "PMC12403600": {
+      "flip_total": 63,
+      "raw_mean_agree": 9,
+      "cpm_mean_agree": 6,
+      "cpm_med_agree": 59
+    },
+    "PMC12407147": {
+      "flip_total": 237,
+      "raw_mean_agree": 61,
+      "cpm_mean_agree": 9,
+      "cpm_med_agree": 226
+    },
+    "PMC12410989": {
+      "flip_total": 2,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 2
+    },
+    "PMC12460085": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC12467038": {
+      "flip_total": 37,
+      "raw_mean_agree": 7,
+      "cpm_mean_agree": 3,
+      "cpm_med_agree": 37
+    },
+    "PMC12541897": {
+      "flip_total": 78,
+      "raw_mean_agree": 76,
+      "cpm_mean_agree": 43,
+      "cpm_med_agree": 78
+    },
+    "PMC12650030": {
+      "flip_total": 3,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 2
+    },
+    "PMC12667071": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC12704925": {
+      "flip_total": 5,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 5
+    },
+    "PMC12749967": {
+      "flip_total": 34,
+      "raw_mean_agree": 20,
+      "cpm_mean_agree": 15,
+      "cpm_med_agree": 30
+    },
+    "PMC12783092": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC12829788": {
+      "flip_total": 8,
+      "raw_mean_agree": 3,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 5
+    },
+    "PMC12852738": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC12879437": {
+      "flip_total": 32,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 21
+    },
+    "PMC12906604": {
+      "flip_total": 17,
+      "raw_mean_agree": 2,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 15
+    },
+    "PMC12970191": {
+      "flip_total": 3,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 3
+    },
+    "PMC12984949": {
+      "flip_total": 1,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC13061046": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC13061324": {
+      "flip_total": 195,
+      "raw_mean_agree": 40,
+      "cpm_mean_agree": 56,
+      "cpm_med_agree": 174
+    },
+    "PMC13103001": {
+      "flip_total": 8,
+      "raw_mean_agree": 6,
+      "cpm_mean_agree": 4,
+      "cpm_med_agree": 8
+    },
+    "PMC13140379": {
+      "flip_total": 9,
+      "raw_mean_agree": 9,
+      "cpm_mean_agree": 3,
+      "cpm_med_agree": 7
+    },
+    "PMC13163323": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC13198548": {
+      "flip_total": 33,
+      "raw_mean_agree": 6,
+      "cpm_mean_agree": 9,
+      "cpm_med_agree": 33
+    },
+    "PMC13226937": {
+      "flip_total": 1,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC13286202": {
+      "flip_total": 11,
+      "raw_mean_agree": 7,
+      "cpm_mean_agree": 3,
+      "cpm_med_agree": 11
+    },
+    "PMC13288108": {
+      "flip_total": 14,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 14
+    },
+    "PMC13356186": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 0
+    },
+    "PMC13378363": {
+      "flip_total": 10,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 9
+    },
+    "PMC13419425": {
+      "flip_total": 477,
+      "raw_mean_agree": 49,
+      "cpm_mean_agree": 250,
+      "cpm_med_agree": 263
+    },
+    "PMC13502177": {
+      "flip_total": 156,
+      "raw_mean_agree": 55,
+      "cpm_mean_agree": 5,
+      "cpm_med_agree": 128
+    },
+    "PMC13510167": {
+      "flip_total": 3,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 3
+    },
+    "PMC13526953": {
+      "flip_total": 71,
+      "raw_mean_agree": 14,
+      "cpm_mean_agree": 5,
+      "cpm_med_agree": 66
+    },
+    "PMC13560880": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC13588362": {
+      "flip_total": 2,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 2
+    },
+    "PMC13640461": {
+      "flip_total": 1,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC13678053": {
+      "flip_total": 123,
+      "raw_mean_agree": 23,
+      "cpm_mean_agree": 12,
+      "cpm_med_agree": 97
+    },
+    "PMC13680466": {
+      "flip_total": 3,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 2
+    },
+    "PMC13704336": {
+      "flip_total": 57,
+      "raw_mean_agree": 34,
+      "cpm_mean_agree": 38,
+      "cpm_med_agree": 34
+    },
+    "PMC13713623": {
+      "flip_total": 75,
+      "raw_mean_agree": 9,
+      "cpm_mean_agree": 6,
+      "cpm_med_agree": 51
+    },
+    "PMC13723727": {
+      "flip_total": 5,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 5
+    },
+    "PMC13739945": {
+      "flip_total": 29,
+      "raw_mean_agree": 5,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 27
+    },
+    "PMC13759453": {
+      "flip_total": 35,
+      "raw_mean_agree": 10,
+      "cpm_mean_agree": 17,
+      "cpm_med_agree": 35
+    },
+    "PMC13792374": {
+      "flip_total": 4,
+      "raw_mean_agree": 2,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 3
+    },
+    "PMC13801073": {
+      "flip_total": 2,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 2
+    },
+    "PMC13818940": {
+      "flip_total": 21,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 19
+    },
+    "PMC7286741": {
+      "flip_total": 6,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 3,
+      "cpm_med_agree": 6
+    },
+    "PMC7431518": {
+      "flip_total": 7,
+      "raw_mean_agree": 3,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 7
+    },
+    "PMC7612252": {
+      "flip_total": 73,
+      "raw_mean_agree": 7,
+      "cpm_mean_agree": 13,
+      "cpm_med_agree": 71
+    },
+    "PMC7617379": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC7650662": {
+      "flip_total": 28,
+      "raw_mean_agree": 4,
+      "cpm_mean_agree": 4,
+      "cpm_med_agree": 27
+    },
+    "PMC7708076": {
+      "flip_total": 3,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 1
+    },
+    "PMC7855995": {
+      "flip_total": 7,
+      "raw_mean_agree": 3,
+      "cpm_mean_agree": 3,
+      "cpm_med_agree": 6
+    },
+    "PMC7902765": {
+      "flip_total": 3,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 2
+    },
+    "PMC8000255": {
+      "flip_total": 5,
+      "raw_mean_agree": 3,
+      "cpm_mean_agree": 3,
+      "cpm_med_agree": 4
+    },
+    "PMC8202013": {
+      "flip_total": 21,
+      "raw_mean_agree": 8,
+      "cpm_mean_agree": 3,
+      "cpm_med_agree": 21
+    },
+    "PMC8390461": {
+      "flip_total": 2,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 2,
+      "cpm_med_agree": 2
+    },
+    "PMC8595642": {
+      "flip_total": 100,
+      "raw_mean_agree": 8,
+      "cpm_mean_agree": 14,
+      "cpm_med_agree": 89
+    },
+    "PMC8614022": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 0
+    },
+    "PMC8829779": {
+      "flip_total": 64,
+      "raw_mean_agree": 3,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 64
+    },
+    "PMC8834136": {
+      "flip_total": 19,
+      "raw_mean_agree": 3,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 18
+    },
+    "PMC8834493": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 0
+    },
+    "PMC8996906": {
+      "flip_total": 108,
+      "raw_mean_agree": 53,
+      "cpm_mean_agree": 18,
+      "cpm_med_agree": 96
+    },
+    "PMC9019032": {
+      "flip_total": 4,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 4
+    },
+    "PMC9038541": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC9123517": {
+      "flip_total": 343,
+      "raw_mean_agree": 67,
+      "cpm_mean_agree": 17,
+      "cpm_med_agree": 342
+    },
+    "PMC9241843": {
+      "flip_total": 1,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 0
+    },
+    "PMC9262879": {
+      "flip_total": 1,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC9264760": {
+      "flip_total": 28,
+      "raw_mean_agree": 1,
+      "cpm_mean_agree": 2,
+      "cpm_med_agree": 13
+    },
+    "PMC9305039": {
+      "flip_total": 42,
+      "raw_mean_agree": 14,
+      "cpm_mean_agree": 12,
+      "cpm_med_agree": 39
+    },
+    "PMC9305067": {
+      "flip_total": 5,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 3
+    },
+    "PMC9374303": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC9496516": {
+      "flip_total": 14,
+      "raw_mean_agree": 12,
+      "cpm_mean_agree": 2,
+      "cpm_med_agree": 13
+    },
+    "PMC9599154": {
+      "flip_total": 7,
+      "raw_mean_agree": 2,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 7
+    },
+    "PMC9683900": {
+      "flip_total": 2,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 2
+    },
+    "PMC9719521": {
+      "flip_total": 811,
+      "raw_mean_agree": 139,
+      "cpm_mean_agree": 196,
+      "cpm_med_agree": 788
+    },
+    "PMC9725098": {
+      "flip_total": 1,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 0
+    },
+    "PMC9729884": {
+      "flip_total": 36,
+      "raw_mean_agree": 4,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 33
+    },
+    "PMC9748020": {
+      "flip_total": 7,
+      "raw_mean_agree": 2,
+      "cpm_mean_agree": 2,
+      "cpm_med_agree": 6
+    },
+    "PMC9849269": {
+      "flip_total": 2,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 2
+    },
+    "PMC9902330": {
+      "flip_total": 36,
+      "raw_mean_agree": 13,
+      "cpm_mean_agree": 3,
+      "cpm_med_agree": 31
+    },
+    "PMC9922463": {
+      "flip_total": 53,
+      "raw_mean_agree": 26,
+      "cpm_mean_agree": 7,
+      "cpm_med_agree": 47
+    },
+    "PMC9977299": {
+      "flip_total": 2,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 0,
+      "cpm_med_agree": 1
+    },
+    "PMC9980163": {
+      "flip_total": 179,
+      "raw_mean_agree": 130,
+      "cpm_mean_agree": 116,
+      "cpm_med_agree": 156
+    },
+    "PMID33859429": {
+      "flip_total": 2,
+      "raw_mean_agree": 0,
+      "cpm_mean_agree": 1,
+      "cpm_med_agree": 2
+    }
+  }
+}

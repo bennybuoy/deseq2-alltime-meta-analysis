@@ -1,0 +1,299 @@
+{
+  "batch": "replay_alltime_A22",
+  "wave": "wave5_census_alltime",
+  "worker": "pmc-3yr-fetcher",
+  "verifier": "verifier",
+  "compute_node": "compute-host (<ARCHIVE_DIR>/run_r.sh; R 4.4.3, DESeq2 1.46.0, apeglm 1.28.0, limma 3.62.1, edgeR 4.4.0)",
+  "description": "Exhaustive primary-XML, code, repository, supplementary-table, and live remote R/DESeq2 replay audit of all 8 SILVER candidates in Batch A22 of the Wave 5 ALL-TIME Exhaustive NCBI PMC Census.",
+  "summary_counts": {
+    "total_papers": 8,
+    "REPLAYED_SIG_FLIP": 1,
+    "REPLAYED_SHIFT_ONLY": 0,
+    "REPLAYED_ZERO_REPLACED": 0,
+    "REPLAYED_NEARMISS": 0,
+    "IMMUNE_CONFIRMED": 3,
+    "BLOCKED_DATA": 4,
+    "DUPLICATE_PREPRINT": 0,
+    "crosses_n_ge_7_true": 3,
+    "crosses_n_ge_7_false": 3,
+    "crosses_n_ge_7_uncertain": 2
+  },
+  "papers": [
+    {
+      "pmcid": "PMC9019032",
+      "pmid": "35440614",
+      "doi": "10.1038/s41467-022-29588-8",
+      "journal": "Nature Communications",
+      "pub_date": "2022-04-19",
+      "title": "Generation of human islet cell type-specific identity genesets",
+      "classification": "REPLAYED_SIG_FLIP",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.24.0 (paper, apeglm 1.6.0) / 1.46.0 (replay, apeglm 1.28.0)",
+      "minReplicatesForReplace": 7,
+      "total_samples": 24,
+      "max_cell_n": 7,
+      "crosses_n_ge_7": true,
+      "design_formula": "~ condition (pairwise negative binomial GLM per Methods: sorted_alpha n=5 vs alphaGFP n=7, sorted_alpha n=5 vs alphaPM n=7, alphaPM n=7 vs sorted_beta n=5; sensitivity with 1-week singlet libraries: alphaPM+singlets n=9 vs sorted_alpha n=5)",
+      "verified_cell_counts": {
+        "sorted_alpha": 5,
+        "alphaGFP": 7,
+        "alphaPM": 7,
+        "sorted_beta": 5,
+        "alphaPM_with_singlets_sensitivity": 9
+      },
+      "accessions_checked": {
+        "GEO": "GSE117454 (GSE117454_RNA_seq_matrix.txt.gz: 26,485 genes x 39 raw integer count columns; Furuyama et al. adult human alpha-cell interconversion bulk RNA-seq; sorted_alpha=1_S1..5_S5 [n=5], alphaGFP=6_S6..11_S11+a_1 [n=7], alphaPM=12_S12..16_S16+a_2+a_3 [n=7], sorted_beta=20_S20..24_S24 [n=5])",
+        "Springer_Nature_ESM": "41467_2022_29588_MOESM10_ESM.xlsx (Supplemental Data 6: published human alpha-ID, beta-ID, gamma-ID, delta-ID islet identity genesets — confirms PPY is a canonical member of the paper's own gamma-ID geneset), MOESM4_ESM.docx, MOESM13_ESM.xlsx (Source Data)"
+      },
+      "replay_script": "<ARCHIVE_DIR>/replay_PMC9019032.R",
+      "replay_output_json": "<ARCHIVE_DIR>/replay_PMC9019032_out.json",
+      "primary_contrast": "alphaPM (n=7) vs sorted_beta (n=5)",
+      "sig_flip_summary": {
+        "primary_contrast": "alphaPM (n=7) vs sorted_beta (n=5)",
+        "n_genes_tested": 21664,
+        "n_sig05": 8718,
+        "n_replaced": 181,
+        "n_replaced_sig05": 63,
+        "n_total_flips": 47,
+        "n_sig_flips": 4,
+        "n_sig_delta_ge_1": 36,
+        "max_abs_delta_sig": 5.4739,
+        "voom_fixed": 4,
+        "voom_total": 4,
+        "wilcox_fixed": 4,
+        "wilcox_total": 4,
+        "top_sig_flips": [
+          "AGR2 (padj=1.92e-03, baseMean=9.99): buggy +0.1416 ❌ -> fixed -2.9809 ✅ (|Δ|=3.1225; unshrunk -3.5381; voom -2.5685 ✅, AUC 0.1714 ✅; raw alphaPM outlier 16_S16=168 replaced->5)",
+          "CLVS1 (padj=1.05e-02, baseMean=10.74): buggy +0.4981 ❌ -> fixed -1.3622 ✅ (|Δ|=1.8603; unshrunk -1.5673; voom -0.7673 ✅, AUC 0.2571 ✅; raw alphaPM outlier 16_S16=151 replaced->9)",
+          "TMEM130 (padj=2.95e-03, baseMean=115.69): buggy +0.3048 ❌ -> fixed -1.3988 ✅ (|Δ|=1.7035; unshrunk -1.5508; voom -0.8088 ✅, AUC 0.1714 ✅; raw alphaPM outlier 16_S16=1298 replaced->92)",
+          "COL18A1 (padj=2.96e-02, baseMean=14.45): buggy +0.2150 ❌ -> fixed -1.0983 ✅ (|Δ|=1.3134; unshrunk -1.2727; voom -0.6780 ✅, AUC 0.2286 ✅; raw alphaPM outlier 16_S16=132 replaced->12)"
+        ]
+      },
+      "secondary_contrasts": {
+        "alphaPM7_vs_sortedAlpha5": {
+          "contrast": "alphaPM (n=7) vs sorted_alpha (n=5)",
+          "n_genes_tested": 21752,
+          "n_replaced": 295,
+          "n_total_flips": 61,
+          "n_sig_flips": 5,
+          "n_sig_delta_ge_1": 19,
+          "max_abs_delta_sig": 8.3683,
+          "voom_fixed": 5,
+          "voom_total": 5,
+          "wilcox_fixed": 5,
+          "wilcox_total": 5,
+          "biological_landmark": "PPY (Pancreatic Polypeptide, literally a canonical member of the paper's own published gamma-ID islet identity geneset in MOESM10_ESM.xlsx; baseMean=3052.9, padj=2.90e-04): single spike 82,668 in sample 16_S16 replaced->2,422; buggy apeglm flips to +3e-06 ❌ vs fixed -2.3110 ✅ (|Δ|=2.3110, unshrunk -2.6769, voom -2.1308 ✅, AUC 0.200 ✅); plus 4 near-zero flips (HLA-DMA, HSPA12A, NFATC2, LITAF)."
+        },
+        "alphaGFP7_vs_sortedAlpha5": {
+          "contrast": "alphaGFP (n=7) vs sorted_alpha (n=5)",
+          "n_genes_tested": 21491,
+          "n_replaced": 244,
+          "n_total_flips": 63,
+          "n_sig_flips": 3,
+          "n_sig_delta_ge_1": 6,
+          "max_abs_delta_sig": 6.9276,
+          "voom_fixed": 3,
+          "voom_total": 3,
+          "wilcox_fixed": 3,
+          "wilcox_total": 3,
+          "top_flip": "COL6A2 (padj=2.19e-02): buggy +1.4363 ❌ -> fixed -6e-06 ✅ (|Δ|=1.4363, unshrunk -1.4250, voom -0.4295 ✅, AUC 0.1429 ✅; raw a_1=485 replaced->13)."
+        },
+        "sensitivity_alphaPM9_vs_sortedAlpha5": {
+          "contrast": "Sensitivity: alphaPM+singlets (n=9) vs sorted_alpha (n=5)",
+          "n_genes_tested": 21984,
+          "n_replaced": 349,
+          "n_total_flips": 62,
+          "n_sig_flips": 6,
+          "n_sig_delta_ge_1": 29,
+          "max_abs_delta_sig": 6.1533,
+          "voom_fixed": 6,
+          "voom_total": 6,
+          "wilcox_fixed": 6,
+          "wilcox_total": 6,
+          "top_flips": [
+            "COL1A1 (padj=4.73e-03): buggy +2.0400 ❌ -> fixed -2.0812 ✅ (|Δ|=4.1212, voom -2.0920 ✅, AUC 0.200 ✅)",
+            "NR5A2 (padj=2.46e-02): buggy +2.1455 ❌ -> fixed -1.6079 ✅ (|Δ|=3.7534, voom -0.9794 ✅, AUC 0.278 ✅)",
+            "PPY (padj=1.37e-05): buggy +0.6003 ❌ -> fixed -2.7908 ✅ (|Δ|=3.3911, voom -2.6056 ✅, AUC 0.156 ✅)",
+            "GHRL (padj=3.48e-02): buggy +0.1836 ❌ -> fixed -1.1354 ✅ (|Δ|=1.3190, voom -1.1608 ✅, AUC 0.222 ✅)"
+          ]
+        }
+      },
+      "notes": "Verified REPLAYED_SIG_FLIP across all 3 pairwise Methods contrasts (and singlet-included sensitivity) on GSE117454_RNA_seq_matrix.txt.gz, with unanimous 18/18 (100%) limma-voom and 18/18 (100%) Wilcoxon AUC agreement with the fixed replacement-consistent apeglm estimates. Primary contrast alphaPM (n=7) vs sorted_beta (n=5) has 4 large-effect significant sign flips (all |Δ|=1.31–3.12, 4/4 voom ✅, 4/4 Wilcox ✅) driven by outlier sample 16_S16. Secondary contrast alphaPM (n=7) vs sorted_alpha (n=5) additionally flips PPY — a canonical member of the paper's own published gamma-ID islet identity geneset (MOESM10_ESM.xlsx) used in Fig. S9A GSEA."
+    },
+    {
+      "pmcid": "PMC8742548",
+      "pmid": "35036096",
+      "doi": "10.7717/peerj.12715",
+      "journal": "PeerJ",
+      "pub_date": "2022-01-05",
+      "title": "Salivary miRNAs as non-invasive biomarkers of hepatocellular carcinoma: a pilot study",
+      "classification": "IMMUNE_CONFIRMED",
+      "immune_reason": "continuous_covariates_max_cell_n_1_and_explicit_replaceOutliersWithTrimmedMean_reDESeq",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.28 (paper, apeglm 1.10)",
+      "minReplicatesForReplace": 7,
+      "total_samples": 39,
+      "max_cell_n": 1,
+      "crosses_n_ge_7": false,
+      "design_formula": "~ class + Age + factor(smoking_status) + BMI + GenderDescription + RaceDescription (verbatim in GitHub master_scripts_git.R L51 & L129)",
+      "accessions_checked": {
+        "GitHub": "https://github.com/rotroff-lab/salivary-miRNA-HCC (master_scripts_git.R L45-58 & L125-138; master_functions.R)",
+        "BioProject": "PRJNA755300 (raw small RNA-seq FASTQs)",
+        "PeerJ_Supp": "peerj-10-12715-s003.csv / s004.csv (HTTP 403 on direct CloudFront/PeerJ fetch; Table 1 in PMC XML confirms continuous Age 33-89 and continuous BMI 19.53-57.96)"
+      },
+      "notes": "Triple-immune verified directly from primary author R script rotroff-lab/salivary-miRNA-HCC/master_scripts_git.R: both the full cohort (20 HCC vs 19 cirrhosis, L49-56) and CLD-stratified (12 HCC+CLD vs 19 cirrhosis, L127-134) models include continuous numeric Age and BMI in design = ~class + Age + factor(smoking_status) + BMI + GenderDescription + RaceDescription, giving unique model-matrix rows (max_cell_n = 1 < 7) so Cook's replacement never triggers. In addition, the authors explicitly run ddsClean <- replaceOutliersWithTrimmedMean(dds); ddsClean <- DESeq(ddsClean); resLFC_clean <- lfcShrink(ddsClean, coef='class_HCC_vs_Cirrhosis', type='apeglm') (L54-56, L132-134)."
+    },
+    {
+      "pmcid": "PMC8258630",
+      "pmid": "34107251",
+      "doi": "10.1016/j.celrep.2021.109212",
+      "journal": "Cell Reports",
+      "pub_date": "2021-06-08",
+      "title": "High-fat diet-activated fatty acid oxidation mediates intestinal stemness and tumorigenicity",
+      "classification": "IMMUNE_CONFIRMED",
+      "immune_reason": "max_cell_n_lt_7",
+      "shrinkage_type": "apeglm_and_normal",
+      "deseq2_version": "1.18.1 (normal) and 1.24.0 (apeglm)",
+      "minReplicatesForReplace": 7,
+      "total_samples": 117,
+      "max_cell_n": 5,
+      "crosses_n_ge_7": false,
+      "design_formula": "Within-subseries pairwise comparisons across genotype x diet/treatment groups (max n=5/group across all 3 bulk subseries; Seq-Well scRNA-seq uses Seurat SCTransform)",
+      "verified_cell_counts": {
+        "GSE151045_8_groups": "4 replicates each (32 GSMs total: HF/HFC x WT/Cpt1a-KO x ISC/progenitor)",
+        "GSE151046_8_groups": "4-5 replicates each (38 GSMs total: GW501516/DMSO x WT/Ppara/Ppard/PparDA; max n=5)",
+        "GSE167996_8_groups": "4 replicates each (32 GSMs total: Control/HFD x WT/Ppara/Ppard/PparDA)",
+        "GSE164832_scRNA": "2 control vs 3 HFD mice (15 tissues, Seq-Well analyzed in Seurat SCTransform, not DESeq2)"
+      },
+      "accessions_checked": {
+        "GEO": "GSE151047 (SuperSeries of GSE151045 [32 GSMs], GSE151046 [38 GSMs], GSE167996 [32 GSMs]) and GSE164832 (15 GSMs) — all 117 GSM metadata records verified via GEO SOFT"
+      },
+      "notes": "Confirmed IMMUNE_CONFIRMED (crosses_n_ge_7=false, max_cell_n=5 < 7). GEO SOFT metadata for all 3 bulk RNA-seq subseries of GSE151047 proves every experimental cell has n=4 (GSE151045, GSE167996) or n=4-5 (GSE151046; Methods specifies 'Differential expression for treatments within cell lines and between untreated cell lines'). GSE164832 is Seq-Well scRNA-seq (n=2 vs n=3 mice) analyzed via Seurat SCTransform without DESeq2."
+    },
+    {
+      "pmcid": "PMC7541594",
+      "pmid": "32546576",
+      "doi": "10.1158/2159-8290.CD-19-1536",
+      "journal": "Cancer Discovery",
+      "pub_date": "2020-06-16",
+      "title": "Lineage reversion drives WNT independence in intestinal cancer",
+      "classification": "IMMUNE_CONFIRMED",
+      "immune_reason": "max_cell_n_lt_7",
+      "shrinkage_type": "unspecified_lfcShrink",
+      "deseq2_version": "DESeq2 in R v3.6.1",
+      "minReplicatesForReplace": 7,
+      "total_samples": 45,
+      "max_cell_n": 4,
+      "crosses_n_ge_7": false,
+      "design_formula": "Within-genotype pairwise comparisons of isogenic naive vs resistant/TGFbeta-treated organoid lines (max n=4/condition)",
+      "verified_cell_counts": {
+        "BRPS_untreated_R_RL": "2, 2, 2",
+        "KRP_untreated_Tb": "3, 3",
+        "KRPS_untreated_R_RL": "3, 3, 3",
+        "KRPshS_untreated_Tb_TbLY_postTb": "3, 3, 3, 3",
+        "KRS_untreated": "4",
+        "shAKPS_untreated_RL": "4, 4",
+        "ATAC_KRPS_vs_KRPS_R": "3 vs 3 (rlog only)"
+      },
+      "accessions_checked": {
+        "BioProject_ENA": "PRJNA578488 (all 67 runs verified via ENA portal API: 45 bulk RNA-seq across 15 genotype x treatment groups [n=2-4/group], 12 WXS, 6 ATAC-seq [3v3], 4 10x scRNA-seq [Seurat])"
+      },
+      "notes": "Confirmed IMMUNE_CONFIRMED (crosses_n_ge_7=false, max_cell_n=4 < 7). Full ENA run audit of PRJNA578488 and XML Results/Figures 3a, 5a-b, 6a-b confirm all 45 bulk RNA-seq samples split into 15 distinct genotype x treatment conditions with n=2, 3, or 4 biological replicates per cell, compared strictly between isogenic naive vs resistant/TGFbeta-primed organoids within each genotype."
+    },
+    {
+      "pmcid": "PMC9407554",
+      "pmid": "35969754",
+      "doi": "10.1073/pnas.2206208119",
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "pub_date": "2022-08-15",
+      "title": "The glioblastoma multiforme tumor site promotes the commitment of tumor-infiltrating lymphocytes to the TH17 lineage in humans",
+      "classification": "BLOCKED_DATA",
+      "blocked_reason": "moved_to_controlled_access_ega_EGAS50000000156_no_public_counts",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.32.0",
+      "minReplicatesForReplace": 7,
+      "total_samples": 54,
+      "max_cell_n": null,
+      "crosses_n_ge_7": "uncertain",
+      "design_formula": "Not explicitly specified in Methods (n=9 GBM patients x 6 matched sorted compartments [blood/normal-brain/GBM x CD4/CD8]; unpaired ~compartment gives cell n=9 >= 7, paired ~patient+compartment gives cell n=1 < 7; no code posted)",
+      "accessions_checked": {
+        "ENA": "PRJEB51618 / ERP136264 (0 public read_run, 0 read_experiment, 0 analysis records; official ENA project XML [ENA-LAST-UPDATE 2024-02-01] explicitly states data were moved to controlled-access EGA study EGAS50000000156)",
+        "EGA": "EGAS50000000156 (controlled-access, DAC-gated)",
+        "PNAS_Supp": "Dataset S1/S2 are DEG overlap tables only (per Results XML)"
+      },
+      "notes": "BLOCKED_DATA: Primary ENA XML for PRJEB51618 confirms verbatim that all RNA-seq data were moved to controlled-access EGA (EGAS50000000156) with 0 public ENA runs/analyses. Because no R script or raw UMI table is public and Methods does not specify paired (~patient+tissue, n=1) vs unpaired (~tissue, n=9) design across the 9 patients, crosses_n_ge_7 is recorded as 'uncertain'."
+    },
+    {
+      "pmcid": "PMC9540360",
+      "pmid": "35759575",
+      "doi": "10.1002/ajh.26647",
+      "journal": "American Journal of Hematology",
+      "pub_date": "2022-07-12",
+      "title": "HERVs characterize normal and leukemia stem cells and represent a source of shared epitopes for cancer immunotherapy",
+      "classification": "BLOCKED_DATA",
+      "blocked_reason": "custom_telescope_herv_counts_from_controlled_access_gtex_tcga_beat_and_private_amlcg_not_deposited",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.28.0",
+      "minReplicatesForReplace": 7,
+      "total_samples": 1869,
+      "max_cell_n": 788,
+      "crosses_n_ge_7": true,
+      "design_formula": "~ group + study (4 bulk AML cohorts n=788 + GSE74246 sorted LSC/pHSC vs >1,000 normal samples across 42 GTEx tissues + normal BM/PB, DESeq2 + apeglm)",
+      "accessions_checked": {
+        "GEO": "GSE74246 (81 GSMs, gene counts only — no RepeatMasker/Telescope HERV count matrix), LEUCEGENE GSE49642/GSE52656/GSE62190/GSE66917/GSE67039/GSE106272",
+        "GDC_GTEx_Private": "TCGA-LAML & BEAT-AML raw BAMs (controlled-access GDC), >1,000 GTEx samples (controlled-access dbGaP BAMs needed for Telescope), AMLCG cohort (privately provided directly by AMLCG group per Methods 2.1)",
+        "Code_Supp": "No GitHub/Zenodo/open Telescope HERV count matrix deposited; PMC/EuropePMC AJH-97-1200-s001.zip is Appendix S1 supporting figures/tables"
+      },
+      "notes": "BLOCKED_DATA (crosses_n_ge_7=true): Differential HERV expression (Methods 2.2 & 2.10, DESeq2 v1.28.0 + apeglm) ran on custom Telescope-quantified counts across 14,968 RepeatMasker HERV loci generated from raw RNA-seq BAMs/FASTQs of TCGA-LAML, BEAT-AML, >1,000 GTEx normal tissues (all controlled-access for BAM/FASTQ re-quantification), privately provided AMLCG data, and LEUCEGENE/GSE74246, without depositing the resulting HERV count matrix."
+    },
+    {
+      "pmcid": "PMC8487897",
+      "pmid": "33941591",
+      "doi": "10.1158/2159-8290.CD-20-1540",
+      "journal": "Cancer Discovery",
+      "pub_date": "2021-05-03",
+      "title": "Inhibition of CDK4/6 promotes CD8 T cell memory formation",
+      "classification": "BLOCKED_DATA",
+      "blocked_reason": "zenodo_repo_contains_only_10x_scrna_no_bulk_rnaseq_or_atac_counts_deposited",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.22.2 (apeglm 1.8.0)",
+      "minReplicatesForReplace": 7,
+      "total_samples": null,
+      "max_cell_n": null,
+      "crosses_n_ge_7": "uncertain",
+      "design_formula": "Bulk mouse TRP1 CD8 T cells (vehicle vs palbociclib) and human CD8 T cells (vehicle vs combined abemaciclib+palbociclib) with DESeq2 v1.22.2 + apeglm v1.8.0; exact bulk replicate n not stated in XML",
+      "accessions_checked": {
+        "Zenodo_GitHub": "doi:10.5281/zenodo.4781889 (archives github.com/douganlab/Heckler-Ali release Publication2021; full file tree audited — contains ONLY 10x scRNA-seq/VDJ matrices and Seurat/scVelo scripts CDK4Analysis.R/CDK4AnalysisHelpers.R/CDK4PlotHelpers.R/CDK4RNAVelocity.py; 0 bulk RNA-seq counts, 0 ATAC-seq counts, 0 DESeq2 code)",
+        "AACR_Figshare": "22540111 (PDF: 7 supplemental figures + Table S1 clinical cohort), 22540108 (Table S2: scRNA-seq cluster defining genes)",
+        "GEO_BioProject": "0 GEO/SRA accessions deposited for this study (GSE150272 is a separate Dougan lab PMID 34011631 cIAP1/2 study)"
+      },
+      "notes": "BLOCKED_DATA (crosses_n_ge_7='uncertain'): Despite the Data Availability statement citing doi:10.5281/zenodo.4781889 for 'Bulk and single cell RNAseq data sets along with code', direct inspection of the archived github.com/douganlab/Heckler-Ali repository proves it contains only 10x scRNA-seq/TCR matrices and Seurat/scVelo code, with zero bulk RNA-seq or ATAC-seq count matrices or DESeq2 scripts. Fig. 4B pools abemaciclib+palbociclib into a combined CDK4/6i group vs vehicle without stating exact donor n for bulk sequencing."
+    },
+    {
+      "pmcid": "PMC6892744",
+      "pmid": "31239556",
+      "doi": "10.1038/s41436-019-0585-z",
+      "journal": "Genetics in Medicine",
+      "pub_date": "2019-06-26",
+      "title": "CTCF variants in 39 individuals with a variable neurodevelopmental disorder broaden the mutational and clinical spectrum",
+      "classification": "BLOCKED_DATA",
+      "blocked_reason": "no_raw_integer_count_matrix_or_geo_ega_accession_only_deg_normalized_counts_in_moesm3",
+      "shrinkage_type": "apeglm",
+      "deseq2_version": "1.20.0",
+      "minReplicatesForReplace": 7,
+      "total_samples": 13,
+      "max_cell_n": 8,
+      "crosses_n_ge_7": true,
+      "design_formula": "~ group (n=5 individuals with pathogenic CTCF variants vs n=8 healthy controls; DESeq2 v1.20.0 + apeglm, filtered baseMean>=10, padj<=0.01, protein-coding)",
+      "verified_cell_counts": {
+        "CTCF_pathogenic": 5,
+        "Healthy_controls": 8
+      },
+      "accessions_checked": {
+        "Springer_Nature_ESM": "41436_2019_585_MOESM1_ESM.docx (only LOVD variant IDs 00231309-00231344; no RNA-seq GEO/EGA/SRA accession), 41436_2019_585_MOESM2_ESM.xlsx (clinical cohort table), 41436_2019_585_MOESM3_ESM.xlsx (sheet 'differentially expressed genes': 3,828 padj<=0.01 DEGs with published baseMean/log2FoldChange/lfcSE/pvalue/padj and DESeq2 normalized non-integer counts for 5 CTCF + 8 Con samples — full-genome raw integer counts not deposited)"
+      },
+      "published_table_forensic_finding": "SMOKING-GUN PUBLISHED-TABLE EVIDENCE IN MOESM3_ESM.xlsx (despite full raw counts being absent): Among the 3,828 published DEGs in MOESM3_ESM.xlsx, CDC20 (ENSG00000117399, padj=3.65e-03) is published with log2FoldChange = -0.039 ❌ (and thus classified as 'downregulated' per Methods 'log2foldchange < 0'), even though the 5 CTCF normalized counts are [27.1, 85.3, 90.7, 146.7, 151.4] (median 90.7) vs 8 healthy controls [16.1, 28.3, 32.0, 38.5, 40.9, 42.5, 62.7, 582.3] (median 39.7, 2.28x higher in CTCF, Wilcoxon AUC = 0.725 ✅). A single 14.7x outlier (582.3) in the n=8 (>=7) control group was Cook's-replaced for the Wald test (padj=0.00365), while unpatched apeglm saw the raw unreplaced 582.3 (raw Control mean 105.4 > CTCF mean 100.2) and inverted CDC20's published direction to negative.",
+      "notes": "BLOCKED_DATA (crosses_n_ge_7=true, max_cell_n=8): Full-genome raw integer counts and FASTQs were never deposited (verified across XML and all 3 Springer Nature MOESMs; MOESM3 contains non-integer DESeq2 normalized counts for the 3,828 padj<=0.01 DEGs only). However, direct forensic inspection of MOESM3_ESM.xlsx proves a textbook split-brain published sign inversion on CDC20 (ENSG00000117399, padj=3.65e-03, published log2FoldChange=-0.039 ❌ vs median 90.7 vs 39.7 and Wilcoxon AUC=0.725 ✅, driven by a single 582.3 control outlier in n=8)."
+    }
+  ]
+}

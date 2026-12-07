@@ -1,0 +1,1004 @@
+{
+  "n_bundles_bio": 190,
+  "n_mapped_human_mouse": 144,
+  "n_diffs": 166,
+  "synced_rows": 136,
+  "diffs": [
+    {
+      "pmcid": "PMC9123517",
+      "field": "n_replaced",
+      "prior": 3055,
+      "standardized": 3054
+    },
+    {
+      "pmcid": "PMC12357944",
+      "field": "n_genes_tested",
+      "prior": 54082,
+      "standardized": 47703
+    },
+    {
+      "pmcid": "PMC12357944",
+      "field": "n_replaced",
+      "prior": 2468,
+      "standardized": 2470
+    },
+    {
+      "pmcid": "PMC12357944",
+      "field": "n_sig_flips",
+      "prior": 212,
+      "standardized": 213
+    },
+    {
+      "pmcid": "PMC12357944",
+      "field": "max_abs_delta_sig",
+      "prior": 8.94,
+      "standardized": 11.8262
+    },
+    {
+      "pmcid": "PMC9980163",
+      "field": "n_genes_tested",
+      "prior": 30146,
+      "standardized": 18360
+    },
+    {
+      "pmcid": "PMC11970547",
+      "field": "n_genes_tested",
+      "prior": 16400,
+      "standardized": 16395
+    },
+    {
+      "pmcid": "PMC11511894",
+      "field": "n_genes_tested",
+      "prior": 41343,
+      "standardized": 32526
+    },
+    {
+      "pmcid": "PMC12541897",
+      "field": "n_genes_tested",
+      "prior": 14124,
+      "standardized": 14120
+    },
+    {
+      "pmcid": "PMC12541897",
+      "field": "n_replaced",
+      "prior": 840,
+      "standardized": 836
+    },
+    {
+      "pmcid": "PMC13713623",
+      "field": "n_genes_tested",
+      "prior": 51568,
+      "standardized": 38570
+    },
+    {
+      "pmcid": "PMC13526953",
+      "field": "n_replaced",
+      "prior": 1130,
+      "standardized": 1132
+    },
+    {
+      "pmcid": "PMC13526953",
+      "field": "max_abs_delta_sig",
+      "prior": 5.755305,
+      "standardized": 5.1361
+    },
+    {
+      "pmcid": "PMC8829779",
+      "field": "n_genes_tested",
+      "prior": 43633,
+      "standardized": 34285
+    },
+    {
+      "pmcid": "PMC8829779",
+      "field": "n_replaced",
+      "prior": 18139,
+      "standardized": 493
+    },
+    {
+      "pmcid": "PMC13759453",
+      "field": "n_replaced",
+      "prior": 911,
+      "standardized": 199
+    },
+    {
+      "pmcid": "PMC13759453",
+      "field": "n_sig_flips",
+      "prior": 45,
+      "standardized": 35
+    },
+    {
+      "pmcid": "PMC13759453",
+      "field": "max_abs_delta_sig",
+      "prior": 5.29,
+      "standardized": 5.2861
+    },
+    {
+      "pmcid": "PMC9902330",
+      "field": "n_genes_tested",
+      "prior": 38821,
+      "standardized": 32797
+    },
+    {
+      "pmcid": "PMC12749967",
+      "field": "max_abs_delta_sig",
+      "prior": 2.59,
+      "standardized": 7.7331
+    },
+    {
+      "pmcid": "PMC13198548",
+      "field": "max_abs_delta_sig",
+      "prior": 5.971,
+      "standardized": 5.9712
+    },
+    {
+      "pmcid": "PMC13739945",
+      "field": "n_replaced",
+      "prior": 897,
+      "standardized": 873
+    },
+    {
+      "pmcid": "PMC11613732",
+      "field": "n_genes_tested",
+      "prior": 22139,
+      "standardized": 22132
+    },
+    {
+      "pmcid": "PMC11613732",
+      "field": "n_replaced",
+      "prior": 73,
+      "standardized": 75
+    },
+    {
+      "pmcid": "PMC11613732",
+      "field": "n_sig_flips",
+      "prior": 22,
+      "standardized": 4
+    },
+    {
+      "pmcid": "PMC11613732",
+      "field": "max_abs_delta_sig",
+      "prior": 1.09,
+      "standardized": 2.9834
+    },
+    {
+      "pmcid": "PMC8834136",
+      "field": "n_genes_tested",
+      "prior": 30083,
+      "standardized": 24147
+    },
+    {
+      "pmcid": "PMC9496516",
+      "field": "n_genes_tested",
+      "prior": 17857,
+      "standardized": 16126
+    },
+    {
+      "pmcid": "PMC12829788",
+      "field": "n_sig_flips",
+      "prior": 12,
+      "standardized": 8
+    },
+    {
+      "pmcid": "PMC12829788",
+      "field": "n_sig_delta_ge_1",
+      "prior": 29,
+      "standardized": 19
+    },
+    {
+      "pmcid": "PMC12829788",
+      "field": "max_abs_delta_sig",
+      "prior": 4.061,
+      "standardized": 4.0614
+    },
+    {
+      "pmcid": "PMC13286202",
+      "field": "n_genes_tested",
+      "prior": 27493,
+      "standardized": 19907
+    },
+    {
+      "pmcid": "PMC13103001",
+      "field": "n_sig_flips",
+      "prior": 9,
+      "standardized": 8
+    },
+    {
+      "pmcid": "PMC13103001",
+      "field": "n_sig_delta_ge_1",
+      "prior": 5,
+      "standardized": 4
+    },
+    {
+      "pmcid": "PMC13103001",
+      "field": "max_abs_delta_sig",
+      "prior": 1.996,
+      "standardized": 1.9963
+    },
+    {
+      "pmcid": "PMC13140379",
+      "field": "n_genes_tested",
+      "prior": 21932,
+      "standardized": 23366
+    },
+    {
+      "pmcid": "PMC13680466",
+      "field": "n_sig_flips",
+      "prior": 8,
+      "standardized": 3
+    },
+    {
+      "pmcid": "PMC13680466",
+      "field": "n_sig_delta_ge_1",
+      "prior": 22,
+      "standardized": 8
+    },
+    {
+      "pmcid": "PMC10579337",
+      "field": "n_genes_tested",
+      "prior": 18878,
+      "standardized": 18600
+    },
+    {
+      "pmcid": "PMC10579337",
+      "field": "n_replaced",
+      "prior": 1644,
+      "standardized": 1548
+    },
+    {
+      "pmcid": "PMC7431518",
+      "field": "n_genes_tested",
+      "prior": 41951,
+      "standardized": 24840
+    },
+    {
+      "pmcid": "PMC7431518",
+      "field": "n_replaced",
+      "prior": 2353,
+      "standardized": 1923
+    },
+    {
+      "pmcid": "PMC9599154",
+      "field": "n_genes_tested",
+      "prior": 20450,
+      "standardized": 20768
+    },
+    {
+      "pmcid": "PMC9599154",
+      "field": "n_replaced",
+      "prior": 113,
+      "standardized": 77
+    },
+    {
+      "pmcid": "PMC9599154",
+      "field": "max_abs_delta_sig",
+      "prior": 6.8731,
+      "standardized": 6.8946
+    },
+    {
+      "pmcid": "PMC11994452",
+      "field": "n_genes_tested",
+      "prior": 51879,
+      "standardized": 35780
+    },
+    {
+      "pmcid": "PMC11994452",
+      "field": "n_sig_flips",
+      "prior": 6,
+      "standardized": 8
+    },
+    {
+      "pmcid": "PMC11994452",
+      "field": "max_abs_delta_sig",
+      "prior": 1.823,
+      "standardized": 3.008
+    },
+    {
+      "pmcid": "PMC12704925",
+      "field": "n_genes_tested",
+      "prior": 25682,
+      "standardized": 22192
+    },
+    {
+      "pmcid": "PMC12704925",
+      "field": "n_sig_flips",
+      "prior": 6,
+      "standardized": 5
+    },
+    {
+      "pmcid": "PMC12704925",
+      "field": "n_sig_delta_ge_1",
+      "prior": 20,
+      "standardized": 16
+    },
+    {
+      "pmcid": "PMC12704925",
+      "field": "max_abs_delta_sig",
+      "prior": 5.336,
+      "standardized": 5.3358
+    },
+    {
+      "pmcid": "PMID33833465",
+      "field": "n_sig_flips",
+      "prior": 5,
+      "standardized": 2
+    },
+    {
+      "pmcid": "PMC12334212",
+      "field": "n_replaced",
+      "prior": 58,
+      "standardized": 42
+    },
+    {
+      "pmcid": "PMC11924119",
+      "field": "n_genes_tested",
+      "prior": 1254,
+      "standardized": 768
+    },
+    {
+      "pmcid": "PMC11924119",
+      "field": "max_abs_delta_sig",
+      "prior": 1.722,
+      "standardized": 1.7218
+    },
+    {
+      "pmcid": "PMC13792374",
+      "field": "n_genes_tested",
+      "prior": 24827,
+      "standardized": 22901
+    },
+    {
+      "pmcid": "PMC9019032",
+      "field": "n_genes_tested",
+      "prior": 21664,
+      "standardized": 18253
+    },
+    {
+      "pmcid": "PMC9019032",
+      "field": "n_replaced",
+      "prior": 181,
+      "standardized": 125
+    },
+    {
+      "pmcid": "PMC12650030",
+      "field": "n_genes_tested",
+      "prior": 32305,
+      "standardized": 32204
+    },
+    {
+      "pmcid": "PMC12650030",
+      "field": "max_abs_delta_sig",
+      "prior": 3.63,
+      "standardized": 6.1122
+    },
+    {
+      "pmcid": "PMC13640461",
+      "field": "n_genes_tested",
+      "prior": 15421,
+      "standardized": 13623
+    },
+    {
+      "pmcid": "PMC13640461",
+      "field": "n_replaced",
+      "prior": 67,
+      "standardized": 25
+    },
+    {
+      "pmcid": "PMC13640461",
+      "field": "n_sig_flips",
+      "prior": 3,
+      "standardized": 1
+    },
+    {
+      "pmcid": "PMC13640461",
+      "field": "n_sig_delta_ge_1",
+      "prior": 9,
+      "standardized": 2
+    },
+    {
+      "pmcid": "PMC11515559",
+      "field": "n_genes_tested",
+      "prior": 27681,
+      "standardized": 23387
+    },
+    {
+      "pmcid": "PMC11515559",
+      "field": "n_sig_flips",
+      "prior": 3,
+      "standardized": 13
+    },
+    {
+      "pmcid": "PMC12970191",
+      "field": "n_genes_tested",
+      "prior": 26573,
+      "standardized": 25534
+    },
+    {
+      "pmcid": "PMC8390461",
+      "field": "n_genes_tested",
+      "prior": 19939,
+      "standardized": 17716
+    },
+    {
+      "pmcid": "PMC13226937",
+      "field": "n_genes_tested",
+      "prior": 16015,
+      "standardized": 15373
+    },
+    {
+      "pmcid": "PMC13226937",
+      "field": "n_replaced",
+      "prior": 101,
+      "standardized": 86
+    },
+    {
+      "pmcid": "PMC13226937",
+      "field": "n_sig_flips",
+      "prior": 2,
+      "standardized": 1
+    },
+    {
+      "pmcid": "PMC13226937",
+      "field": "n_sig_delta_ge_1",
+      "prior": 3,
+      "standardized": 1
+    },
+    {
+      "pmcid": "PMC13226937",
+      "field": "max_abs_delta_sig",
+      "prior": 3.199,
+      "standardized": 3.0817
+    },
+    {
+      "pmcid": "PMC12410989",
+      "field": "n_replaced",
+      "prior": 28,
+      "standardized": 17
+    },
+    {
+      "pmcid": "PMC11127974",
+      "field": "n_genes_tested",
+      "prior": 26389,
+      "standardized": 25361
+    },
+    {
+      "pmcid": "PMC11127974",
+      "field": "n_replaced",
+      "prior": 100,
+      "standardized": 44
+    },
+    {
+      "pmcid": "PMC10510514",
+      "field": "n_genes_tested",
+      "prior": 40821,
+      "standardized": 41963
+    },
+    {
+      "pmcid": "PMC10510514",
+      "field": "n_replaced",
+      "prior": 3075,
+      "standardized": 2989
+    },
+    {
+      "pmcid": "PMC10510514",
+      "field": "n_sig_delta_ge_1",
+      "prior": 127,
+      "standardized": 123
+    },
+    {
+      "pmcid": "PMC10510514",
+      "field": "max_abs_delta_sig",
+      "prior": 6.184669,
+      "standardized": 6.1122
+    },
+    {
+      "pmcid": "PMC10694665",
+      "field": "n_genes_tested",
+      "prior": 13899,
+      "standardized": 13360
+    },
+    {
+      "pmcid": "PMC9683900",
+      "field": "n_genes_tested",
+      "prior": 21781,
+      "standardized": 20936
+    },
+    {
+      "pmcid": "PMC9683900",
+      "field": "max_abs_delta_sig",
+      "prior": 3.7641,
+      "standardized": 3.8769
+    },
+    {
+      "pmcid": "PMC9977299",
+      "field": "n_replaced",
+      "prior": 62,
+      "standardized": 28
+    },
+    {
+      "pmcid": "PMC12852738",
+      "field": "n_genes_tested",
+      "prior": 18072,
+      "standardized": 18042
+    },
+    {
+      "pmcid": "PMC12852738",
+      "field": "n_replaced",
+      "prior": 85,
+      "standardized": 44
+    },
+    {
+      "pmcid": "PMC12852738",
+      "field": "max_abs_delta_sig",
+      "prior": 1.32,
+      "standardized": 1.3059
+    },
+    {
+      "pmcid": "PMC11922754",
+      "field": "n_genes_tested",
+      "prior": 32271,
+      "standardized": 19115
+    },
+    {
+      "pmcid": "PMC11922754",
+      "field": "max_abs_delta_sig",
+      "prior": 9.572,
+      "standardized": 7.9018
+    },
+    {
+      "pmcid": "PMC13356186",
+      "field": "n_genes_tested",
+      "prior": 24891,
+      "standardized": 24837
+    },
+    {
+      "pmcid": "PMC13356186",
+      "field": "n_replaced",
+      "prior": 286,
+      "standardized": 31
+    },
+    {
+      "pmcid": "PMC13356186",
+      "field": "max_abs_delta_sig",
+      "prior": 3.944,
+      "standardized": 3.9442
+    },
+    {
+      "pmcid": "PMC11917113",
+      "field": "n_genes_tested",
+      "prior": 6591,
+      "standardized": 5049
+    },
+    {
+      "pmcid": "PMC11917113",
+      "field": "n_replaced",
+      "prior": 122,
+      "standardized": 3
+    },
+    {
+      "pmcid": "PMC13560880",
+      "field": "n_genes_tested",
+      "prior": 22457,
+      "standardized": 22337
+    },
+    {
+      "pmcid": "PMC7617379",
+      "field": "n_replaced",
+      "prior": 157,
+      "standardized": 109
+    },
+    {
+      "pmcid": "PMC10894962",
+      "field": "n_genes_tested",
+      "prior": 60164,
+      "standardized": 24510
+    },
+    {
+      "pmcid": "PMC11607634",
+      "field": "n_genes_tested",
+      "prior": 21300,
+      "standardized": 17577
+    },
+    {
+      "pmcid": "PMC10077471",
+      "field": "n_genes_tested",
+      "prior": 35251,
+      "standardized": 25025
+    },
+    {
+      "pmcid": "PMC10077471",
+      "field": "n_replaced",
+      "prior": 4,
+      "standardized": 3
+    },
+    {
+      "pmcid": "PMC10077471",
+      "field": "max_abs_delta_sig",
+      "prior": 1.0749,
+      "standardized": 1.0775
+    },
+    {
+      "pmcid": "PMC10298524",
+      "field": "n_replaced",
+      "prior": 3383,
+      "standardized": 3275
+    },
+    {
+      "pmcid": "PMC8834493",
+      "field": "n_genes_tested",
+      "prior": 907,
+      "standardized": 871
+    },
+    {
+      "pmcid": "PMC9374303",
+      "field": "n_genes_tested",
+      "prior": 214,
+      "standardized": 204
+    },
+    {
+      "pmcid": "PMC9725098",
+      "field": "n_replaced",
+      "prior": 44,
+      "standardized": 36
+    },
+    {
+      "pmcid": "PMC12204788",
+      "field": "n_genes_tested",
+      "prior": 16924,
+      "standardized": 16595
+    },
+    {
+      "pmcid": "PMC12204788",
+      "field": "n_sig_delta_ge_1",
+      "prior": 4,
+      "standardized": 1
+    },
+    {
+      "pmcid": "PMC12204788",
+      "field": "max_abs_delta_sig",
+      "prior": 2.297,
+      "standardized": 2.2968
+    },
+    {
+      "pmcid": "PMC11621363",
+      "field": "n_genes_tested",
+      "prior": 35145,
+      "standardized": 35136
+    },
+    {
+      "pmcid": "PMC11621363",
+      "field": "n_replaced",
+      "prior": 28,
+      "standardized": 25
+    },
+    {
+      "pmcid": "PMC11621363",
+      "field": "max_abs_delta_sig",
+      "prior": 4.253,
+      "standardized": 0.0
+    },
+    {
+      "pmcid": "PMC11770129",
+      "field": "n_genes_tested",
+      "prior": 8138,
+      "standardized": 7821
+    },
+    {
+      "pmcid": "PMC11770129",
+      "field": "n_replaced",
+      "prior": 5,
+      "standardized": 3
+    },
+    {
+      "pmcid": "PMC11770129",
+      "field": "max_abs_delta_sig",
+      "prior": 1.346,
+      "standardized": 1.3458
+    },
+    {
+      "pmcid": "PMC11871327",
+      "field": "n_genes_tested",
+      "prior": 4587,
+      "standardized": 4579
+    },
+    {
+      "pmcid": "PMC11975945",
+      "field": "n_genes_tested",
+      "prior": 51437,
+      "standardized": 51145
+    },
+    {
+      "pmcid": "PMC12169574",
+      "field": "n_genes_tested",
+      "prior": 14529,
+      "standardized": 9033
+    },
+    {
+      "pmcid": "PMC12697342",
+      "field": "n_genes_tested",
+      "prior": 21939,
+      "standardized": 17206
+    },
+    {
+      "pmcid": "PMC12961426",
+      "field": "n_genes_tested",
+      "prior": 39376,
+      "standardized": 25057
+    },
+    {
+      "pmcid": "PMC13043703",
+      "field": "n_genes_tested",
+      "prior": 4362,
+      "standardized": 2067
+    },
+    {
+      "pmcid": "PMC13043703",
+      "field": "final_status",
+      "prior": "REPLAYED_SHIFT_ONLY",
+      "standardized": "REPLAYED_ZERO_REPLACED"
+    },
+    {
+      "pmcid": "PMC13225205",
+      "field": "n_genes_tested",
+      "prior": 18023,
+      "standardized": 16277
+    },
+    {
+      "pmcid": "PMC13327539",
+      "field": "n_genes_tested",
+      "prior": 19137,
+      "standardized": 14305
+    },
+    {
+      "pmcid": "PMC13410760",
+      "field": "n_genes_tested",
+      "prior": 4085,
+      "standardized": 3847
+    },
+    {
+      "pmcid": "PMC10709367",
+      "field": "n_genes_tested",
+      "prior": 35863,
+      "standardized": 21059
+    },
+    {
+      "pmcid": "PMC10805669",
+      "field": "n_genes_tested",
+      "prior": 1302,
+      "standardized": 671
+    },
+    {
+      "pmcid": "PMC10990924",
+      "field": "n_genes_tested",
+      "prior": 24315,
+      "standardized": 14415
+    },
+    {
+      "pmcid": "PMC11157763",
+      "field": "n_genes_tested",
+      "prior": 30824,
+      "standardized": 30763
+    },
+    {
+      "pmcid": "PMC11234256",
+      "field": "n_genes_tested",
+      "prior": 32956,
+      "standardized": 18896
+    },
+    {
+      "pmcid": "PMC11567159",
+      "field": "n_genes_tested",
+      "prior": 24020,
+      "standardized": 23831
+    },
+    {
+      "pmcid": "PMC11969226",
+      "field": "n_genes_tested",
+      "prior": 21769,
+      "standardized": 20046
+    },
+    {
+      "pmcid": "PMC12352121",
+      "field": "n_genes_tested",
+      "prior": 25594,
+      "standardized": 25592
+    },
+    {
+      "pmcid": "PMC12589138",
+      "field": "n_genes_tested",
+      "prior": 18648,
+      "standardized": 1294
+    },
+    {
+      "pmcid": "PMC12589138",
+      "field": "final_status",
+      "prior": "REPLAYED_SHIFT_ONLY",
+      "standardized": "REPLAYED_ZERO_REPLACED"
+    },
+    {
+      "pmcid": "PMC12632850",
+      "field": "n_genes_tested",
+      "prior": 20343,
+      "standardized": 20167
+    },
+    {
+      "pmcid": "PMC13302798",
+      "field": "n_genes_tested",
+      "prior": 24842,
+      "standardized": 24233
+    },
+    {
+      "pmcid": "PMC13506623",
+      "field": "n_genes_tested",
+      "prior": 27105,
+      "standardized": 17120
+    },
+    {
+      "pmcid": "PMC13672103",
+      "field": "n_genes_tested",
+      "prior": 20687,
+      "standardized": 10703
+    },
+    {
+      "pmcid": "PMC13674598",
+      "field": "n_genes_tested",
+      "prior": 35787,
+      "standardized": 14834
+    },
+    {
+      "pmcid": "PMC13803927",
+      "field": "n_genes_tested",
+      "prior": 33199,
+      "standardized": 32990
+    },
+    {
+      "pmcid": "PMC10234816",
+      "field": "n_genes_tested",
+      "prior": 4338,
+      "standardized": 3033
+    },
+    {
+      "pmcid": "PMC10243058",
+      "field": "n_genes_tested",
+      "prior": 23,
+      "standardized": 19
+    },
+    {
+      "pmcid": "PMC10243058",
+      "field": "final_status",
+      "prior": "REPLAYED_SHIFT_ONLY",
+      "standardized": "REPLAYED_SIG_FLIP"
+    },
+    {
+      "pmcid": "PMC10244377",
+      "field": "n_genes_tested",
+      "prior": 42655,
+      "standardized": 32380
+    },
+    {
+      "pmcid": "PMC10372881",
+      "field": "n_genes_tested",
+      "prior": 18200,
+      "standardized": 12156
+    },
+    {
+      "pmcid": "PMC10676314",
+      "field": "n_genes_tested",
+      "prior": 39376,
+      "standardized": 21664
+    },
+    {
+      "pmcid": "PMC10682470",
+      "field": "n_genes_tested",
+      "prior": 17197,
+      "standardized": 16847
+    },
+    {
+      "pmcid": "PMC10725186",
+      "field": "n_genes_tested",
+      "prior": 18129,
+      "standardized": 13202
+    },
+    {
+      "pmcid": "PMC7441152",
+      "field": "n_genes_tested",
+      "prior": 36737,
+      "standardized": 24615
+    },
+    {
+      "pmcid": "PMC7762774",
+      "field": "n_genes_tested",
+      "prior": 32057,
+      "standardized": 19003
+    },
+    {
+      "pmcid": "PMC8026135",
+      "field": "n_genes_tested",
+      "prior": 26556,
+      "standardized": 21872
+    },
+    {
+      "pmcid": "PMC8184749",
+      "field": "n_genes_tested",
+      "prior": 23648,
+      "standardized": 23644
+    },
+    {
+      "pmcid": "PMC8759566",
+      "field": "n_genes_tested",
+      "prior": 389,
+      "standardized": 387
+    },
+    {
+      "pmcid": "PMC8977517",
+      "field": "n_genes_tested",
+      "prior": 60796,
+      "standardized": 41579
+    },
+    {
+      "pmcid": "PMC9151702",
+      "field": "n_genes_tested",
+      "prior": 17888,
+      "standardized": 13017
+    },
+    {
+      "pmcid": "PMC9241843",
+      "field": "n_genes_tested",
+      "prior": 1038,
+      "standardized": 433
+    },
+    {
+      "pmcid": "PMC9241843",
+      "field": "final_status",
+      "prior": "REPLAYED_SHIFT_ONLY",
+      "standardized": "REPLAYED_SIG_FLIP"
+    },
+    {
+      "pmcid": "PMC9264760",
+      "field": "n_genes_tested",
+      "prior": 48874,
+      "standardized": 31711
+    },
+    {
+      "pmcid": "PMC9264760",
+      "field": "final_status",
+      "prior": "REPLAYED_SHIFT_ONLY",
+      "standardized": "REPLAYED_SIG_FLIP"
+    },
+    {
+      "pmcid": "PMC9289449",
+      "field": "n_genes_tested",
+      "prior": 19400,
+      "standardized": 12260
+    },
+    {
+      "pmcid": "PMC9354612",
+      "field": "n_genes_tested",
+      "prior": 21228,
+      "standardized": 19579
+    },
+    {
+      "pmcid": "PMC9434142",
+      "field": "n_genes_tested",
+      "prior": 49779,
+      "standardized": 49441
+    },
+    {
+      "pmcid": "PMC9604512",
+      "field": "n_genes_tested",
+      "prior": 45263,
+      "standardized": 18937
+    },
+    {
+      "pmcid": "PMC9731410",
+      "field": "n_genes_tested",
+      "prior": 60649,
+      "standardized": 37296
+    },
+    {
+      "pmcid": "PMC9947310",
+      "field": "n_genes_tested",
+      "prior": 29227,
+      "standardized": 18195
+    }
+  ]
+}
