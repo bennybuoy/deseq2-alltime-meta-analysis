@@ -2,7 +2,7 @@
 
 **Author:** Ben Kamholtz  
 **Credentials:** B Biomedical Science (Advanced Medical Research); Master of Teaching (Secondary)  
-**Affiliation:** Independent Researcher (Whetstone, Newcastle, NSW, Australia)  
+**Affiliation:** Independent researcher & chief AI wrangler (Whetstone, Newcastle, NSW, Australia)  
 **Date:** December 2026  
 **Interactive Compendium:** [whetstone.com.au/deseq2](https://whetstone.com.au/deseq2/)  
 **Code & Replay Repository:** [github.com/bennybuoy/deseq2-alltime-meta-analysis](https://github.com/bennybuoy/deseq2-alltime-meta-analysis)  
@@ -493,6 +493,8 @@ if (any(sig)) {
 This meta-analysis measures how `DESeq2::lfcShrink()` estimates and standardized enrichment calls shift between Original and Patched behaviour across reconstructed designs and contrasts. As our full-text audit across all 175 active PMC XMLs confirms (Section 5.2; `data/published_claim_audit_175.json`), it does not claim that every shifted paper's headline conclusion is overturned: 164/175 (93.7%) overarching theses remain intact or peripheral, alongside 11/175 (6.3%) confirmed verbatim-printed effect-size, cutoff, or central-biology distortions. Specific reconstruction details (multi-contrast selection in `PMC10441416` [122] and secondary contrast in `PMC10298524` [131]; two independent articles re-analyzing the 32-sample `GSE225110` dataset, `PMC10330240` [129] and `PMC11607634` [118]; HTSeq counts on 16 libraries from 4 donors in `PMC10709367` [145]; TCGA/cBioPortal inputs in `PMC12407147` [103]; and a pre-relevel counterfactual contrast in `PMC11128059` [105]) are documented in `data/live_replayed_studies.csv`. All archive files are SHA-256 checksum-locked (`SHA256SUMS.txt`), independently recovering 169/175 shifted and 142/175 large-shifted cohorts directly from the 190 archived `.tsv.gz` tables, alongside a live-download spot check from public repositories.
 
 All 2,248 screened ledger records, 190 biological per-study gene and six-database pathway dossiers (plus dedicated control notes for `PMC12089695` [202] and `PMC10560290` [203]), the 175-study full-text claim audit (`data/published_claim_audit_175.json`), non-significant and per-study pathway magnitude summaries (`data/nonsig_and_pathway_magnitude_summary.json`), **176** portable per-study R replay scripts (**130** flagged for auto-download support, with **86** biological studies listing at least one direct expected-file URL in the manifest), and OpenAlex citation provenance (`data/citations_openalex_snapshot.json`) are freely available at [whetstone.com.au/deseq2](https://whetstone.com.au/deseq2/), on GitHub at [github.com/bennybuoy/deseq2-alltime-meta-analysis](https://github.com/bennybuoy/deseq2-alltime-meta-analysis), and packaged in the Paper 2 Zenodo archive alongside Part 1 (`10.5281/zenodo.24589134`). Seen constructively, the suppression bias documented here is a rare low-cost scientific opportunity: without sequencing a single new sample, reanalyzing archived `n >= 7` datasets with a two-line patch can recover thousands of candidate genes and pathways already waiting in existing data.
+
+**Human-AI Research Team & Authorship Transparency:** Human-directed, agent-executed science: Ben conceived the investigation, steered every question, pressed on hypotheses and edge cases, and made every editorial call; the large-scale R/Python re-execution across 190 studies and blind multi-model cross-checks were run by an AI agent team under his direct oversight, with every result locked to reproducible code and SHA-256 checksums.
 
 ---
 

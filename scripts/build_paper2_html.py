@@ -641,7 +641,7 @@ def render_article_header(title: str, meta_pairs: list[tuple[str, str]]) -> str:
     )
     affiliation = meta_map.get(
         "affiliation",
-        "Independent Researcher (Whetstone, Newcastle, NSW, Australia)",
+        "Independent researcher & chief AI wrangler (Whetstone, Newcastle, NSW, Australia)",
     )
     date_str = meta_map.get("date", "December 2026")
 
@@ -1946,7 +1946,7 @@ def build_html_document(
     </article>
 
     <footer class="art-footer">
-      <span>Whetstone &middot; Ben Kamholtz &middot; B Biomedical Science (Advanced Medical Research); Master of Teaching (Secondary)</span>
+      <span>Ben Kamholtz &middot; Independent researcher &amp; chief AI wrangler (Whetstone, Newcastle, NSW, Australia) &middot; B Biomedical Science (Advanced Medical Research); Master of Teaching (Secondary)</span>
       <span><a href="index.html">Interactive Compendium</a> &middot; <a href="{PDF_FILENAME}">Paper 2 PDF</a> &middot; <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener">GitHub &nearr;</a> &middot; <a href="{PART1_DOI_URL}" target="_blank" rel="noopener">Part 1 DOI &nearr;</a></span>
     </footer>
   </main>

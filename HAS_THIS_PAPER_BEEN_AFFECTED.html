@@ -841,7 +841,7 @@ footer a:hover { color: var(--accent); }
   </div>
 
   <div class="author-note">
-    <strong>Author Note:</strong> I&rsquo;m Ben Kamholtz (B Biomedical Science (Advanced Medical Research); Master of Teaching (Secondary)), a secondary science teacher and independent researcher in Newcastle, NSW. Every corrected gene table, 6-database pathway result, cross-package check, and portable R replay script in this compendium is published openly on <a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub</a> with locked SHA-256 checksums so any scientist can inspect, re-run, or challenge a single row directly.
+    <strong>Author Note:</strong> I&rsquo;m Ben Kamholtz (B Biomedical Science (Advanced Medical Research); Master of Teaching (Secondary)), independent researcher &amp; chief AI wrangler (Whetstone, Newcastle, NSW, Australia). Every corrected gene table, 6-database pathway result, cross-package check, and portable R replay script in this compendium is published openly on <a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub</a> with locked SHA-256 checksums so any scientist can inspect, re-run, or challenge a single row directly.
   </div>
 
   <section class="sec" id="story">
@@ -1558,8 +1558,11 @@ if (any(sig)) {
     <p class="sec-lead" style="margin-bottom:10px">
       Every paper in the master ledger (<strong>2,248</strong> screened PubMed Central records from 2017 to 2026) ran through one standardized screening and raw-count re-execution pipeline with a verified disposition: <strong>1,474</strong> unaffected or immune by design (<code>1,055</code> small-<code>n</code> designs with <code>n &lt; 7</code>, <code>135</code> <code>ashr</code> workflows, <code>53</code> continuous-covariate, <code>37</code> paired, <code>193</code> other non-exposed workflows, and <code>1</code> author-patched cohort <code>PMC10560290</code>), <strong>321</strong> lacking open raw count matrices (<code>246</code>) or comprising <code>75</code> publisher-restricted articles outside the PMC Open Access full-text XML subset, <strong>263</strong> excluded (reviews, diagnostic benchmarks such as <code>PMC12089695</code>, duplicates, and non-DE screening records), and <strong>190</strong> live-replayed open-data biological studies.
     </p>
-    <p class="sec-lead">
+    <p class="sec-lead" style="margin-bottom:10px">
       Those 190 live replays comprise <strong>175 exposed active cohorts</strong> (2020 to 2026 across <strong>94 publication venues</strong> including <em>bioRxiv</em>: <code>158</code> gene-level RNA-seq studies and <code>17</code> non-gene DESeq2 count matrices) plus <strong>15 unaffected workflow controls</strong> kept strictly separate from all active incidence rates. Portable R replay scripts ship for <code>176</code> cohorts (<code>130</code> flagged for auto-download support, <code>86</code> with direct file URLs) in the public GitHub replay repository with locked <code>SHA256SUMS.txt</code> checksums. We do not claim every shifted paper&rsquo;s headline conclusion reverses: every dossier publishes exact gene, pathway, comparator, and OpenAlex citation provenance so authors and reviewers can inspect their own contrasts directly.
+    </p>
+    <p class="sec-lead">
+      <strong>Human-AI Research Team &amp; Authorship Transparency:</strong> Human-directed, agent-executed science: Ben conceived the investigation, steered every question, pressed on hypotheses and edge cases, and made every editorial call; the large-scale R/Python re-execution across 190 studies and blind multi-model cross-checks were run by an AI agent team under his direct oversight, with every result locked to reproducible code and SHA-256 checksums.
     </p>
     <div class="code-card">
       <button type="button" class="btn-copy" id="copy-repro-btn" data-copy-target="repro-code-block">Copy commands</button>
@@ -1583,7 +1586,7 @@ python3 reviewer_replays/fetch_and_run.py --pmcid PMC10676314 --run --standardiz
   </section>
 
   <footer>
-    <span>Whetstone &middot; Ben Kamholtz &middot; B Biomedical Science (Advanced Medical Research); Master of Teaching (Secondary)</span>
+    <span>Ben Kamholtz &middot; Independent researcher &amp; chief AI wrangler (Whetstone, Newcastle, NSW, Australia) &middot; B Biomedical Science (Advanced Medical Research); Master of Teaching (Secondary)</span>
     <span><a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a> &middot; OpenAlex citation snapshot: 6 December 2026 &middot; All 190 replay bundles SHA-256 verified</span>
   </footer>
 </div>
