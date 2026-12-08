@@ -1992,7 +1992,7 @@ PAGE_JS = r"""
       try {
         const ref = document.referrer || '';
         const sameOrigin = ref && new URL(ref).origin === window.location.origin;
-        const fromHub = sameOrigin && (ref.indexOf('/deseq2') !== -1 || ref.indexOf('HAS_THIS_PAPER_BEEN_AFFECTED') !== -1);
+        const fromHub = sameOrigin && (ref.indexOf('/deseq2') !== -1 || ref.indexOf('DESeq2_MetaAnalysis_Compendium') !== -1);
         if (fromHub && window.history.length > 1) {
           e.preventDefault();
           window.history.back();
@@ -2048,15 +2048,15 @@ def render_paper_html(payload: dict[str, Any], nav_mode: str = "wiki") -> str:
             f'<a href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener">Zenodo &nearr;</a>'
         )
     else:
-        href_explainer = "../../HAS_THIS_PAPER_BEEN_AFFECTED.html"
-        href_checker = "../../HAS_THIS_PAPER_BEEN_AFFECTED.html#lookup"
-        href_index = "../../HAS_THIS_PAPER_BEEN_AFFECTED.html"
+        href_explainer = "../../DESeq2_MetaAnalysis_Compendium.html"
+        href_checker = "../../DESeq2_MetaAnalysis_Compendium.html#lookup"
+        href_index = "../../DESeq2_MetaAnalysis_Compendium.html"
         href_repro = f"../../reviewer_replays/replays/{pm}/replay_{pm}.R" if has_portable else f"../../corrected_tables/{bid}_deseq2_corrected.tsv.gz"
         head_extra = ""
-        brand_html = '<a class="brand" href="../../HAS_THIS_PAPER_BEEN_AFFECTED.html">Whetstone<span class="brand-dot">.</span><span class="brand-sub">DESeq2 Shift Audit</span></a>'
+        brand_html = '<a class="brand" href="../../DESeq2_MetaAnalysis_Compendium.html">Whetstone<span class="brand-dot">.</span><span class="brand-sub">DESeq2 Shift Audit</span></a>'
         nav_html = (
             f'<a href="{esc(href_checker)}" data-smart-return="1">&larr; Compendium</a>'
-            f'<a href="../../HAS_THIS_PAPER_BEEN_AFFECTED.html#rerun">Rerun Check</a>'
+            f'<a href="../../DESeq2_MetaAnalysis_Compendium.html#rerun">Rerun Check</a>'
             f'<a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a>'
         )
 

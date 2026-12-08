@@ -58,7 +58,7 @@ python3 scripts/build_paper2_figures.py
 # Regenerate all 11 forensic case-study plates (300 DPI PNGs in figures/cases/)
 python3 scripts/build_case_study_figures.py
 
-# Regenerate the offline searchable compendium (HAS_THIS_PAPER_BEEN_AFFECTED.html)
+# Regenerate the offline searchable compendium (DESeq2_MetaAnalysis_Compendium.html)
 python3 scripts/build_paper_checker.py
 
 # Recompile the 38-page A4 manuscript PDF (requires headless Chromium)
@@ -82,7 +82,7 @@ In Part 1 (`10.5281/zenodo.24589134`), we documented the `DESeq2::lfcShrink()` C
 - `DESeq2_AllTime_MetaAnalysis.pdf` & `MANUSCRIPT_META_ANALYSIS.md`: Full systematic meta-analysis manuscript (38-page A4 PDF and Markdown source, 6 tables, 5 main figures, 11 forensic case-study figures, and all 203 verified numbered references).
 - `STUDY_DESIGN_DECISIONS.md`: Canonical record of locked study-design, statistical, framing, visual, and publishing decisions.
 - `figures/fig{1..5}_*.png` & `figures/cases/fig_case_{01..11}_*.png`: Five 300-DPI main synthesis figures plus 11 forensic case-study plates covering all confirmed published-claim cases (`Sections 5.2.1-5.2.11`).
-- `HAS_THIS_PAPER_BEEN_AFFECTED.html`: Offline searchable Compendium of all 2,248 screened records and 190 live replays (linking to live per-paper dossiers on Whetstone).
+- `DESeq2_MetaAnalysis_Compendium.html`: Offline searchable Compendium of all 2,248 screened records and 190 live replays (linking to live per-paper dossiers on Whetstone).
 - `data/`: Canonical datasets (`master_meta_analysis.csv`, `live_replayed_studies.csv`, `per_bundle_shift_magnitudes.json`, `nonsig_and_pathway_magnitude_summary.json`, `study_feature_types_and_ratios.json`, `pathway_extended_6db.json`, `pathway_descriptions.json`, `published_claim_audit_175.json`, `all190_shift_comparators.json`, `MULTI_METHOD_COMPARATOR_SUMMARY.json`, `citations_openalex_snapshot.json`, and `paper_details/*.json`).
 - `corrected_tables/`: All 190 full feature-level Original-vs-Patched differential-expression tables (`*_deseq2_corrected.tsv.gz`).
 - `reviewer_replays/` & `replays/`: 176 portable per-study R replay scripts (`176/190` biological studies; `130` dossiers flagged for auto-download support, with `86` biological studies listing at least one direct expected-file URL in the manifest) and verification manifest.

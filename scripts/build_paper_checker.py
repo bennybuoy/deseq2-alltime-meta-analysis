@@ -7,7 +7,7 @@ DESeq2 lfcShrink() Shift Audit (2,248 screened PMC records; 190 live-replayed
 biological studies).
 
 Outputs:
-  - release_alltime_2017_2026/HAS_THIS_PAPER_BEEN_AFFECTED.html (portable)
+  - release_alltime_2017_2026/DESeq2_MetaAnalysis_Compendium.html (portable)
   - --whetstone-out /.../whetstone-site/public/deseq2/index.html (Whetstone hub)
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ from pathlib import Path
 
 REL = Path(__file__).resolve().parent.parent
 DATA = REL / "data"
-OUT_PORTABLE = REL / "HAS_THIS_PAPER_BEEN_AFFECTED.html"
+OUT_PORTABLE = REL / "DESeq2_MetaAnalysis_Compendium.html"
 
 
 def norm_id(pmcid: str) -> str:
