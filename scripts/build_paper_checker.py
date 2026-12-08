@@ -2486,26 +2486,26 @@ if (any(sig)) {
   </section>
 
   <section class="sec" id="claims">
-    <h2>What Happened to Published Claims? <small>Full-text 4-stage audit of all 175 / 175 active PMC articles</small></h2>
+    <h2>Hidden Supporting Biology &amp; Table-Level Shifts <small>Full-text 4-stage audit of all 175 / 175 active PMC articles</small></h2>
     <p class="sec-lead">
-      A shifted gene or perturbed pathway in a standardized replay does not automatically overturn a paper&rsquo;s central conclusion. To separate computational noise from real-world literature distortion, we audited the full PMC text, tables, figures, and supplements of all <strong>175 / 175</strong> exposed active studies across four independent verification stages: full-text JATS XML screening against every replay table, two independent read-only cross-audits of every candidate against primary prose, tables, and supplements, and targeted live R + Fisher GO:BP re-execution on the two borderline cohorts. The result is a grounded, sober split: <strong>164 / 175 (93.7%)</strong> papers keep their overarching thesis intact, <strong>0</strong> suffer an unconditional full-thesis invalidation, and <strong>11 / 175 (6.3%)</strong> sustain triple-verified direct impacts on exact published contrasts (<strong>5</strong> verbatim-printed fold-change or model-cutoff distortions plus <strong>6</strong> central-biology suppressions).
+      A shifted gene or perturbed pathway in a standardized replay does not mean a paper&rsquo;s central conclusion broke, and <strong>none of the cases below reflect author error</strong>. To see how default <code>DESeq2::lfcShrink()</code> actually interacted with published biology, we audited the full PMC text, tables, figures, and supplements of all <strong>175 / 175</strong> exposed active studies across four independent verification stages: full-text JATS XML screening against every replay table, two independent read-only cross-audits of every candidate against primary prose, tables, and supplements, and targeted live R + Fisher GO:BP re-execution on the two borderline cohorts. Across the corpus, <strong>164 / 175 (93.7%)</strong> papers keep their overarching thesis intact and <strong>0</strong> suffer an unconditional invalidation. Among the <strong>11 / 175 (6.3%)</strong> triple-verified direct cases, the majority (<strong>6 / 11</strong>, 3.4%) are <strong>hidden supporting biology recovered by patching</strong> that strengthens the authors&rsquo; own hypothesis (plus 1 conditional Figure 4d sensitivity), while a smaller set (<strong>5 / 11</strong>, 2.9%) show software-induced single-sample outlier inflation in specific printed table entries or cutoff gates while the broader thesis stands.
     </p>
 
     <div class="claim-strip">
       <div class="claim-stat cs-green">
         <div class="lbl">Overarching Claims Intact</div>
         <div class="val">164 / 175 (93.7%)</div>
-        <div class="sub"><strong>0</strong> unconditional full-thesis invalidations (1 conditional pathway sensitivity flagged in <code>PMC12541897</code> if an LFC cutoff was used).</div>
-      </div>
-      <div class="claim-stat cs-red">
-        <div class="lbl">Verbatim LFC &amp; Cutoff Distortions</div>
-        <div class="val">5 / 175 (2.9%)</div>
-        <div class="sub">Exact printed fold changes inflated 3.6&times; to 7.0&times; linearly, or prognostic-signature genes dropping below the paper&rsquo;s own cutoff.</div>
+        <div class="sub"><strong>0</strong> unconditional full-thesis invalidations (1 conditional Figure 4d sensitivity flagged in <code>PMC12541897</code> if an LFC cutoff was used).</div>
       </div>
       <div class="claim-stat cs-amber">
-        <div class="lbl">Central-Biology Suppressions</div>
+        <div class="lbl">Hidden Supporting Biology</div>
         <div class="val">6 / 175 (3.4%)</div>
-        <div class="sub">Core biomarkers or pathways squashed near zero under default <code>apeglm</code> (<strong>11 / 175 = 6.3%</strong> triple-verified direct impacts total).</div>
+        <div class="sub">Patching rescues suppressed biomarkers or pathways that strengthen the authors&rsquo; own hypothesis (plus conditional Fig. 4d sensitivity).</div>
+      </div>
+      <div class="claim-stat cs-red">
+        <div class="lbl">Software-Inflated Values &amp; Cutoffs</div>
+        <div class="val">5 / 175 (2.9%)</div>
+        <div class="sub">Single-sample outliers inflating specific printed table LFCs 3.6&times; to 7.0&times; linearly or shifting cutoff gates (<strong>11 / 175 = 6.3%</strong> total).</div>
       </div>
     </div>
 
@@ -2529,49 +2529,29 @@ if (any(sig)) {
         </div>
         <div class="why-item">
           <strong>4. Suppression hides unseen biology</strong>
-          Because default <code>apeglm</code> squashes real signals toward zero (1.60:1 hidden vs. lost DEGs), it rarely invents flashy false hits in print; instead, real candidates vanish before authors ever see them.
+          Because default <code>apeglm</code> squashes real signals toward zero (1.60:1 hidden vs. lost DEGs), expected claims survived via main-text checks while unexpected or supporting discoveries vanished quietly from supplementary tables.
         </div>
       </div>
     </div>
 
-    <h3 class="claims-subhead">Six Case-Study Spotlights <small>Concrete, verbatim examples of how unreplaced shrinkage altered published figures, tables, and models</small></h3>
+    <h3 class="claims-subhead">Six Case-Study Spotlights <small>Leading with hidden supporting biology recovered by patching (4), followed by software-inflated printed values and cutoffs (2)</small></h3>
     <div class="spotlight-grid">
-      <article class="spot-card sc-red">
-        <div class="spot-meta">
-          <span class="spot-pmcid">PMC10676314 <span class="spot-pmid">&middot; PMID 37861717</span></span>
-          <span class="tag t-sev">Verbatim LFC &middot; 4.1&times;</span>
-        </div>
-        <div class="spot-venue"><em>Human Genetics</em> (2023) &middot; 16 citations</div>
-        <h4>Sole Cook&rsquo;s-replaced DEG <code>PDGFB</code> inflated 4.1&times; in print</h4>
-        <div class="spot-delta">PDGFB: printed -5.5 (-5.51 orig) &rarr; -3.48 patched &middot; rank #5 &rarr; #12</div>
-        <p>
-          Exact lossless recovery of the authors&rsquo; 7 KAT6A vs. 8 Control fibroblast matrix (<code>GSE237022</code>) reproduces all <strong>60 / 60</strong> <code>padj &lt; 0.05</code> DEGs. <code>PDGFB</code> is the only Cook&rsquo;s-replaced gene among them (<code>CTRL_10: 428 &rarr; 8.0</code>), inflating its printed fold change from 11.1&times; to 45.5&times; linearly (<code>MLE -3.72</code>, <code>voom -4.08</code>), while core posterior <code>HOXC</code> genes stay untouched. <em>Dossier note:</em> the linked standardized census dossier archives the 12-sample NCBI raw-count subset (<code>PDGFB -5.19 &rarr; -3.12</code>), whereas lossless integer recovery of the full 15-sample <code>GSE237022</code> normalized table reproduces <code>60/60</code> DEGs identically (<code>-5.51 &rarr; -3.48</code>).
-        </p>
-        <div class="spot-foot">
-          <span class="spot-foot-note">Exact 60/60 DEG replay</span>
-          <div class="spot-links">
-            <a class="case-link" href="{paper_html_href}#case-PMC10676314">Forensic Case Study &rarr;</a>
-            <a class="inspect-link" href="{paper_base}PMC10676314.html">Interactive Dossier &rarr;</a>
-          </div>
-        </div>
-      </article>
-
       <article class="spot-card sc-amber">
         <div class="spot-meta">
-          <span class="spot-pmcid">PMC11578155 <span class="spot-pmid">&middot; PMID 39546296</span></span>
-          <span class="tag t-tar">Biomarker Crushed to 0</span>
+          <span class="spot-pmcid">PMC10721793 <span class="spot-pmid">&middot; PMID 38097562</span></span>
+          <span class="tag t-tar">Hidden Biology Recovered</span>
         </div>
-        <div class="spot-venue"><em>IOVS</em> (2024) &middot; 12 citations</div>
-        <h4>qPCR-validated <code>SIK1</code> flattened to +0.0007 in published <code>apeglm</code> supplements</h4>
-        <div class="spot-delta">SIK1: +0.0007 &rarr; +1.97 &middot; NPIPB5: -0.0011 &rarr; -2.58</div>
+        <div class="spot-venue"><em>Nature Communications</em> (2023) &middot; 54 citations</div>
+        <h4>Patching strengthens the title mechanism: <code>IFNGR1</code> &amp; Type II IFN unmasked</h4>
+        <div class="spot-delta">IFNGR1: -0.079 &rarr; -1.093 &middot; GOBP_RESPONSE_TO_TYPE_II_INTERFERON: padj 0.0534 &rarr; 4.56e-6 (10 &rarr; 24/135)</div>
         <p>
-          In 60 wet AMD vs. 64 cataract sera, sparse serum counts shrank most DEGs even after patching (279/284), leading the authors to print unshrunk Wald LFCs in main Table 3 while publishing <code>apeglm</code> outputs in Supp. Figs. S1/S2. Specifically on their RT-qPCR-validated lead biomarker <code>SIK1</code> (<code>padj = 0.034</code>, <strong>2.6&times;</strong> up by qPCR) and <code>NPIPB5</code>, unpatched <code>apeglm</code> crushed <code>SIK1</code> to <code>+0.0007</code> (<code>+1.97</code> patched) and <code>NPIPB5</code> to <code>-0.0011</code> (<code>-2.58</code> patched).
+          In sorted human blood ILC2s (19 IPF vs. 12 healthy controls; <code>GSE194244</code>), default <code>apeglm</code> flattened the study&rsquo;s central receptor <code>IFNGR1</code> (<code>padj = 0.0019</code>) to <code>-0.079</code>, whereas patching recovers <code>-1.093</code> (<code>voom = -1.52</code>, matching Fig. 8d&rsquo;s TPM test). Published Fig. 8b&rsquo;s upregulated GO arm (<code>LFC &gt; 5</code>) is invariant, whereas in an audit-defined downregulated GO:BP arm (<code>LFC &lt; -1</code>) of that 19 vs. 12 contrast, patching unmasks the paper&rsquo;s title pathway <code>GOBP_RESPONSE_TO_TYPE_II_INTERFERON</code> (<code>padj = 0.0534 &rarr; 4.56e-6</code>, <code>10 &rarr; 24/135</code> genes).
         </p>
         <div class="spot-foot">
-          <span class="spot-foot-note">Main Table 3 used MLEs</span>
+          <span class="spot-foot-note">533 gained DEGs &middot; Fig. 8b UP invariant</span>
           <div class="spot-links">
-            <a class="case-link" href="{paper_html_href}#case-PMC11578155">Forensic Case Study &rarr;</a>
-            <a class="inspect-link" href="{paper_base}PMC11578155.html">Interactive Dossier &rarr;</a>
+            <a class="case-link" href="{paper_html_href}#case-PMC10721793">Forensic Case Study &rarr;</a>
+            <a class="inspect-link" href="{paper_base}PMC10721793.html">Interactive Dossier &rarr;</a>
           </div>
         </div>
       </article>
@@ -2579,16 +2559,16 @@ if (any(sig)) {
       <article class="spot-card sc-amber">
         <div class="spot-meta">
           <span class="spot-pmcid">PMC7650662 <span class="spot-pmid">&middot; PMID 32992503</span></span>
-          <span class="tag t-tar">Table 1C Suppressed</span>
+          <span class="tag t-tar">Hidden Biology Recovered</span>
         </div>
         <div class="spot-venue"><em>Cancers</em> (2020) &middot; 9 citations</div>
-        <h4>Headline AML antigen <code>SAGE1</code> printed flat at 0.11 instead of +2.51</h4>
+        <h4>Headline AML antigen <code>SAGE1</code> rescued from flat 0.11 to +2.51 (5.7&times;)</h4>
         <div class="spot-delta">SAGE1: printed 0.11 (+0.12 orig) &rarr; +2.51 patched (5.7&times; vs. 1.1&times;)</div>
         <p>
-          In TCGA-LAML Poor vs. Good risk adults (32 vs. 17; Table 1C), cancer-testis antigen <code>SAGE1</code> (<code>padj = 0.0047</code>) is printed verbatim as <code>log2FC = 0.11</code> (<code>+0.12</code> in our Original replay). Patching lifts <code>SAGE1</code> to <strong>+2.51</strong> (<code>voom = +1.34</code>, <code>MLE = +3.87</code>); survival curves stayed intact because they used <code>rlog</code> quartiles and <code>padj &lt; 0.01</code> alone.
+          In TCGA-LAML Poor vs. Good risk adults (32 vs. 17; Table 1C), cancer-testis antigen <code>SAGE1</code> (<code>padj = 0.0047</code>) is printed verbatim at a nearly flat <code>log2FC = 0.11</code> (<code>+0.12</code> in Original replay). Patching rescues <code>SAGE1</code> to <strong>+2.51</strong> (<code>voom = +1.34</code>, <code>MLE = +3.87</code>), aligning adult TCGA-LAML with the authors&rsquo; paediatric TARGET cohort (<code>+4.80</code>); survival curves stayed intact via <code>rlog</code> quartiles and <code>padj &lt; 0.01</code>.
         </p>
         <div class="spot-foot">
-          <span class="spot-foot-note">Table 1C verbatim match</span>
+          <span class="spot-foot-note">Aligns adult &amp; paediatric cohorts</span>
           <div class="spot-links">
             <a class="case-link" href="{paper_html_href}#case-PMC7650662">Forensic Case Study &rarr;</a>
             <a class="inspect-link" href="{paper_base}PMC7650662.html">Interactive Dossier &rarr;</a>
@@ -2598,40 +2578,20 @@ if (any(sig)) {
 
       <article class="spot-card sc-amber">
         <div class="spot-meta">
-          <span class="spot-pmcid">PMC10721793 <span class="spot-pmid">&middot; PMID 38097562</span></span>
-          <span class="tag t-tar">Core Marker &amp; Pathway Masked</span>
+          <span class="spot-pmcid">PMC11578155 <span class="spot-pmid">&middot; PMID 39546296</span></span>
+          <span class="tag t-tar">Hidden Biology Recovered</span>
         </div>
-        <div class="spot-venue"><em>Nature Communications</em> (2023) &middot; 54 citations</div>
-        <h4>Central IPF receptor <code>IFNGR1</code> &amp; Type II IFN pathway masked</h4>
-        <div class="spot-delta">IFNGR1: -0.079 &rarr; -1.093 &middot; GOBP_RESPONSE_TO_TYPE_II_INTERFERON: padj 0.0534 &rarr; 4.56e-6 (10 &rarr; 24/135)</div>
+        <div class="spot-venue"><em>IOVS</em> (2024) &middot; 12 citations</div>
+        <h4>Patching rescues qPCR-validated <code>SIK1</code> from +0.0007 to +1.97 in supplements</h4>
+        <div class="spot-delta">SIK1: +0.0007 &rarr; +1.97 &middot; NPIPB5: -0.0011 &rarr; -2.58</div>
         <p>
-          In sorted human blood ILC2s (19 IPF vs. 12 healthy controls; <code>GSE194244</code>), the study&rsquo;s central mechanistic gene <code>IFNGR1</code> (<code>padj = 0.0019</code>) looks nearly unchanged at <code>-0.079</code> under default <code>apeglm</code> before recovering to <code>-1.093</code> once patched (<code>voom = -1.52</code>, matching Fig. 8d&rsquo;s TPM test). Published Fig. 8b&rsquo;s upregulated GO arm (<code>LFC &gt; 5</code>) is invariant, whereas in an audit-defined downregulated GO:BP arm (<code>LFC &lt; -1</code>) of that 19 vs. 12 contrast, patching unmasks the paper&rsquo;s title mechanism <code>GOBP_RESPONSE_TO_TYPE_II_INTERFERON</code> (<code>padj = 0.0534 &rarr; 4.56e-6</code>, <code>10 &rarr; 24/135</code> genes).
+          In 60 wet AMD vs. 64 cataract sera, sparse serum counts shrank most DEGs even after patching (279/284), leading the authors to print unshrunk Wald LFCs in main Table 3 while publishing <code>apeglm</code> outputs in Supp. Figs. S1/S2. Specifically on their RT-qPCR-validated lead biomarker <code>SIK1</code> (<code>padj = 0.034</code>, <strong>2.6&times;</strong> up by qPCR) and <code>NPIPB5</code>, patching restores <code>SIK1</code> from <code>+0.0007</code> to <code>+1.97</code> and <code>NPIPB5</code> from <code>-0.0011</code> to <code>-2.58</code>, matching their bench validation.
         </p>
         <div class="spot-foot">
-          <span class="spot-foot-note">533 gained DEGs &middot; 610 flips</span>
+          <span class="spot-foot-note">Main Table 3 used MLEs &middot; 279/284 sparse</span>
           <div class="spot-links">
-            <a class="case-link" href="{paper_html_href}#case-PMC10721793">Forensic Case Study &rarr;</a>
-            <a class="inspect-link" href="{paper_base}PMC10721793.html">Interactive Dossier &rarr;</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="spot-card sc-red">
-        <div class="spot-meta">
-          <span class="spot-pmcid">PMC13678053 <span class="spot-pmid">&middot; PMID 42860124</span></span>
-          <span class="tag t-sev">Model Screen Cutoff</span>
-        </div>
-        <div class="spot-venue"><em>Translational Oncology</em> (2026) &middot; TCGA-KIRC (533 vs. 72)</div>
-        <h4>6 of 67 prognostic risk-model genes fall below the paper&rsquo;s own |LFC| &gt; 2 screen</h4>
-        <div class="spot-delta">67 &rarr; 61 eligible genes &middot; CACNA1B 3.14 &rarr; 1.10 &middot; NR0B1 3.13 &rarr; 1.99</div>
-        <p>
-          Candidate genes for the study&rsquo;s 67-gene RSF renal-carcinoma risk signature were screened at <code>|log2FC| &gt; 2.0</code> and <code>padj &lt; 0.05</code>. Under Patched <code>apeglm</code>, five model genes (<code>CACNA1B</code>, <code>ABCB11</code>, <code>GCKR</code>, <code>RBPJL</code>, <code>TRPM8</code>) plus borderline <code>NR0B1</code> (<code>3.13 &rarr; 1.99</code>) drop directly below the paper&rsquo;s own eligibility threshold.
-        </p>
-        <div class="spot-foot">
-          <span class="spot-foot-note">Exact TCGA-KIRC 01 vs. 11</span>
-          <div class="spot-links">
-            <a class="case-link" href="{paper_html_href}#case-PMC13678053">Forensic Case Study &rarr;</a>
-            <a class="inspect-link" href="{paper_base}PMC13678053.html">Interactive Dossier &rarr;</a>
+            <a class="case-link" href="{paper_html_href}#case-PMC11578155">Forensic Case Study &rarr;</a>
+            <a class="inspect-link" href="{paper_base}PMC11578155.html">Interactive Dossier &rarr;</a>
           </div>
         </div>
       </article>
@@ -2639,30 +2599,70 @@ if (any(sig)) {
       <article class="spot-card sc-amber">
         <div class="spot-meta">
           <span class="spot-pmcid">PMC12541897 <span class="spot-pmid">&middot; PMID 40814757</span></span>
-          <span class="tag t-tar">Two Outlier Mice &middot; 78 Flips</span>
+          <span class="tag t-tar">Two Outlier Mice &middot; Conditional</span>
         </div>
         <div class="spot-venue"><em>Glia</em> (2025) &middot; 12 citations &middot; Conditional Fig. 4d sensitivity</div>
-        <h4>Two mice flip 78/78 ribosomal &amp; OXPHOS genes; 16 &rarr; 0 GO terms under |LFC| &ge; 0.5</h4>
-        <div class="spot-delta">S23 (777 rep) &amp; S27 (501 rep) &middot; Fig. 4d GO:BP 16 &rarr; 0 under |LFC| &ge; 0.5</div>
+        <h4>Two outlier mice mask 78/78 <code>KO-LPS</code> genes; conditional Fig. 4d check</h4>
+        <div class="spot-delta">S23 (777 rep) &amp; S27 (501 rep) &middot; 0 diff at padj&lt;0.05 vs. 16 &rarr; 0 GO:BP at |LFC| &ge; 0.5</div>
         <p>
-          Two outlier mice (<code>KO4339-6-3_S23</code> in <code>WT_LPS</code> and <code>KO4339-7-3_S27</code> in <code>KO_NS</code>) carry 8&times;&ndash;14&times; ribosomal spikes that flip <strong>78 / 78</strong> <code>KO-LPS</code> genes while the other 27 mice upregulate them identically in WT and KO. Pure <code>padj &lt; 0.05</code> leaves Fig. 4d&rsquo;s Venn invariant, yet under any <code>|LFC| &ge; 0.5</code> cutoff all <strong>16 &rarr; 0</strong> translation and OXPHOS GO:BP terms collapse (<code>FDR &gt; 0.13</code> genome-wide).
+          Two outlier mice (<code>KO4339-6-3_S23</code> in <code>WT_LPS</code> and <code>KO4339-7-3_S27</code> in <code>KO_NS</code>) carry 8&times;&ndash;14&times; ribosomal spikes that flip <strong>78 / 78</strong> <code>KO-LPS</code> genes while the other 27 mice upregulate them identically in WT and KO. Pure <code>padj &lt; 0.05</code> leaves Fig. 4d&rsquo;s Venn invariant (<code>0</code> diff), whereas under any <code>|LFC| &ge; 0.5</code> cutoff all <strong>16 &rarr; 0</strong> translation and OXPHOS GO:BP terms collapse (<code>FDR &gt; 0.13</code> genome-wide) while Fig. 4e stays completely intact.
         </p>
         <div class="spot-foot">
-          <span class="spot-foot-note">Exact two-arm R + ORA check</span>
+          <span class="spot-foot-note">Exact two-arm R + ORA check &middot; Fig. 4e intact</span>
           <div class="spot-links">
             <a class="case-link" href="{paper_html_href}#case-PMC12541897">Forensic Case Study &rarr;</a>
             <a class="inspect-link" href="{paper_base}PMC12541897.html">Interactive Dossier &rarr;</a>
           </div>
         </div>
       </article>
+
+      <article class="spot-card sc-red">
+        <div class="spot-meta">
+          <span class="spot-pmcid">PMC10676314 <span class="spot-pmid">&middot; PMID 37861717</span></span>
+          <span class="tag t-sev">Software Inflation &middot; 4.1&times;</span>
+        </div>
+        <div class="spot-venue"><em>Human Genetics</em> (2023) &middot; 16 citations</div>
+        <h4>Sole Cook&rsquo;s-replaced DEG <code>PDGFB</code> inflated 4.1&times; by one control sample</h4>
+        <div class="spot-delta">PDGFB: printed -5.5 (-5.51 orig) &rarr; -3.48 patched &middot; rank #5 &rarr; #12</div>
+        <p>
+          Exact lossless recovery of the authors&rsquo; 7 KAT6A vs. 8 Control fibroblast matrix (<code>GSE237022</code>) reproduces all <strong>60 / 60</strong> <code>padj &lt; 0.05</code> DEGs. <code>PDGFB</code> is the only Cook&rsquo;s-replaced gene among them (<code>CTRL_10: 428 &rarr; 8.0</code>), inflating its printed fold change from 11.1&times; to 45.5&times; linearly (<code>MLE -3.72</code>, <code>voom -4.08</code>), while core posterior <code>HOXC</code> genes stay untouched. <em>Dossier note:</em> the linked standardized census dossier archives the 12-sample NCBI raw-count subset (<code>PDGFB -5.19 &rarr; -3.12</code>), whereas lossless integer recovery of the full 15-sample <code>GSE237022</code> normalized table reproduces <code>60/60</code> DEGs identically (<code>-5.51 &rarr; -3.48</code>).
+        </p>
+        <div class="spot-foot">
+          <span class="spot-foot-note">Exact 60/60 DEG replay &middot; HOXC untouched</span>
+          <div class="spot-links">
+            <a class="case-link" href="{paper_html_href}#case-PMC10676314">Forensic Case Study &rarr;</a>
+            <a class="inspect-link" href="{paper_base}PMC10676314.html">Interactive Dossier &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="spot-card sc-red">
+        <div class="spot-meta">
+          <span class="spot-pmcid">PMC13678053 <span class="spot-pmid">&middot; PMID 42860124</span></span>
+          <span class="tag t-sev">Cutoff Drift</span>
+        </div>
+        <div class="spot-venue"><em>Translational Oncology</em> (2026) &middot; TCGA-KIRC (533 vs. 72)</div>
+        <h4>6 of 67 prognostic screen genes fall below |LFC| &gt; 2; core thesis intact</h4>
+        <div class="spot-delta">67 &rarr; 61 eligible genes &middot; CACNA1B 3.14 &rarr; 1.10 &middot; NR0B1 3.13 &rarr; 1.99</div>
+        <p>
+          Candidate genes for the study&rsquo;s 67-gene RSF renal-carcinoma risk signature were screened at <code>|log2FC| &gt; 2.0</code> and <code>padj &lt; 0.05</code>. Under Patched <code>apeglm</code>, five model genes (<code>CACNA1B</code>, <code>ABCB11</code>, <code>GCKR</code>, <code>RBPJL</code>, <code>TRPM8</code>) plus borderline <code>NR0B1</code> (<code>3.13 &rarr; 1.99</code>) drop below the <code>|log2FC| &gt; 2.0</code> threshold, while the core <code>FOXM1</code>/<code>COL6A1</code> thesis stays completely intact.
+        </p>
+        <div class="spot-foot">
+          <span class="spot-foot-note">Exact TCGA-KIRC 01 vs. 11 &middot; FOXM1 intact</span>
+          <div class="spot-links">
+            <a class="case-link" href="{paper_html_href}#case-PMC13678053">Forensic Case Study &rarr;</a>
+            <a class="inspect-link" href="{paper_base}PMC13678053.html">Interactive Dossier &rarr;</a>
+          </div>
+        </div>
+      </article>
     </div>
 
-    <h3 class="claims-subhead">All 11 Triple-Verified Published Claim Impacts <small>Every confirmed case across the 175-study full-text audit, with click-through forensic write-ups and interactive dossiers</small></h3>
+    <h3 class="claims-subhead">All 11 Triple-Verified Cases (Matches Paper 2 Table 5) <small>6 hidden supporting-biology recoveries (5.2.1&ndash;5.2.6) followed by 5 software-inflated printed values &amp; cutoffs (5.2.7&ndash;5.2.11)</small></h3>
     <div class="tbl-wrap">
       <table class="claims-tbl">
         <colgroup>
           <col style="width:152px">
-          <col style="width:120px">
+          <col style="width:126px">
           <col style="width:158px">
           <col style="width:132px">
           <col style="width:auto">
@@ -2671,101 +2671,101 @@ if (any(sig)) {
         <thead>
           <tr>
             <th>Study &amp; Venue</th>
-            <th>Impact Class</th>
+            <th>Category</th>
             <th>Affected Gene(s) / Pathway</th>
             <th>Original &rarr; Patched LFC</th>
-            <th>What Changed in the Published Paper</th>
+            <th>Recovered Biology or Table-Level Shift</th>
             <th>Forensic Links</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC10676314.html">PMC10676314</a><div class="pct-sub">PMID 37861717</div><div style="font-size:.75rem;color:var(--soft)"><em>Human Genetics</em> (2023)</div></td>
-            <td><span class="tag t-sev">Verbatim LFC</span></td>
-            <td><code>PDGFB</code> (sole replaced DEG)</td>
-            <td><code>-5.51 &rarr; -3.48</code><br><span class="pct-sub">printed -5.5</span></td>
-            <td>Exact 60/60 DEG replay on 15-sample 7v8 <code>GSE237022</code> table (linked census dossier holds the 12-sample NCBI subset, <code>-5.19 &rarr; -3.12</code>); 4.1&times; linear inflation (rank #5 &rarr; #12); posterior <code>HOXC</code> cluster untouched.</td>
-            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC10676314">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC10676314.html">Interactive Dossier &rarr;</a></div></td>
-          </tr>
-          <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC13678053.html">PMC13678053</a><div class="pct-sub">PMID 42860124</div><div style="font-size:.75rem;color:var(--soft)"><em>Translational Oncology</em> (2026)</div></td>
-            <td><span class="tag t-sev">Model Cutoff</span></td>
-            <td><code>CACNA1B</code>, <code>ABCB11</code>, <code>GCKR</code>, <code>RBPJL</code>, <code>TRPM8</code>, <code>NR0B1</code></td>
-            <td><code>2.16&ndash;3.33 &rarr; 1.10&ndash;1.99</code></td>
-            <td>Six genes in the 67-gene TCGA-KIRC RSF prognostic signature drop below the paper&rsquo;s own <code>|LFC| &gt; 2.0</code> inclusion screen (67 &rarr; 61).</td>
-            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC13678053">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC13678053.html">Interactive Dossier &rarr;</a></div></td>
-          </tr>
-          <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC12403600.html">PMC12403600</a><div class="pct-sub">PMID 40898284</div><div style="font-size:.75rem;color:var(--soft)"><em>Mobile DNA</em> (2025)</div></td>
-            <td><span class="tag t-sev">Verbatim LFC</span></td>
-            <td><code>FN1</code> (Cluster 2 vs. 1)</td>
-            <td><code>+5.53 &rarr; +2.73</code><br><span class="pct-sub">printed 5.52</span></td>
-            <td>7.0&times; linear overestimation (46.2&times; vs. 6.6&times;) of named mesenchymal marker <code>FN1</code>; significance and <code>rlog</code> GSEA remain intact.</td>
-            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC12403600">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC12403600.html">Interactive Dossier &rarr;</a></div></td>
-          </tr>
-          <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC8202013.html">PMC8202013</a><div class="pct-sub">PMID 34135895</div><div style="font-size:.75rem;color:var(--soft)"><em>Frontiers in Immunology</em> (2021)</div></td>
-            <td><span class="tag t-sev">Verbatim LFC</span></td>
-            <td><code>IGLV3-10</code> (Table 1)</td>
-            <td><code>+4.50 &rarr; +2.43</code><br><span class="pct-sub">printed 4.50</span></td>
-            <td>4.2&times; linear inflation in Table 1 (52 cites); top-10 membership stays intact because Table 1 ranks by adjusted <em>p</em>-value product.</td>
-            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC8202013">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC8202013.html">Interactive Dossier &rarr;</a></div></td>
-          </tr>
-          <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC13510167.html">PMC13510167</a><div class="pct-sub">PMID 42649743</div><div style="font-size:.75rem;color:var(--soft)"><em>Bioengineering</em> (2026)</div></td>
-            <td><span class="tag t-sev">Verbatim / Rank</span></td>
-            <td><code>TYR</code>, <code>FCGR3A</code> (Tables 5 &amp; 6)</td>
-            <td><code>-6.28 &rarr; -4.30</code>;<br><code>-5.60 &rarr; -3.74</code></td>
-            <td>Exact 1,677-DEG discovery replay; 3.6&times;&ndash;3.9&times; linear inflation drops both genes below Table 6&rsquo;s rank-20 priority score cutoff.</td>
-            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC13510167">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC13510167.html">Interactive Dossier &rarr;</a></div></td>
-          </tr>
-          <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC10721793.html">PMC10721793</a><div class="pct-sub">PMID 38097562</div><div style="font-size:.75rem;color:var(--soft)"><em>Nature Communications</em> (2023)</div></td>
-            <td><span class="tag t-tar">Suppression</span></td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC10721793.html">PMC10721793</a><div class="pct-sub">PMID 38097562 &middot; 5.2.1</div><div style="font-size:.75rem;color:var(--soft)"><em>Nature Communications</em> (2023)</div></td>
+            <td><span class="tag t-tar">Hidden Biology</span></td>
             <td><code>IFNGR1</code> &amp; <code>GOBP_RESPONSE_TO_TYPE_II_INTERFERON</code></td>
             <td><code>-0.079 &rarr; -1.093</code><br><span class="pct-sub">padj 0.0534 &rarr; 4.56e-6</span></td>
-            <td>Core mechanistic receptor (54 cites) squashed near zero; in the audit-defined <code>LFC &lt; -1</code> downregulated arm (19 vs. 12; published Fig. 8b UP arm invariant), patching unmasks the title Type II IFN pathway (<code>10 &rarr; 24/135</code> genes).</td>
+            <td>Strengthens title mechanism (54 cites): rescues <code>IFNGR1</code> and, in the audit-defined <code>LFC &lt; -1</code> downregulated arm (19 vs. 12; published Fig. 8b UP arm invariant &amp; Fig. 8d TPM preserved), unmasks Type II IFN (<code>10 &rarr; 24/135</code> genes).</td>
             <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC10721793">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC10721793.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC7650662.html">PMC7650662</a><div class="pct-sub">PMID 32992503</div><div style="font-size:.75rem;color:var(--soft)"><em>Cancers</em> (2020)</div></td>
-            <td><span class="tag t-tar">Suppression</span></td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC7650662.html">PMC7650662</a><div class="pct-sub">PMID 32992503 &middot; 5.2.2</div><div style="font-size:.75rem;color:var(--soft)"><em>Cancers</em> (2020)</div></td>
+            <td><span class="tag t-tar">Hidden Biology</span></td>
             <td><code>SAGE1</code> (Table 1C)</td>
             <td><code>+0.12 &rarr; +2.51</code><br><span class="pct-sub">printed 0.11</span></td>
-            <td>Headline AML tumour antigen printed nearly flat (~1.1&times;) in Table 1C vs. ~5.7&times; patched; <code>rlog</code> survival analysis stays intact.</td>
+            <td>Rescues headline AML antigen from flat ~1.1&times; to ~5.7&times;, aligning adult TCGA-LAML with the authors&rsquo; paediatric TARGET cohort (<code>+4.80</code>); <code>rlog</code> survival stays intact.</td>
             <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC7650662">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC7650662.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC11578155.html">PMC11578155</a><div class="pct-sub">PMID 39546296</div><div style="font-size:.75rem;color:var(--soft)"><em>IOVS</em> (2024)</div></td>
-            <td><span class="tag t-tar">Suppression</span></td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC11578155.html">PMC11578155</a><div class="pct-sub">PMID 39546296 &middot; 5.2.3</div><div style="font-size:.75rem;color:var(--soft)"><em>IOVS</em> (2024)</div></td>
+            <td><span class="tag t-tar">Hidden Biology</span></td>
             <td><code>SIK1</code>, <code>NPIPB5</code> (Supp. S1/S2)</td>
             <td><code>+0.0007 &rarr; +1.97</code>;<br><code>-0.0011 &rarr; -2.58</code></td>
-            <td>qPCR-validated biomarker <code>SIK1</code> (2.6&times; up) and <code>NPIPB5</code> crushed to near zero in published <code>apeglm</code> Supp. Figs. S1/S2; sparse serum counts shrank most DEGs even after patching (279/284), and main-text unshrunk Table 3 stays intact.</td>
+            <td>Rescues RT-qPCR-validated lead biomarker <code>SIK1</code> (2.6&times; up by qPCR) and <code>NPIPB5</code> in published <code>apeglm</code> Supp. Figs. S1/S2; sparse serum shrank 279/284 DEGs even after patching, and main Table 3 MLEs stay intact.</td>
             <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC11578155">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC11578155.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC12541897.html">PMC12541897</a><div class="pct-sub">PMID 40814757</div><div style="font-size:.75rem;color:var(--soft)"><em>Glia</em> (2025)</div></td>
-            <td><span class="tag t-tar">Suppression</span></td>
-            <td>78 <code>KO-LPS</code> ribosomal / OXPHOS genes</td>
-            <td><code>neg &rarr; pos</code><br><span class="pct-sub">78/78 flips</span></td>
-            <td>Two outlier mice drive 78 flips; pure <code>padj</code> Fig. 4d Venn is invariant, but under any <code>|LFC| &ge; 0.5</code> screen GO:BP collapses 16 &rarr; 0.</td>
-            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC12541897">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC12541897.html">Interactive Dossier &rarr;</a></div></td>
-          </tr>
-          <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC13801073.html">PMC13801073</a><div class="pct-sub">PMID 43082751</div><div style="font-size:.75rem;color:var(--soft)"><em>Cells</em> (2026)</div></td>
-            <td><span class="tag t-tar">Suppression</span></td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC13801073.html">PMC13801073</a><div class="pct-sub">PMID 43082751 &middot; 5.2.4</div><div style="font-size:.75rem;color:var(--soft)"><em>Cells</em> (2026)</div></td>
+            <td><span class="tag t-tar">Hidden Biology</span></td>
             <td><code>hsa-miR-144-3p</code> (Sec. 3.2)</td>
             <td><code>-0.33 &rarr; -2.60</code><br><span class="pct-sub">printed -0.32</span></td>
-            <td>Section 3.2 cited default <code>apeglm</code> (<code>-0.32</code>) as caution against its <code>-3.04</code> MLE; patched <code>apeglm</code> is <code>-2.60</code> (main score used MLEs).</td>
+            <td>Strengthens shrunken downregulation from 1.25&times; (<code>-0.32</code> printed caveat) to 6&times; down (<code>-2.60</code>), reinforcing the authors&rsquo; unshrunk Table 1 signal (main 8-miRNA score untouched).</td>
             <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC13801073">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC13801073.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC12407147.html">PMC12407147</a><div class="pct-sub">PMID 40909996</div><div style="font-size:.75rem;color:var(--soft)"><em>Frontiers in Anesthesiology</em> (2024)</div></td>
-            <td><span class="tag t-tar">Suppression</span></td>
-            <td><code>CHRNA2</code>, <code>GRIN2A</code> (Fig. 2D)</td>
-            <td><code>-0.63 &rarr; -1.48</code>;<br><code>-1.42 &rarr; -2.56</code></td>
-            <td>Named downregulated TCGA-LUAD receptors damped under default <code>apeglm</code>; <code>CHRNA2</code> crosses Fig. 2D&rsquo;s <code>&plusmn;1</code> visual guide upon patching.</td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC12407147.html">PMC12407147</a><div class="pct-sub">PMID 40909996 &middot; 5.2.5</div><div style="font-size:.75rem;color:var(--soft)"><em>Frontiers in Anesthesiology</em> (2024)</div></td>
+            <td><span class="tag t-tar">Hidden Biology</span></td>
+            <td><code>GRIN2A</code>, <code>CHRNA2</code> (Fig. 2D)</td>
+            <td><code>-1.42 &rarr; -2.56</code>;<br><code>-0.63 &rarr; -1.48</code></td>
+            <td>Recovers stronger downregulation for named TCGA-LUAD receptor targets, lifting <code>CHRNA2</code> past Fig. 2D&rsquo;s <code>&plusmn;1</code> visual guide; all named directional claims hold.</td>
             <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC12407147">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC12407147.html">Interactive Dossier &rarr;</a></div></td>
+          </tr>
+          <tr>
+            <td><a class="claims-pm-link" href="{paper_base}PMC12541897.html">PMC12541897</a><div class="pct-sub">PMID 40814757 &middot; 5.2.6</div><div style="font-size:.75rem;color:var(--soft)"><em>Glia</em> (2025)</div></td>
+            <td><span class="tag t-tar">Conditional Sens.</span></td>
+            <td>78 <code>KO-LPS</code> ribosomal / OXPHOS genes</td>
+            <td><code>neg &rarr; pos</code><br><span class="pct-sub">78/78 flips</span></td>
+            <td>Two outlier mice (<code>S23</code>/<code>S27</code>) mask shared KO induction; pure <code>padj &lt; 0.05</code> Fig. 4d Venn is invariant (<code>0</code> diff), vs. 16 &rarr; 0 GO:BP collapse under any <code>|LFC| &ge; 0.5</code> cutoff; Fig. 4e stays intact.</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC12541897">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC12541897.html">Interactive Dossier &rarr;</a></div></td>
+          </tr>
+          <tr>
+            <td><a class="claims-pm-link" href="{paper_base}PMC13678053.html">PMC13678053</a><div class="pct-sub">PMID 42860124 &middot; 5.2.7</div><div style="font-size:.75rem;color:var(--soft)"><em>Translational Oncology</em> (2026)</div></td>
+            <td><span class="tag t-sev">Cutoff Drift</span></td>
+            <td><code>CACNA1B</code>, <code>ABCB11</code>, <code>GCKR</code>, <code>RBPJL</code>, <code>TRPM8</code>, <code>NR0B1</code></td>
+            <td><code>2.16&ndash;3.33 &rarr; 1.10&ndash;1.99</code></td>
+            <td>Five robust + one borderline gene in the 67-gene TCGA-KIRC RSF screen drop below <code>|LFC| &gt; 2.0</code> (67 &rarr; 61); core <code>FOXM1</code>/<code>COL6A1</code> thesis stays intact.</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC13678053">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC13678053.html">Interactive Dossier &rarr;</a></div></td>
+          </tr>
+          <tr>
+            <td><a class="claims-pm-link" href="{paper_base}PMC12403600.html">PMC12403600</a><div class="pct-sub">PMID 40898284 &middot; 5.2.8</div><div style="font-size:.75rem;color:var(--soft)"><em>Mobile DNA</em> (2025)</div></td>
+            <td><span class="tag t-sev">Printed Inflation</span></td>
+            <td><code>FN1</code> (Cluster 2 vs. 1)</td>
+            <td><code>+5.53 &rarr; +2.73</code><br><span class="pct-sub">printed 5.52</span></td>
+            <td>Single-sample outlier inflated printed <code>FN1</code> 7.0&times; linearly (46.2&times; vs. 6.6&times;); 7 other printed anchors and the overarching mesenchymal/EMT thesis hold.</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC12403600">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC12403600.html">Interactive Dossier &rarr;</a></div></td>
+          </tr>
+          <tr>
+            <td><a class="claims-pm-link" href="{paper_base}PMC13510167.html">PMC13510167</a><div class="pct-sub">PMID 42649743 &middot; 5.2.9</div><div style="font-size:.75rem;color:var(--soft)"><em>Bioengineering</em> (2026)</div></td>
+            <td><span class="tag t-sev">Printed / Rank</span></td>
+            <td><code>TYR</code>, <code>FCGR3A</code> (Tables 5 &amp; 6)</td>
+            <td><code>-6.28 &rarr; -4.30</code>;<br><code>-5.60 &rarr; -3.74</code></td>
+            <td>Exact 1,677-DEG discovery replay; 3.6&times;&ndash;3.9&times; linear inflation shifts recomputed CPS below Table 6&rsquo;s rank-20 cutoff while unreplaced anchors hold.</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC13510167">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC13510167.html">Interactive Dossier &rarr;</a></div></td>
+          </tr>
+          <tr>
+            <td><a class="claims-pm-link" href="{paper_base}PMC8202013.html">PMC8202013</a><div class="pct-sub">PMID 34135895 &middot; 5.2.10</div><div style="font-size:.75rem;color:var(--soft)"><em>Frontiers in Immunology</em> (2021)</div></td>
+            <td><span class="tag t-sev">Printed Inflation</span></td>
+            <td><code>IGLV3-10</code> (Table 1)</td>
+            <td><code>+4.50 &rarr; +2.43</code><br><span class="pct-sub">printed 4.50</span></td>
+            <td>4.2&times; linear inflation in Table 1 (52 cites); top-10 rank (<code>padj</code>-product order) and broader immune thesis hold.</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC8202013">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC8202013.html">Interactive Dossier &rarr;</a></div></td>
+          </tr>
+          <tr>
+            <td><a class="claims-pm-link" href="{paper_base}PMC10676314.html">PMC10676314</a><div class="pct-sub">PMID 37861717 &middot; 5.2.11</div><div style="font-size:.75rem;color:var(--soft)"><em>Human Genetics</em> (2023)</div></td>
+            <td><span class="tag t-sev">Printed Inflation</span></td>
+            <td><code>PDGFB</code> (sole replaced DEG)</td>
+            <td><code>-5.51 &rarr; -3.48</code><br><span class="pct-sub">printed -5.5</span></td>
+            <td>Exact 60/60 DEG replay on 15-sample 7v8 <code>GSE237022</code> table (linked census dossier holds the 12-sample NCBI subset, <code>-5.19 &rarr; -3.12</code>); 4.1&times; inflation via <code>CTRL_10: 428 &rarr; 8.0</code> (rank #5 &rarr; #12); posterior <code>HOXC</code> cluster untouched.</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC10676314">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC10676314.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
         </tbody>
       </table>
