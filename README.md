@@ -4,67 +4,9 @@
 **Affiliation:** Independent researcher & chief AI wrangler (Whetstone, Newcastle, NSW, Australia)  
 **Live Interactive Compendium:** [whetstone.com.au/deseq2/compendium](https://whetstone.com.au/deseq2/compendium)  
 **Full HTML Article:** [whetstone.com.au/deseq2/meta-analysis](https://whetstone.com.au/deseq2/meta-analysis)  
+**Code & Replay Repository:** [github.com/bennybuoy/deseq2-alltime-meta-analysis](https://github.com/bennybuoy/deseq2-alltime-meta-analysis)  
+**Zenodo Archive (Paper 2 DOI):** [10.5281/zenodo.24976063](https://doi.org/10.5281/zenodo.24976063)  
 **Companion Report (Part 1):** [10.5281/zenodo.24589134](https://doi.org/10.5281/zenodo.24589134) ([whetstone.com.au/deseq2](https://whetstone.com.au/deseq2/))  
-
-## Quickstart (Reanalysis in 3 Lines)
-
-```bash
-git clone https://github.com/bennybuoy/deseq2-alltime-meta-analysis.git
-cd deseq2-alltime-meta-analysis
-sha256sum -c --quiet SHA256SUMS.txt
-```
-
-### 1. Run a Per-Study R Replay from `reviewer_replays/`
-
-Every portable per-study replay script sits in `reviewer_replays/replays/<PMCID>/replay_<PMCID>.R` (no hardcoded machine paths). Use the built-in fetcher to inspect public URLs or auto-download inputs from NCBI GEO / BioStudies / Zenodo and run the R script:
-
-```bash
-# List all portable replay scripts and their public data sources
-python3 reviewer_replays/fetch_and_run.py --list
-
-# Preview resolved public download URLs without downloading (e.g., PMC10298524 / GSE89446)
-python3 reviewer_replays/fetch_and_run.py --pmcid PMC10298524 --dry-run
-
-# Auto-download raw counts and run reviewer_replays/replays/PMC10298524/replay_PMC10298524.R
-python3 reviewer_replays/fetch_and_run.py --pmcid PMC10298524 --run
-
-# Or run a portable R replay script directly against local inputs
-DESEQ2_DATA_ROOT=./reviewer_replays/cache/data \
-DESEQ2_OUT_ROOT=./reviewer_replays/cache/results \
-Rscript reviewer_replays/replays/PMC10298524/replay_PMC10298524.R
-```
-
-*(Requires R with `DESeq2`, `apeglm`, `limma`, `edgeR`, and `jsonlite`; see `reviewer_replays/README.md` for TCGA GDC and supplementary-file options.)*
-
-### 2. Inspect a Corrected Feature-Level TSV in `corrected_tables/`
-
-All 190 full feature-level Original-vs-Patched differential-expression tables are included directly in `corrected_tables/` (`gene`, `baseMean`, `padj`, `replaced`, `buggy_lfc`, `fixed_lfc`, `mle_lfc`, `voom_lfc`, `auc`):
-
-```bash
-# Preview header and first 10 rows for PMC10298524
-zcat corrected_tables/PMC10298524_deseq2_corrected.tsv.gz | head -n 10
-
-# Filter significant features (padj < 0.05) with >= 2-fold (|delta LFC| >= 1) shift
-zcat corrected_tables/PMC10298524_deseq2_corrected.tsv.gz | awk -F'\t' 'NR==1 || ($3 != "NA" && $3+0 < 0.05 && (($6-$5 >= 1) || ($5-$6 >= 1)))' | head -n 20
-```
-
-### 3. Regenerate Figures, Offline Compendium, and Manuscript PDF from `scripts/`
-
-All build scripts resolve paths relative to the repository root and read directly from `data/`:
-
-```bash
-# Regenerate all 5 main publication figures (300 DPI PNGs in figures/)
-python3 scripts/build_paper2_figures.py
-
-# Regenerate all 11 forensic case-study plates (300 DPI PNGs in figures/cases/)
-python3 scripts/build_case_study_figures.py
-
-# Regenerate the offline searchable compendium (DESeq2_MetaAnalysis_Compendium.html)
-python3 scripts/build_paper_checker.py
-
-# Recompile the 38-page A4 manuscript PDF (requires headless Chromium)
-python3 scripts/build_paper2_pdf.py
-```
 
 ## Summary
 
@@ -80,16 +22,22 @@ In Part 1 (`10.5281/zenodo.24589134`), we documented the `DESeq2::lfcShrink()` C
 
 ## Archive Contents
 
-- `DESeq2_AllTime_MetaAnalysis.pdf` & `MANUSCRIPT_META_ANALYSIS.md`: Full systematic meta-analysis manuscript (38-page A4 PDF and Markdown source, 6 tables, 5 main figures, 11 forensic case-study figures, and all 203 verified numbered references).
+- `DESeq2_AllTime_MetaAnalysis.pdf` & `MANUSCRIPT_META_ANALYSIS.md`: Full systematic meta-analysis manuscript (print-ready A4 PDF and Markdown source, 6 tables, 5 main figures, 11 forensic case-study figures, and all 203 verified numbered references).
 - `STUDY_DESIGN_DECISIONS.md`: Canonical record of locked study-design, statistical, framing, visual, and publishing decisions.
 - `figures/fig{1..5}_*.png` & `figures/cases/fig_case_{01..11}_*.png`: Five 300-DPI main synthesis figures plus 11 forensic case-study plates covering all confirmed published-claim cases (`Sections 5.2.1-5.2.11`).
 - `DESeq2_MetaAnalysis_Compendium.html`: Offline searchable Compendium of all 2,248 screened records and 190 live replays (linking to live per-paper dossiers on Whetstone).
 - `data/`: Canonical datasets (`master_meta_analysis.csv`, `live_replayed_studies.csv`, `per_bundle_shift_magnitudes.json`, `nonsig_and_pathway_magnitude_summary.json`, `study_feature_types_and_ratios.json`, `pathway_extended_6db.json`, `pathway_descriptions.json`, `published_claim_audit_175.json`, `all190_shift_comparators.json`, `MULTI_METHOD_COMPARATOR_SUMMARY.json`, `citations_openalex_snapshot.json`, and `paper_details/*.json`).
 - `corrected_tables/`: All 190 full feature-level Original-vs-Patched differential-expression tables (`*_deseq2_corrected.tsv.gz`).
 - `reviewer_replays/` & `replays/`: 176 portable per-study R replay scripts (`176/190` biological studies; `130` dossiers flagged for auto-download support, with `86` biological studies listing at least one direct expected-file URL in the manifest) and verification manifest.
-- `scripts/`: Clean-slate build scripts (`build_paper2_figures.py`, `build_case_study_figures.py`, `build_paper2_html.py`, `build_paper2_pdf.py`, `build_paper_checker.py`, `build_paper_detail_pages.py`, etc.).
+- `scripts/`: Clean-slate build scripts (`build_paper2_figures.py`, `build_paper2_html.py`, `build_paper2_pdf.py`, `build_paper_checker.py`, `build_paper_detail_pages.py`, etc.).
 - `SHA256SUMS.txt`: Cryptographic integrity manifest covering every file in this release.
 
 ## Human-AI Research Team & Authorship Transparency
 
 Human-directed, agent-executed science: Ben Kamholtz conceived the investigation, steered every question, pressed on hypotheses and edge cases, and made every editorial call; the large-scale R/Python re-execution across 190 studies and blind multi-model cross-checks were run by an AI agent team under his direct oversight, with every result locked to reproducible code and SHA-256 checksums. Logbook telemetry for the human-AI division of labour (2 to 8 December 2026): squeezed into evenings and late nights between full-time secondary teaching and end-of-year student reports (81.7% of human input after 5 pm), Ben Kamholtz contributed 321 steering turns (~13,400 words of hypothesis prodding, scepticism, and editorial red ink) and audited ~150,000 words of agent reports and manuscript drafts across ~20 to 29 hours of hands-on oversight, while the agent fleet logged ~190 parallel compute-hours (~46 wall-clock hours, including ~21 unattended overnight hours) spanning >12,600 model turns, ~3.0 billion tokens, 48 blind multi-model QA and claim-audit passes, and 61 compiled manuscript builds before SHA-256 locking.
+
+## Quick Verification
+
+```bash
+sha256sum -c SHA256SUMS.txt --quiet && echo "ALL FILES VERIFIED"
+```

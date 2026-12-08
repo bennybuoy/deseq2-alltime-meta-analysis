@@ -2078,7 +2078,7 @@ if (any(sig)) {
     <span class="hero-meta-sep">|</span>
     <span><strong>Part 1:</strong> <a href="{part1_href}"{part1_attrs}>Interactive Report</a> &middot; <a href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener">10.5281/zenodo.24589134 &nearr;</a></span>
     <span class="hero-meta-sep">|</span>
-    <span><strong>Paper 2:</strong> <a href="{paper_html_href}">Full Article (HTML)</a> &middot; <a href="{pdf_href}">PDF</a></span>
+    <span><strong>Paper 2:</strong> <a href="{paper_html_href}">Full Article (HTML)</a> &middot; <a href="{pdf_href}">PDF</a> &middot; <a href="https://doi.org/10.5281/zenodo.24976063" target="_blank" rel="noopener">10.5281/zenodo.24976063 &nearr;</a></span>
     <span class="hero-meta-sep">|</span>
     <span><strong>Verification:</strong> All 190 replay bundles SHA-256 locked</span>
   </div>
@@ -2840,6 +2840,7 @@ python3 reviewer_replays/fetch_and_run.py --pmcid PMC10676314 --run --standardiz
       <a class="btn-primary" href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a>
       <a class="btn-ghost" href="{paper_html_href}">Read Full Article (HTML)</a>
       <a class="btn-ghost" href="{pdf_href}">Download Paper 2 PDF</a>
+      <a class="btn-ghost" href="https://doi.org/10.5281/zenodo.24976063" target="_blank" rel="noopener">Paper 2 Archive (Zenodo) &nearr;</a>
       <a class="btn-ghost" href="{part1_href}"{part1_attrs}>Part 1 Interactive Report</a>
       <a class="btn-ghost" href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener">Part 1 Archive (Zenodo) &nearr;</a>
       <a class="btn-ghost" href="https://github.com/thelovelab/DESeq2/issues/136" target="_blank" rel="noopener">Upstream Issue DESeq2#136 &nearr;</a>

@@ -23,6 +23,8 @@ SITE_DESEQ2_URL = "https://whetstone.com.au/deseq2/compendium"
 SITE_META_URL = "https://whetstone.com.au/deseq2/meta-analysis"
 PART1_SITE_URL = "https://whetstone.com.au/deseq2/"
 PART1_DOI_URL = "https://doi.org/10.5281/zenodo.24589134"
+PAPER2_DOI = "10.5281/zenodo.24976063"
+PAPER2_DOI_URL = "https://doi.org/10.5281/zenodo.24976063"
 GITHUB_REPO_URL = "https://github.com/bennybuoy/deseq2-alltime-meta-analysis"
 PDF_FILENAME = "DESeq2_AllTime_MetaAnalysis.pdf"
 
@@ -669,8 +671,8 @@ def render_article_header(title: str, meta_pairs: list[tuple[str, str]]) -> str:
       <span><a href="./">Part 1 Report</a> &middot; <a href="{PART1_DOI_URL}" target="_blank" rel="noopener">10.5281/zenodo.24589134 &nearr;</a></span>
     </div>
     <div class="meta-item">
-      <span class="meta-lbl">Printable Preprint</span>
-      <a href="{PDF_FILENAME}">Download PDF &darr;</a>
+      <span class="meta-lbl">Preprint PDF &amp; Zenodo DOI</span>
+      <span><a href="{PDF_FILENAME}">Download PDF &darr;</a> &middot; <a href="{PAPER2_DOI_URL}" target="_blank" rel="noopener">{PAPER2_DOI} &nearr;</a></span>
     </div>
   </div>
 </header>"""
@@ -1910,9 +1912,9 @@ def build_html_document(
       <a href="compendium.html">Compendium</a>
       <a href="meta-analysis.html" class="active" aria-current="page">Meta-Analysis</a>
       <a href="{PDF_FILENAME}">Download PDF</a>
+      <a href="{PAPER2_DOI_URL}" target="_blank" rel="noopener">Zenodo DOI &nearr;</a>
       <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener">GitHub &nearr;</a>
       <a href="./">Part 1</a>
-      <a href="{PART1_DOI_URL}" target="_blank" rel="noopener">Part 1 DOI &nearr;</a>
     </nav>
   </header>
 </div>
@@ -1954,7 +1956,7 @@ def build_html_document(
 
     <footer class="art-footer">
       <span>Ben Kamholtz &middot; Independent researcher &amp; chief AI wrangler (Whetstone, Newcastle, NSW, Australia) &middot; B Biomedical Science (Advanced Medical Research); Master of Teaching (Secondary)</span>
-      <span><a href="compendium.html">Interactive Compendium</a> &middot; <a href="{PDF_FILENAME}">Paper 2 PDF</a> &middot; <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener">GitHub &nearr;</a> &middot; <a href="./">Part 1</a> &middot; <a href="{PART1_DOI_URL}" target="_blank" rel="noopener">Part 1 DOI &nearr;</a></span>
+      <span><a href="compendium.html">Interactive Compendium</a> &middot; <a href="{PDF_FILENAME}">Paper 2 PDF</a> &middot; <a href="{PAPER2_DOI_URL}" target="_blank" rel="noopener">Zenodo DOI &nearr;</a> &middot; <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener">GitHub &nearr;</a> &middot; <a href="./">Part 1</a> &middot; <a href="{PART1_DOI_URL}" target="_blank" rel="noopener">Part 1 DOI &nearr;</a></span>
     </footer>
   </main>
 </div>
