@@ -154,7 +154,7 @@ def style_ax(ax, grid_axis: str = "x"):
 def set_suptitle(fig, case_num: int, pmcid: str, journal_year_pmid: str, headline: str, tier_badge: str, tier_color: str, tier_bg: str):
     fig.text(
         0.025, 0.955,
-        f"Case {case_num:02d}  |  {pmcid}  |  {journal_year_pmid}",
+        f"Case Figure {case_num}  |  {pmcid}  |  {journal_year_pmid}",
         fontsize=8.3, fontweight="bold", color=C_MUTED, ha="left", va="top",
     )
     fig.text(
@@ -282,9 +282,9 @@ def build_case_01(by_id):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.45), dpi=300,
                                    gridspec_kw={"width_ratios": [1.22, 1.0], "wspace": 0.30})
     set_suptitle(
-        fig, 1, "PMC13678053", "Translational Oncology (2026, PMID: 42860124)",
+        fig, 7, "PMC13678053", "Translational Oncology (2026, PMID: 42860124)",
         "Published 67-Gene RSF Panel: 5 Genes Drop Below |log2FC| > 2.0 Cutoff (+1 Borderline)",
-        "Printed / Cutoff Distortion", C_ORIG, C_ORIG_LT,
+        "Printed / Cutoff Inflation", C_ORIG, C_ORIG_LT,
     )
 
     # Panel A: 6 genes dropping below 2.0
@@ -387,9 +387,9 @@ def build_case_02(by_id):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.4), dpi=300,
                                    gridspec_kw={"width_ratios": [1.32, 0.92], "wspace": 0.28})
     set_suptitle(
-        fig, 2, "PMC12403600", "Mobile DNA (2025, PMID: 40898284)",
+        fig, 8, "PMC12403600", "Mobile DNA (2025, PMID: 40898284)",
         "Glioblastoma Stem Cells: Verbatim-Printed Mesenchymal Marker FN1 Inflated 6.97x",
-        "Printed / Cutoff Distortion", C_ORIG, C_ORIG_LT,
+        "Printed / Cutoff Inflation", C_ORIG, C_ORIG_LT,
     )
 
     # Panel A: FN1 vs 7 unreplaced printed genes
@@ -487,9 +487,9 @@ def build_case_03(by_id):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.4), dpi=300,
                                    gridspec_kw={"width_ratios": [1.30, 0.94], "wspace": 0.28})
     set_suptitle(
-        fig, 3, "PMC13510167", "Bioengineering (2026, PMID: 42649743)",
+        fig, 9, "PMC13510167", "Bioengineering (2026, PMID: 42649743)",
         "Keratoconus Exosome Cargo Screen: TYR & FCGR3A Inflated 3.6x-3.9x, Dropping Out of Top-20 CPS",
-        "Printed / Cutoff Distortion", C_ORIG, C_ORIG_LT,
+        "Printed / Cutoff Inflation", C_ORIG, C_ORIG_LT,
     )
 
     # Panel A: TYR & FCGR3A vs 6 exact-match Table 6 anchors
@@ -577,9 +577,9 @@ def build_case_04(by_id):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.4), dpi=300,
                                    gridspec_kw={"width_ratios": [1.30, 0.92], "wspace": 0.28})
     set_suptitle(
-        fig, 4, "PMC8202013", "Frontiers in Immunology (2021, PMID: 34135895)",
+        fig, 10, "PMC8202013", "Frontiers in Immunology (2021, PMID: 34135895)",
         "COVID-19 Whole Blood (Table 1): Printed IGLV3-10 Overstated 4.20x (+4.50 vs. +2.43)",
-        "Printed / Cutoff Distortion", C_ORIG, C_ORIG_LT,
+        "Printed / Cutoff Inflation", C_ORIG, C_ORIG_LT,
     )
 
     # Panel A: IGLV3-10 + top shifted IG/immune genes in OXY0 vs HLTY
@@ -665,9 +665,9 @@ def build_case_05(raw_audit):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.45), dpi=300,
                                    gridspec_kw={"width_ratios": [1.22, 1.0], "wspace": 0.30})
     set_suptitle(
-        fig, 5, "PMC10676314", "Human Genetics (2023, PMID: 37861717)",
+        fig, 11, "PMC10676314", "Human Genetics (2023, PMID: 37861717)",
         "Exact 7 vs. 8 KAT6A Recovery: Single Outlier CTRL_10 Inflated Sole Replaced DEG PDGFB 4.09x",
-        "Printed / Cutoff Distortion", C_ORIG, C_ORIG_LT,
+        "Printed / Cutoff Inflation", C_ORIG, C_ORIG_LT,
     )
 
     # Panel A: PDGFB vs 5 untouched core posterior HOXC genes (all exact 7v8 values from exact_recheck_2papers.md)
@@ -778,9 +778,9 @@ def build_case_06(by_id):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.75), dpi=300,
                                    gridspec_kw={"width_ratios": [1.22, 1.02], "wspace": 0.34})
     set_suptitle(
-        fig, 6, "PMC10721793", "Nature Communications (2023, PMID: 38097562)",
+        fig, 1, "PMC10721793", "Nature Communications (2023, PMID: 38097562)",
         "Human IPF Blood ILC2s: Default lfcShrink Masked IFNGR1 & Type II IFN Suppression",
-        "Central-Biology Suppression", C_PATCH, C_PATCH_LT,
+        "Hidden Supporting Biology", C_PATCH, C_PATCH_LT,
     )
 
     # Panel A: 14 driving IFN-gamma genes
@@ -883,9 +883,9 @@ def build_case_07(by_id):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.45), dpi=300,
                                    gridspec_kw={"width_ratios": [1.24, 1.0], "wspace": 0.28})
     set_suptitle(
-        fig, 7, "PMC12407147", "Frontiers in Anesthesiology (2024, PMID: 40909996)",
+        fig, 5, "PMC12407147", "Frontiers in Anesthesiology (2024, PMID: 40909996)",
         "TCGA-LUAD High vs. Low FGA (Fig. 2D): Named Receptors Compressed & Plotted Receptors Flip",
-        "Central-Biology Suppression", C_PATCH, C_PATCH_LT,
+        "Hidden Supporting Biology", C_PATCH, C_PATCH_LT,
     )
 
     # Panel A: Dumbbell plot of named vs figure-only receptors
@@ -995,9 +995,9 @@ def build_case_08(by_id):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.4), dpi=300,
                                    gridspec_kw={"width_ratios": [1.26, 0.96], "wspace": 0.28})
     set_suptitle(
-        fig, 8, "PMC7650662", "Cancers (2020, PMID: 32992503)",
+        fig, 2, "PMC7650662", "Cancers (2020, PMID: 32992503)",
         "Adult TCGA-LAML Table 1C: Headline Biomarker SAGE1 Muted >5-Fold (+0.11 vs. +2.51)",
-        "Central-Biology Suppression", C_PATCH, C_PATCH_LT,
+        "Hidden Supporting Biology", C_PATCH, C_PATCH_LT,
     )
 
     # Panel A: Table 1C Cook-replaced genes
@@ -1084,9 +1084,9 @@ def build_case_09(by_id):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.4), dpi=300,
                                    gridspec_kw={"width_ratios": [1.26, 0.96], "wspace": 0.30})
     set_suptitle(
-        fig, 9, "PMC13801073", "Cells (2026, PMID: 43082751)",
-        "Prostate Cancer Urinary miRNAs: Unpatched apeglm Fabricated the Cited -0.32 miR-144-3p Caveat",
-        "Central-Biology Suppression", C_PATCH, C_PATCH_LT,
+        fig, 4, "PMC13801073", "Cells (2026, PMID: 43082751)",
+        "Prostate Cancer Urinary miRNAs: Default apeglm Produced the Cited -0.32 miR-144-3p Caveat",
+        "Hidden Supporting Biology", C_PATCH, C_PATCH_LT,
     )
 
     # Panel A: miR-144-3p + other shifted urinary miRNAs
@@ -1169,9 +1169,9 @@ def build_case_10(raw_audit):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.55), dpi=300,
                                    gridspec_kw={"width_ratios": [1.08, 1.14], "wspace": 0.34})
     set_suptitle(
-        fig, 10, "PMC12541897", "Glia (2025, PMID: 40814757)",
+        fig, 6, "PMC12541897", "Glia (2025, PMID: 40814757)",
         "P2ry12 Microglia: Two Outlier Mice (S23 & S27) Drive Conditional Fig. 4d Pathway Collapse",
-        "Central-Biology Suppression (Conditional Fig. 4d)", C_AMBER, C_AMBER_LT,
+        "Hidden Supporting Biology (Conditional Fig. 4d)", C_AMBER, C_AMBER_LT,
     )
 
     # Panel A: Conditional Figure 4d WT_excl sensitivity across 4 cutoffs
@@ -1289,9 +1289,9 @@ def build_case_11(by_id):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.5, 4.45), dpi=300,
                                    gridspec_kw={"width_ratios": [1.30, 0.94], "wspace": 0.28})
     set_suptitle(
-        fig, 11, "PMC11578155", "Invest. Ophthalmol. Vis. Sci. (2024, PMID: 39546296)",
+        fig, 3, "PMC11578155", "Invest. Ophthalmol. Vis. Sci. (2024, PMID: 39546296)",
         "Wet AMD Serum mRNA: qPCR-Validated SIK1 (+1.97) & NPIPB5 (-2.58) Erased to ~0 in apeglm",
-        "Central-Biology Suppression", C_PATCH, C_PATCH_LT,
+        "Hidden Supporting Biology", C_PATCH, C_PATCH_LT,
     )
 
     # Panel A: SIK1, NPIPB5, H4C12 vs unshifted OLR1 & F3
