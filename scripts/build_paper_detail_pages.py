@@ -1986,13 +1986,13 @@ PAGE_JS = r"""
   });
 
   renderPathways();
-  // Smart return to Paper Lookup (preserves search/filter/scroll when coming from /deseq2/)
+  // Smart return to Paper Lookup (preserves search/filter/scroll when coming from /deseq2/compendium)
   document.querySelectorAll('[data-smart-return]').forEach(el => {
     el.addEventListener('click', e => {
       try {
         const ref = document.referrer || '';
         const sameOrigin = ref && new URL(ref).origin === window.location.origin;
-        const fromHub = sameOrigin && (ref.indexOf('/deseq2') !== -1 || ref.indexOf('DESeq2_MetaAnalysis_Compendium') !== -1);
+        const fromHub = sameOrigin && (ref.indexOf('/deseq2/compendium') !== -1 || ref.indexOf('DESeq2_MetaAnalysis_Compendium') !== -1);
         if (fromHub && window.history.length > 1) {
           e.preventDefault();
           window.history.back();
@@ -2028,8 +2028,8 @@ def render_paper_html(payload: dict[str, Any], nav_mode: str = "wiki") -> str:
     has_portable = bool(payload.get("has_portable_script"))
     bid = BUNDLE_ID_ALIASES.get(pm, pm)
     if nav_mode == "whetstone":
-        href_explainer = "../"
-        href_checker = "../#lookup"
+        href_explainer = "../compendium.html"
+        href_checker = "../compendium.html#lookup"
         href_repro = "https://doi.org/10.5281/zenodo.24589134"
         head_extra = (
             '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
@@ -2040,10 +2040,12 @@ def render_paper_html(payload: dict[str, Any], nav_mode: str = "wiki") -> str:
             '  @font-face { font-family: "IBM Plex Mono"; src: url("/fonts/IBMPlexMono-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }\n'
             '</style>'
         )
-        brand_html = '<a class="brand" href="/">Whetstone<span class="brand-dot">.</span><span class="brand-sub">DESeq2 Shift Audit</span></a>'
+        brand_html = '<a class="brand" href="../compendium.html">Whetstone<span class="brand-dot">.</span><span class="brand-sub">DESeq2 Shift Audit</span></a>'
         nav_html = (
             f'<a href="{esc(href_checker)}" data-smart-return="1">&larr; Compendium</a>'
-            f'<a href="../#rerun">Rerun Check</a>'
+            f'<a href="../meta-analysis.html">Full Article</a>'
+            f'<a href="../compendium.html#rerun">Rerun Check</a>'
+            f'<a href="../">Part 1</a>'
             f'<a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a>'
             f'<a href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener">Zenodo &nearr;</a>'
         )
@@ -2497,7 +2499,7 @@ def render_paper_html(payload: dict[str, Any], nav_mode: str = "wiki") -> str:
         )
     if pm in DOSSIER_CENSUS_NOTES:
         note_lead, note_body_tpl = DOSSIER_CENSUS_NOTES[pm]
-        paper_href = "../paper.html" if nav_mode == "whetstone" else "https://whetstone.com.au/deseq2/paper.html"
+        paper_href = "../meta-analysis.html" if nav_mode == "whetstone" else "https://whetstone.com.au/deseq2/meta-analysis"
         note_body = note_body_tpl.format(paper_href=paper_href)
         banner_html += (
             '<div class="census-note-banner" style="background:var(--accent-soft);border:1px solid #BFDBFE;'

@@ -8,7 +8,7 @@ biological studies).
 
 Outputs:
   - release_alltime_2017_2026/DESeq2_MetaAnalysis_Compendium.html (portable)
-  - --whetstone-out /.../whetstone-site/public/deseq2/index.html (Whetstone hub)
+  - --whetstone-out /.../whetstone-site/public/deseq2/compendium.html (Whetstone Compendium)
 """
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ from pathlib import Path
 REL = Path(__file__).resolve().parent.parent
 DATA = REL / "data"
 OUT_PORTABLE = REL / "DESeq2_MetaAnalysis_Compendium.html"
+OUT_SITE = Path("/home/ben/Projects/whetstone-site/public/deseq2/compendium.html")
 
 
 def norm_id(pmcid: str) -> str:
@@ -1349,12 +1350,18 @@ footer a:hover { color: var(--accent); }
 
 def build_html(replayed, screened, summary, mosaic, is_whetstone: bool) -> str:
     paper_base = "papers/" if is_whetstone else "https://whetstone.com.au/deseq2/papers/"
-    paper_html_href = "paper.html" if is_whetstone else "https://whetstone.com.au/deseq2/paper.html"
+    paper_html_href = "meta-analysis.html" if is_whetstone else "https://whetstone.com.au/deseq2/meta-analysis"
+    part1_href = "./" if is_whetstone else "https://whetstone.com.au/deseq2/"
+    part1_attrs = "" if is_whetstone else ' target="_blank" rel="noopener"'
     pdf_href = "DESeq2_AllTime_MetaAnalysis.pdf"
     head_extra = ""
     brand_href = "/" if is_whetstone else "#top"
     if is_whetstone:
         head_extra = (
+            '<link rel="canonical" href="https://whetstone.com.au/deseq2/compendium">\n'
+            '<meta property="og:url" content="https://whetstone.com.au/deseq2/compendium">\n'
+            '<meta property="og:type" content="website">\n'
+            '<meta property="og:title" content="DESeq2 lfcShrink() All-Time Meta-Analysis &amp; Compendium | Whetstone">\n'
             '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
             '<style>\n'
             '  @font-face { font-family: "Inter"; src: url("/fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }\n'
@@ -2055,10 +2062,10 @@ if (any(sig)) {
       <a href="#rerun">Rerun Check</a>
       <a href="#evidence">Evidence</a>
       <a href="#claims">Claims</a>
-      <a href="{paper_html_href}">Paper 2</a>
+      <a href="{paper_html_href}">Full Article</a>
       <a href="{pdf_href}">PDF</a>
       <a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a>
-      <a href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener">Part 1 &nearr;</a>
+      <a href="{part1_href}"{part1_attrs}>Part 1</a>
     </nav>
   </header>
 </div>
@@ -2069,9 +2076,9 @@ if (any(sig)) {
   <div class="hero-meta-bar">
     <span><strong>Open Replays:</strong> <a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a></span>
     <span class="hero-meta-sep">|</span>
-    <span><strong>Part 1 Archive:</strong> <a href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener">10.5281/zenodo.24589134 &nearr;</a></span>
+    <span><strong>Part 1:</strong> <a href="{part1_href}"{part1_attrs}>Interactive Report</a> &middot; <a href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener">10.5281/zenodo.24589134 &nearr;</a></span>
     <span class="hero-meta-sep">|</span>
-    <span><strong>Paper 2:</strong> <a href="{paper_html_href}">Full HTML</a> &middot; <a href="{pdf_href}">PDF</a></span>
+    <span><strong>Paper 2:</strong> <a href="{paper_html_href}">Full Article (HTML)</a> &middot; <a href="{pdf_href}">PDF</a></span>
     <span class="hero-meta-sep">|</span>
     <span><strong>Verification:</strong> All 190 replay bundles SHA-256 locked</span>
   </div>
@@ -2097,7 +2104,7 @@ if (any(sig)) {
   <div class="hero-actions">
     <input type="search" id="hero-search" class="hero-search" placeholder="Search 2,248 papers by PMCID, DOI, title, or journal...">
     <a class="btn-primary" href="#lookup">Browse 190 Studies &darr;</a>
-    <a class="btn-ghost" href="{paper_html_href}">Read Paper 2</a>
+    <a class="btn-ghost" href="{paper_html_href}">Read Full Article</a>
     <a class="btn-ghost" href="{pdf_href}">PDF</a>
     <a class="btn-ghost" href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub &nearr;</a>
   </div>
@@ -2831,8 +2838,9 @@ python3 reviewer_replays/fetch_and_run.py --pmcid PMC10676314 --run --standardiz
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
       <a class="btn-primary" href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a>
-      <a class="btn-ghost" href="{paper_html_href}">Read Paper 2 (HTML)</a>
+      <a class="btn-ghost" href="{paper_html_href}">Read Full Article (HTML)</a>
       <a class="btn-ghost" href="{pdf_href}">Download Paper 2 PDF</a>
+      <a class="btn-ghost" href="{part1_href}"{part1_attrs}>Part 1 Interactive Report</a>
       <a class="btn-ghost" href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener">Part 1 Archive (Zenodo) &nearr;</a>
       <a class="btn-ghost" href="https://github.com/thelovelab/DESeq2/issues/136" target="_blank" rel="noopener">Upstream Issue DESeq2#136 &nearr;</a>
     </div>
@@ -2853,17 +2861,23 @@ python3 reviewer_replays/fetch_and_run.py --pmcid PMC10676314 --run --standardiz
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build clean-slate Whetstone Compendium & offline Paper Checker")
-    ap.add_argument("--whetstone-out", type=Path, default=None, help="Output path for Whetstone /deseq2/index.html")
+    ap.add_argument(
+        "--whetstone-out",
+        type=Path,
+        default=None,
+        help="Output path for Whetstone /deseq2/compendium.html (defaults to OUT_SITE when its parent dir exists)",
+    )
     args = ap.parse_args()
 
     replayed, screened, summary, mosaic = load_all_data()
     mosaic_kb = len(json.dumps(mosaic, separators=(",", ":")).encode("utf-8")) / 1024.0
     OUT_PORTABLE.write_text(build_html(replayed, screened, summary, mosaic, is_whetstone=False), encoding="utf-8")
     print(f"Built {OUT_PORTABLE} ({OUT_PORTABLE.stat().st_size / 1024:.1f} KB, mosaic={mosaic_kb:.1f} KB, {len(screened)} screened, {len(replayed)} replayed)")
-    if args.whetstone_out:
-        args.whetstone_out.parent.mkdir(parents=True, exist_ok=True)
-        args.whetstone_out.write_text(build_html(replayed, screened, summary, mosaic, is_whetstone=True), encoding="utf-8")
-        print(f"Built Whetstone hub {args.whetstone_out} ({args.whetstone_out.stat().st_size / 1024:.1f} KB)")
+    whetstone_out = args.whetstone_out if args.whetstone_out is not None else (OUT_SITE if OUT_SITE.parent.exists() else None)
+    if whetstone_out:
+        whetstone_out.parent.mkdir(parents=True, exist_ok=True)
+        whetstone_out.write_text(build_html(replayed, screened, summary, mosaic, is_whetstone=True), encoding="utf-8")
+        print(f"Built Whetstone Compendium {whetstone_out} ({whetstone_out.stat().st_size / 1024:.1f} KB)")
     print(f"Summary counts: active={summary['n_active']}, d1={summary['n_d1']}, sev={summary['n_sev']}, hidden_deg={summary['n_hd']}, fgsea={summary['n_fg']}, ora={summary['n_ora']}, zflip_d1={summary['n_zflip_act']}, nonsig_only={summary['n_nonsig_only']}, cites_d1={summary['cites_d1']}")
     return 0
 

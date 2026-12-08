@@ -9,7 +9,7 @@ authors:
     affiliation: "Independent researcher & chief AI wrangler (Whetstone, Newcastle, NSW, Australia)"
 date-released: "2026-12-08"
 license: CC-BY-4.0
-url: "https://whetstone.com.au/deseq2/"
+url: "https://whetstone.com.au/deseq2/compendium"
 keywords:
   - DESeq2
   - lfcShrink

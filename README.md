@@ -2,8 +2,9 @@
 
 **Author:** Ben Kamholtz (B Biomedical Science (Advanced Medical Research); Master of Teaching (Secondary))  
 **Affiliation:** Independent researcher & chief AI wrangler (Whetstone, Newcastle, NSW, Australia)  
-**Live Interactive Compendium:** [whetstone.com.au/deseq2](https://whetstone.com.au/deseq2/)  
-**Companion Report (Part 1):** [10.5281/zenodo.24589134](https://doi.org/10.5281/zenodo.24589134)  
+**Live Interactive Compendium:** [whetstone.com.au/deseq2/compendium](https://whetstone.com.au/deseq2/compendium)  
+**Full HTML Article:** [whetstone.com.au/deseq2/meta-analysis](https://whetstone.com.au/deseq2/meta-analysis)  
+**Companion Report (Part 1):** [10.5281/zenodo.24589134](https://doi.org/10.5281/zenodo.24589134) ([whetstone.com.au/deseq2](https://whetstone.com.au/deseq2/))  
 
 ## Quickstart (Reanalysis in 3 Lines)
 

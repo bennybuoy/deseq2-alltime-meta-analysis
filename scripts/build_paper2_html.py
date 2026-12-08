@@ -3,7 +3,7 @@
 build_paper2_html.py
 ====================
 Converts MANUSCRIPT_META_ANALYSIS.md into a PMC-style full-article HTML companion
-(/home/ben/Projects/whetstone-site/public/deseq2/paper.html) styled in Whetstone's
+(/home/ben/Projects/whetstone-site/public/deseq2/meta-analysis.html) styled in Whetstone's
 design system, and copies the 5 publication PNG figures (figures/fig{1..5}_*.png)
 into /home/ben/Projects/whetstone-site/public/deseq2/figures/.
 """
@@ -19,7 +19,9 @@ REL = Path(__file__).resolve().parent.parent
 DEFAULT_MD = REL / "MANUSCRIPT_META_ANALYSIS.md"
 DEFAULT_OUT_DIR = Path("/home/ben/Projects/whetstone-site/public/deseq2")
 
-SITE_DESEQ2_URL = "https://whetstone.com.au/deseq2/"
+SITE_DESEQ2_URL = "https://whetstone.com.au/deseq2/compendium"
+SITE_META_URL = "https://whetstone.com.au/deseq2/meta-analysis"
+PART1_SITE_URL = "https://whetstone.com.au/deseq2/"
 PART1_DOI_URL = "https://doi.org/10.5281/zenodo.24589134"
 GITHUB_REPO_URL = "https://github.com/bennybuoy/deseq2-alltime-meta-analysis"
 PDF_FILENAME = "DESeq2_AllTime_MetaAnalysis.pdf"
@@ -656,7 +658,7 @@ def render_article_header(title: str, meta_pairs: list[tuple[str, str]]) -> str:
   <div class="art-meta-strip">
     <div class="meta-item">
       <span class="meta-lbl">Interactive Compendium</span>
-      <a href="index.html">whetstone.com.au/deseq2</a>
+      <a href="compendium.html">whetstone.com.au/deseq2/compendium</a>
     </div>
     <div class="meta-item">
       <span class="meta-lbl">Code &amp; Replay Repo</span>
@@ -664,7 +666,7 @@ def render_article_header(title: str, meta_pairs: list[tuple[str, str]]) -> str:
     </div>
     <div class="meta-item">
       <span class="meta-lbl">Companion Report (Part 1)</span>
-      <a href="{PART1_DOI_URL}" target="_blank" rel="noopener">10.5281/zenodo.24589134 &nearr;</a>
+      <span><a href="./">Part 1 Report</a> &middot; <a href="{PART1_DOI_URL}" target="_blank" rel="noopener">10.5281/zenodo.24589134 &nearr;</a></span>
     </div>
     <div class="meta-item">
       <span class="meta-lbl">Printable Preprint</span>
@@ -1892,6 +1894,10 @@ def build_html_document(
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(page_title)}</title>
 <meta name="description" content="{html.escape(meta_desc)}">
+<link rel="canonical" href="{SITE_META_URL}">
+<meta property="og:url" content="{SITE_META_URL}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{html.escape(page_title)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>{CSS}</style>
 </head>
@@ -1901,10 +1907,11 @@ def build_html_document(
   <header class="mast">
     <a class="brand" href="/">Whetstone<span class="brand-dot">.</span><span class="brand-sub">DESeq2 Meta-Analysis</span></a>
     <nav class="nav-links" aria-label="Primary navigation">
-      <a href="index.html">Compendium</a>
-      <a href="paper.html" class="active" aria-current="page">Paper 2 (HTML)</a>
+      <a href="compendium.html">Compendium</a>
+      <a href="meta-analysis.html" class="active" aria-current="page">Meta-Analysis</a>
       <a href="{PDF_FILENAME}">Download PDF</a>
       <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener">GitHub &nearr;</a>
+      <a href="./">Part 1</a>
       <a href="{PART1_DOI_URL}" target="_blank" rel="noopener">Part 1 DOI &nearr;</a>
     </nav>
   </header>
@@ -1920,7 +1927,7 @@ def build_html_document(
     </nav>
     <div class="toc-actions">
       <a class="btn-side-primary" href="{PDF_FILENAME}">Download PDF &darr;</a>
-      <a class="btn-side-ghost" href="index.html#lookup">Browse 190 Studies</a>
+      <a class="btn-side-ghost" href="compendium.html#lookup">Browse 190 Studies</a>
       <a class="toc-top-link" href="#top">&uarr; Back to top</a>
     </div>
   </aside>
@@ -1936,7 +1943,7 @@ def build_html_document(
         </ul>
         <div class="mobile-toc-actions">
           <a class="btn-side-primary" href="{PDF_FILENAME}">Download PDF &darr;</a>
-          <a class="btn-side-ghost" href="index.html#lookup">Browse 190 Studies</a>
+          <a class="btn-side-ghost" href="compendium.html#lookup">Browse 190 Studies</a>
         </div>
       </div>
     </details>
@@ -1947,7 +1954,7 @@ def build_html_document(
 
     <footer class="art-footer">
       <span>Ben Kamholtz &middot; Independent researcher &amp; chief AI wrangler (Whetstone, Newcastle, NSW, Australia) &middot; B Biomedical Science (Advanced Medical Research); Master of Teaching (Secondary)</span>
-      <span><a href="index.html">Interactive Compendium</a> &middot; <a href="{PDF_FILENAME}">Paper 2 PDF</a> &middot; <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener">GitHub &nearr;</a> &middot; <a href="{PART1_DOI_URL}" target="_blank" rel="noopener">Part 1 DOI &nearr;</a></span>
+      <span><a href="compendium.html">Interactive Compendium</a> &middot; <a href="{PDF_FILENAME}">Paper 2 PDF</a> &middot; <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener">GitHub &nearr;</a> &middot; <a href="./">Part 1</a> &middot; <a href="{PART1_DOI_URL}" target="_blank" rel="noopener">Part 1 DOI &nearr;</a></span>
     </footer>
   </main>
 </div>
@@ -1992,7 +1999,7 @@ def main() -> int:
 
     copied_figs = copy_publication_figures(args.md.resolve().parent / "figures", out_dir / "figures")
     doc, stats = build_html_document(args.md.resolve(), out_dir)
-    out_html = out_dir / "paper.html"
+    out_html = out_dir / "meta-analysis.html"
     out_html.write_text(doc, encoding="utf-8")
 
     print(f"Copied {len(copied_figs)} publication figures into {out_dir / 'figures'}:")
