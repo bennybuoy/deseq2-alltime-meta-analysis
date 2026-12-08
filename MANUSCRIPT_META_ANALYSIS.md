@@ -6,13 +6,13 @@
 **Date:** December 2026  
 **Interactive Compendium:** [whetstone.com.au/deseq2](https://whetstone.com.au/deseq2/)  
 **Code & Replay Repository:** [github.com/bennybuoy/deseq2-alltime-meta-analysis](https://github.com/bennybuoy/deseq2-alltime-meta-analysis)  
-**Companion Discovery Report (Part 1):** [10.5281/zenodo.24589134](https://doi.org/10.5281/zenodo.24589134)  
+**Companion Report (Part 1):** [10.5281/zenodo.24589134](https://doi.org/10.5281/zenodo.24589134)  
 
 ---
 
 ## Abstract
 
-In Part 1 (`10.5281/zenodo.24589134`), we uncovered a count-matrix mismatch in `DESeq2::lfcShrink()` across 16 TCGA cancer cohorts and 12 published studies, focusing on zero-crossing sign reversals because direction flips are easy to spot. To measure how far this flaw reaches across published biology, we screened a full decade of PubMed Central (2,248 papers, 2017 to 2026) and live-replayed all 190 reconstructable open-data biological cohorts (175 exposed active studies plus 15 unaffected workflow controls; 4.13 million features across 99 venues and 6 MSigDB collections).
+In Part 1 (`10.5281/zenodo.24589134`), following the upstream issue `thelovelab/DESeq2#136`, we documented a count-matrix mismatch in `DESeq2::lfcShrink()` across 16 TCGA cancer cohorts and 12 published studies, focusing on zero-crossing sign reversals because direction flips are easy to spot. To measure how far this flaw reaches across published biology, we screened a full decade of PubMed Central (2,248 papers, 2017 to 2026) and live-replayed all 190 reconstructable open-data biological cohorts (175 exposed active studies plus 15 unaffected workflow controls; 4.13 million features across 99 venues and 6 MSigDB collections).
 
 Sign flips turned out to be only the smallest visible slice of the damage. Across the 175 exposed cohorts, **81.1% (142/175)** have significant genes shifting by at least 2-fold, yet **80.6% of those shifted genes (15,226 of 18,892) never flip sign**. Instead, default `lfcShrink()` systematically squashes genuine biology down near zero: patching recovers **7,729 hidden DEGs** previously buried below `|LFC| = 1` versus 4,839 lost (1.60:1 across 76.3% of mapped studies). Worse, **74.1% of all Cook-shifted features (159,893 of 215,861)** are non-significant (`padj >= 0.05` or `NA`) and completely invisible in DEG tables, yet feed directly into ranked enrichment. The result is en-masse pathway disruption: **88.1% of mapped studies (119/135)** alter ranked GSEA (**median 77** changed pathways per affected study; **54.8%** alter 50 or more) and **65.2% (88/135)** alter ORA (**median 28.5**), totalling **21,685 perturbed pathway calls** (**median 114** per affected study, with 1.69:1 GSEA pathway suppression).
 
