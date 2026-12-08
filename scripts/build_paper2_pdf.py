@@ -85,15 +85,21 @@ def md_to_html(md_text: str) -> str:
             close_lists()
             alt, src = m_img.group(1), m_img.group(2)
             uri = embed_img(src)
-            # Check if next non-empty line is bold caption **Figure ...**
+            fig_cls = ' class="case-fig"' if "figures/cases/" in src else ""
+            # Check if next non-empty line is bold caption **Figure ...** or **Case Figure ...**
             cap_html = ""
             j = i + 1
             while j < n and not lines[j].strip():
                 j += 1
-            if j < n and lines[j].strip().startswith("**Figure "):
+            if j < n and (
+                lines[j].strip().startswith("**Figure ")
+                or lines[j].strip().startswith("**Case Figure ")
+            ):
+                if lines[j].strip().startswith("**Case Figure "):
+                    fig_cls = ' class="case-fig"'
                 cap_html = f"<figcaption>{inline_md(lines[j].strip())}</figcaption>"
                 i = j
-            out.append(f'<figure><img src="{uri}" alt="{html.escape(alt)}">{cap_html}</figure>')
+            out.append(f'<figure{fig_cls}><img src="{uri}" alt="{html.escape(alt)}">{cap_html}</figure>')
             i += 1
             continue
 
@@ -114,8 +120,13 @@ def md_to_html(md_text: str) -> str:
             out.append(f"<h3>{inline_md(s[4:])}</h3>")
             i += 1
             continue
+        if s.startswith("#### "):
+            close_lists()
+            out.append(f"<h4>{inline_md(s[5:])}</h4>")
+            i += 1
+            continue
 
-        # Markdown table (bind preceding caption + table into one unbreakable block!)
+        # Markdown table (bind preceding caption + table; allow clean multi-page flow for long tables)
         if s.startswith("|") and i + 1 < n and lines[i + 1].strip().startswith("|---"):
             close_lists()
             cap_elem = ""
@@ -127,19 +138,37 @@ def md_to_html(md_text: str) -> str:
             cls_map = []
             for a in aligns:
                 cls_map.append("num" if a.endswith(":") and not a.startswith(":") else "")
-            tbl_html = ["<div class=\"tbl-block\">", cap_elem, "<table><thead><tr>" + "".join(
-                f'<th class="{cls_map[k] if k < len(cls_map) else ""}">{inline_md(c)}</th>'
-                for k, c in enumerate(hdr)
-            ) + "</tr></thead><tbody>"]
+            body_rows = []
             i += 2
             while i < n and lines[i].strip().startswith("|"):
                 row = split_row(lines[i])
-                tbl_html.append("<tr>" + "".join(
+                body_rows.append("<tr>" + "".join(
                     f'<td class="{cls_map[k] if k < len(cls_map) else ""}">{inline_md(c)}</td>'
                     for k, c in enumerate(row)
                 ) + "</tr>")
                 i += 1
-            tbl_html.append("</tbody></table></div>")
+            note_html = ""
+            j = i
+            while j < n and not lines[j].strip():
+                j += 1
+            if j < n and re.match(r"^\*Table\s+\d+\s+footnote:", lines[j].strip()):
+                note_html = f'<p class="tbl-note">{inline_md(lines[j].strip())}</p>'
+                i = j + 1
+            wrap_cls = "tbl-block tbl-block-long" if len(body_rows) > 14 else "tbl-block"
+            tbl_html = [
+                f'<div class="{wrap_cls}">',
+                cap_elem,
+                "<table><thead><tr>"
+                + "".join(
+                    f'<th class="{cls_map[k] if k < len(cls_map) else ""}">{inline_md(c)}</th>'
+                    for k, c in enumerate(hdr)
+                )
+                + "</tr></thead><tbody>",
+                *body_rows,
+                "</tbody></table>",
+                note_html,
+                "</div>",
+            ]
             out.append("".join(tbl_html))
             continue
 
@@ -261,6 +290,17 @@ h3 {
   color: #1E293B;
   margin: 15px 0 6px;
   break-after: avoid;
+  page-break-after: avoid;
+}
+h4 {
+  font-family: "DejaVu Sans", system-ui, sans-serif;
+  font-size: 10.6pt;
+  color: #0F172A;
+  margin: 18px 0 7px;
+  padding-top: 8px;
+  border-top: 0.8px solid #CBD5E1;
+  break-after: avoid;
+  page-break-after: avoid;
 }
 p { margin: 0 0 10px; text-align: left; }
 p.meta-block {
@@ -278,6 +318,19 @@ p.meta-block {
   break-inside: avoid;
   page-break-inside: avoid;
   margin: 12px 0 14px;
+}
+.tbl-block.tbl-block-long {
+  break-inside: auto;
+  page-break-inside: auto;
+}
+.tbl-block-long thead { display: table-header-group; }
+.tbl-block-long tr { break-inside: avoid; page-break-inside: avoid; }
+p.tbl-note {
+  font-family: "DejaVu Sans", system-ui, sans-serif;
+  font-size: 8.2pt;
+  line-height: 1.42;
+  color: #475569;
+  margin: 6px 0 0;
 }
 p.tbl-cap {
   font-family: "DejaVu Sans", system-ui, sans-serif;
@@ -340,7 +393,7 @@ blockquote p {
   text-align: left;
 }
 h1 code { font-size: 0.92em; background: none; padding: 0; }
-h2 code, h3 code { font-size: 0.92em; }
+h2 code, h3 code, h4 code { font-size: 0.92em; }
 a { color: #1D4ED8; text-decoration: none; }
 hr { border: none; border-top: 1px solid #CBD5E1; margin: 14px 0; }
 table {
@@ -376,6 +429,13 @@ figure {
   border: 0.7px solid #E2E8F0;
   background: #FFFFFF;
   break-inside: avoid;
+  page-break-inside: avoid;
+}
+figure.case-fig {
+  margin: 10px 0 16px;
+  padding: 7px;
+  background: #FAFBFD;
+  border: 0.7px solid #CBD5E1;
 }
 figure img { width: 100%; height: auto; display: block; }
 figcaption {

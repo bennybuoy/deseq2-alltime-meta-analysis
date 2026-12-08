@@ -3,8 +3,8 @@
 build_paper2_figures.py
 =======================
 Publication-grade figures (5 multi-panel figures, 300 DPI) for Paper 2:
-  Fig 1: Zero-skip PMC screening pipeline funnel (n = 2,248) + Which sciences
-         are safe vs. exposed + Why sign flips missed 4 in 5 large shifts.
+  Fig 1: Zero-skip PMC screening pipeline funnel (n = 2,248) + Which study
+         designs are safe vs. exposed + Why sign flips missed 4 in 5 large shifts.
   Fig 2: (A) Hidden DEGs gained vs. lost after patching (n = 135 mapped H/M
          cohorts, pure sub-threshold directional split) and (B) Share of 135
          mapped Human & Mouse studies with >=1 altered pathway (GSEA vs ORA).
@@ -264,11 +264,11 @@ def build_fig1(master, live, mag, sft):
     ax1.text(5.0, 0.49, "padj < 0.05 and |dLFC| >= 1 (Original vs. Patched)",
              ha="center", va="center", fontsize=7.6, color="#7F1D1D", zorder=4)
 
-    # --- Panel B: Which Sciences Are Safe vs. Exposed ---
+    # --- Panel B: Which Study Designs Are Safe vs. Exposed ---
     style_axes(ax2, grid_axis="x")
     add_panel_title(
-        ax2, "B", "Which Sciences Are Safe vs. Exposed",
-        f"Immune designs (n = {n_immune:,}) vs. exposed active cohorts (n = {n_act})",
+        ax2, "B", "Which Study Designs Are Safe vs. Exposed",
+        f"Immune workflows (n = {n_immune:,}) vs. exposed n >= 7 cohorts (n = {n_act})",
         pad=10,
     )
 

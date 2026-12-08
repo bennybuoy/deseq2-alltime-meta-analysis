@@ -2031,6 +2031,7 @@ def render_paper_html(payload: dict[str, Any], nav_mode: str = "wiki") -> str:
         nav_html = (
             f'<a href="{esc(href_checker)}" data-smart-return="1">&larr; Compendium</a>'
             f'<a href="../#rerun">Rerun Check</a>'
+            f'<a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a>'
             f'<a href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener">Zenodo &nearr;</a>'
         )
     else:
@@ -2043,6 +2044,7 @@ def render_paper_html(payload: dict[str, Any], nav_mode: str = "wiki") -> str:
         nav_html = (
             f'<a href="{esc(href_checker)}" data-smart-return="1">&larr; Compendium</a>'
             f'<a href="../../HAS_THIS_PAPER_BEEN_AFFECTED.html#rerun">Rerun Check</a>'
+            f'<a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a>'
         )
 
     is_nearmiss = (st == "REPLAYED_NEARMISS")
@@ -2436,12 +2438,15 @@ def render_paper_html(payload: dict[str, Any], nav_mode: str = "wiki") -> str:
     if payload.get("public_accessions"):
         pub_links.append("Data: " + ", ".join(f"<code>{esc(a)}</code>" for a in payload["public_accessions"][:6]))
     if nav_mode == "whetstone":
+        pub_links.append('<a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a>')
         pub_links.append(f'<a href="{esc(href_repro)}" target="_blank" rel="noopener">Companion Part 1 Archive (Zenodo)</a>')
     elif has_portable:
         pub_links.append(f'<a href="{esc(href_repro)}">Portable R Replay Script</a>')
+        pub_links.append('<a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a>')
     elif gd.get("has_gene_table"):
         tbl_lbl = "Full Corrected Gene Table (.tsv.gz)" if is_gene_rnaseq else "Full Corrected Feature Table (.tsv.gz)"
         pub_links.append(f'<a href="{esc(href_repro)}">{tbl_lbl}</a>')
+        pub_links.append('<a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a>')
 
     banner_html = ""
     if is_nearmiss:
@@ -2547,9 +2552,10 @@ def render_paper_html(payload: dict[str, Any], nav_mode: str = "wiki") -> str:
     if has_portable and payload.get("has_auto_download_urls", True):
         repro_block = f"""
   <h2>Reproduce This Paper Locally</h2>
-  <p style="font-size:.88rem;color:var(--soft);margin:6px 0">Download and unpack the companion Paper 2 Zenodo archive (or enter your local copy of the release directory) to fetch live public inputs and regenerate the exact standardized {esc(repro_tbl_desc)} (<code>deseq2_gene_table.tsv.gz</code>). The precomputed table is also bundled directly inside the archive at <code>corrected_tables/{esc(bid)}_deseq2_corrected.tsv.gz</code>.</p>
-  <div class="repro-box"># 1. Download &amp; unpack the companion Paper 2 Zenodo archive, then enter it:
-cd release_alltime_2017_2026
+  <p style="font-size:.88rem;color:var(--soft);margin:6px 0">Clone the open <a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub replay repository</a> (locked with <code>SHA256SUMS.txt</code>) to fetch live public inputs and regenerate the exact standardized {esc(repro_tbl_desc)} (<code>deseq2_gene_table.tsv.gz</code>). The precomputed table is also bundled directly at <code>corrected_tables/{esc(bid)}_deseq2_corrected.tsv.gz</code>.</p>
+  <div class="repro-box"># 1. Clone the open replay repository &amp; enter it:
+git clone https://github.com/bennybuoy/deseq2-alltime-meta-analysis.git
+cd deseq2-alltime-meta-analysis
 
 # 2a. Auto-fetch live public inputs &amp; run the standardized replay:
 python3 reviewer_replays/fetch_and_run.py --pmcid {esc(pm)} --run --standardized
@@ -2559,16 +2565,17 @@ Rscript reviewer_replays/replays/{esc(pm)}/replay_{esc(pm)}.R{precomp_line}</div
     elif has_portable:
         repro_block = f"""
   <h2>Reproduce This Paper Locally</h2>
-  <p style="font-size:.88rem;color:var(--soft);margin:6px 0">Download and unpack the companion Paper 2 Zenodo archive (which bundles both the portable R script <code>reviewer_replays/replays/{esc(pm)}/replay_{esc(pm)}.R</code> and the precomputed full corrected table <code>corrected_tables/{esc(bid)}_deseq2_corrected.tsv.gz</code>). Because the authors&rsquo; processed count matrix requires manual download from the paper&rsquo;s supplement or repository, place the count file in <code>./data/{esc(pm)}/</code> before running the replay:</p>
-  <div class="repro-box"># 1. Download &amp; unpack the companion Paper 2 Zenodo archive, then enter it:
-cd release_alltime_2017_2026
+  <p style="font-size:.88rem;color:var(--soft);margin:6px 0">Clone the open <a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub replay repository</a> (which bundles both the portable R script <code>reviewer_replays/replays/{esc(pm)}/replay_{esc(pm)}.R</code> and the precomputed full corrected table <code>corrected_tables/{esc(bid)}_deseq2_corrected.tsv.gz</code> with locked SHA-256 checksums). Because the authors&rsquo; processed count matrix requires manual download from the paper&rsquo;s supplement or repository, place the count file in <code>./data/{esc(pm)}/</code> before running the replay:</p>
+  <div class="repro-box"># 1. Clone the open replay repository &amp; enter it:
+git clone https://github.com/bennybuoy/deseq2-alltime-meta-analysis.git
+cd deseq2-alltime-meta-analysis
 
 # 2. Place the authors' downloaded count matrix in ./data/{esc(pm)}/, then run:
 Rscript reviewer_replays/replays/{esc(pm)}/replay_{esc(pm)}.R{precomp_line}</div>"""
     else:
         repro_block = f"""
-  <h2>Reproduce &amp; Inspect Locally (Data Archive)</h2>
-  <p style="font-size:.88rem;color:var(--soft);margin:6px 0">This flagship cohort was audited in the companion Part 1 release (<a href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24589134</a>). Unpack the companion Zenodo archive to inspect its full precomputed {table_scope_noun} corrected DESeq2 output table at <code>corrected_tables/{esc(bid)}_deseq2_corrected.tsv.gz</code>.</p>"""
+  <h2>Reproduce &amp; Inspect Locally (Open Repository &amp; Archive)</h2>
+  <p style="font-size:.88rem;color:var(--soft);margin:6px 0">Clone the open <a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub replay repository</a> (<code>git clone https://github.com/bennybuoy/deseq2-alltime-meta-analysis.git</code>) or unpack the companion Part 1 Zenodo release (<a href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24589134</a>) to inspect the full precomputed {table_scope_noun} corrected DESeq2 output table at <code>corrected_tables/{esc(bid)}_deseq2_corrected.tsv.gz</code>.</p>"""
 
     kpi_gained_cls = "k-teal" if ((hid_deg_raw or 0) > 0 and not is_nearmiss) else ""
     kpi_lost_cls = "k-amber" if ((orig_deg_raw or 0) > 0 and not is_nearmiss) else ""
@@ -2710,8 +2717,8 @@ Rscript reviewer_replays/replays/{esc(pm)}/replay_{esc(pm)}.R{precomp_line}</div
   </div>
 
   <footer>
-    <span>Whetstone &middot; DESeq2 <code>lfcShrink()</code> All-Time Shift Audit &middot; Ben Kamholtz</span>
-    <span>Built deterministically from archived DESeq2 replay bundles</span>
+    <span>Whetstone &middot; DESeq2 <code>lfcShrink()</code> All-Time Shift Audit &middot; Ben Kamholtz (B Biomedical Science (Advanced Medical Research); Master of Teaching (Secondary))</span>
+    <span><a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a> &middot; Built deterministically from SHA-256 verified DESeq2 replay bundles</span>
   </footer>
 </div>
 <div id="pw-doc-tip" class="pw-popover" role="tooltip" aria-hidden="true"></div>

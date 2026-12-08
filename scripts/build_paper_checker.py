@@ -660,12 +660,23 @@ body {
   font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
 }
-.nav-links { display: flex; align-items: center; gap: 11px; flex-wrap: nowrap; min-width: 0; overflow-x: auto; max-width: 100%; }
+.nav-links { display: flex; align-items: center; gap: 9px; flex-wrap: nowrap; min-width: 0; overflow-x: auto; max-width: 100%; }
 .nav-links a {
-  font-size: 0.79rem; font-weight: 500; color: var(--soft);
+  font-size: 0.76rem; font-weight: 500; color: var(--soft);
   text-decoration: none; white-space: nowrap; transition: color 120ms;
 }
 .nav-links a:hover { color: var(--accent); }
+.hero-meta-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 11px;
+  margin: -6px 0 18px; padding: 8px 13px;
+  background: var(--tint); border: 1px solid var(--hair); border-left: 3px solid var(--accent);
+  font-family: var(--mono); font-size: 0.72rem; color: var(--soft);
+}
+.hero-meta-bar a {
+  color: var(--accent); font-weight: 600; text-decoration: none;
+}
+.hero-meta-bar a:hover { text-decoration: underline; }
+.hero-meta-sep { color: var(--hair); }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 34px 24px 64px; }
 .kicker {
   display: inline-flex; align-items: center; gap: 8px;
@@ -839,18 +850,38 @@ section.sec h2 small {
 table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
 th {
   background: var(--tint); border-bottom: 1.5px solid var(--ink);
-  padding: 9px 10px; text-align: left; font-family: var(--mono);
-  font-size: 0.71rem; font-weight: 600; text-transform: uppercase;
-  letter-spacing: 0.04em; color: var(--soft); white-space: nowrap;
+  padding: 8px 8px; text-align: left; font-family: var(--mono);
+  font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.03em; color: var(--soft); white-space: nowrap;
 }
-td { padding: 9px 10px; border-bottom: 1px solid #EEF0F3; vertical-align: top; }
+td { padding: 8px 8px; border-bottom: 1px solid #EEF0F3; vertical-align: top; }
 tr:hover td { background: #FAFBFD; }
 th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.comp-tbl { table-layout: fixed; width: 100%; }
+table.comp-tbl th { white-space: normal; line-height: 1.25; vertical-align: bottom; }
+table.comp-tbl th.num, table.comp-tbl td.num { padding-left: 6px; padding-right: 6px; }
+table.comp-tbl col.c-paper { width: auto; }
+table.comp-tbl col.c-year { width: 52px; }
+table.comp-tbl col.c-cite { width: 62px; }
+table.comp-tbl col.c-d1 { width: 92px; }
+table.comp-tbl col.c-gain { width: 92px; }
+table.comp-tbl col.c-fg { width: 70px; }
+table.comp-tbl col.c-ora { width: 68px; }
+table.comp-tbl col.c-act { width: 94px; }
+table.comp-tbl col.cs-paper { width: auto; }
+table.comp-tbl col.cs-journal { width: 185px; }
+table.comp-tbl col.cs-year { width: 56px; }
+table.comp-tbl col.cs-status { width: 220px; }
+table.comp-tbl col.cs-act { width: 94px; }
+table.comp-tbl td { overflow-wrap: break-word; }
 .paper-title { font-weight: 600; color: var(--ink); line-height: 1.35; }
-.paper-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; font-family: var(--mono); }
+.paper-meta {
+  font-size: 0.75rem; color: var(--muted); margin-top: 3px; font-family: var(--mono);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; line-height: 1.35;
+}
 .tag {
   display: inline-block; padding: 2px 6px; font-family: var(--mono);
-  font-size: 0.69rem; font-weight: 500; border-radius: 2px; border: 1px solid var(--hair);
+  font-size: 0.68rem; font-weight: 500; border-radius: 2px; border: 1px solid var(--hair);
   white-space: nowrap;
 }
 .t-sev { background: var(--red-bg); color: var(--red); border-color: #FECACA; }
@@ -859,15 +890,40 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .t-ns  { background: var(--teal-bg); color: var(--teal); border-color: #99F6E4; }
 .t-ok  { background: var(--green-bg); color: var(--green); border-color: #BBF7D0; }
 .t-blk { background: var(--tint); color: var(--soft); }
-.t-ft  { background: #F1F5F9; color: #334155; border-color: #CBD5E1; font-weight: 600; margin-left: 4px; }
-.pct-sub { font-size: 0.69rem; color: var(--muted); font-family: var(--mono); margin-top: 1px; }
-.lost-sub { font-size: 0.69rem; color: var(--amber); font-family: var(--mono); margin-top: 1px; }
+.t-ft  { background: #F1F5F9; color: #334155; border-color: #CBD5E1; font-weight: 600; }
+.pct-sub { font-size: 0.68rem; color: var(--muted); font-family: var(--mono); margin-top: 1px; cursor: help; }
+.lost-sub { font-size: 0.68rem; color: var(--amber); font-family: var(--mono); margin-top: 1px; }
 .inspect-link {
-  display: inline-block; padding: 4px 9px; font-size: 0.76rem; font-weight: 600;
+  display: inline-block; padding: 4px 8px; font-size: 0.74rem; font-weight: 600;
   color: var(--accent); border: 1px solid #BFDBFE; background: var(--accent-bg);
   border-radius: 3px; text-decoration: none; white-space: nowrap;
 }
 .inspect-link:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.case-link {
+  display: inline-block; padding: 4px 8px; font-size: 0.74rem; font-weight: 600;
+  color: var(--ink); border: 1px solid #CBD5E1; background: var(--tint);
+  border-radius: 3px; text-decoration: none; white-space: nowrap;
+}
+.case-link:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.mag-callout-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 16px;
+}
+.mag-pill {
+  border: 1px solid var(--hair); border-top: 3px solid var(--accent);
+  background: var(--tint); padding: 10px 12px;
+}
+.mag-pill.mp-teal { border-top-color: var(--teal); }
+.mag-pill.mp-amber { border-top-color: var(--amber); }
+.mag-pill.mp-red { border-top-color: var(--red); }
+.mag-pill .mp-lbl {
+  font-family: var(--mono); font-size: 0.66rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted);
+}
+.mag-pill .mp-val {
+  font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em;
+  color: var(--ink); margin: 3px 0 2px; font-variant-numeric: tabular-nums;
+}
+.mag-pill .mp-sub { font-size: 0.74rem; color: var(--soft); line-height: 1.38; }
 
 .code-card {
   background: #0D0E10; color: #F1F5F9; border-radius: 4px;
@@ -1241,16 +1297,21 @@ footer a:hover { color: var(--accent); }
   background: var(--tint); padding: 1px 4px; border-radius: 2px;
 }
 .spot-foot {
-  margin-top: auto; padding-top: 8px; border-top: 1px solid #F1F5F9;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: auto; padding-top: 9px; border-top: 1px solid #F1F5F9;
+  display: flex; flex-direction: column; gap: 7px;
 }
 .spot-foot-note {
   font-family: var(--mono); font-size: 0.69rem; color: var(--muted);
 }
+.spot-links {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
 
-.claims-tbl td { font-size: 0.81rem; line-height: 1.45; }
+.claims-tbl { table-layout: fixed; width: 100%; }
+.claims-tbl th { white-space: normal; line-height: 1.25; vertical-align: bottom; }
+.claims-tbl td { font-size: 0.8rem; line-height: 1.44; overflow-wrap: break-word; }
 .claims-tbl code {
-  font-family: var(--mono); font-size: 0.84em;
+  font-family: var(--mono); font-size: 0.83em;
   background: var(--tint); padding: 1px 4px; border-radius: 2px;
 }
 .claims-pm-link {
@@ -1258,20 +1319,25 @@ footer a:hover { color: var(--accent); }
   text-decoration: none; white-space: nowrap;
 }
 .claims-pm-link:hover { text-decoration: underline; }
+.claims-actions {
+  display: flex; flex-direction: column; gap: 5px; align-items: flex-start;
+}
+.claims-actions a { font-size: 0.71rem; padding: 3px 7px; }
 
 @media (max-width: 1099px) {
   .mosaic-grid.g8 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .mosaic-grid.g6 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .spotlight-grid { grid-template-columns: repeat(2, 1fr); }
-  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid, .mag-callout-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
   .mast { flex-wrap: wrap; padding: 11px 16px; gap: 8px; }
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  .grid-2, .grid-3, .sim-grid, .story-grid, .claim-strip, .spotlight-grid, .why-grid { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .sim-grid, .story-grid, .claim-strip, .spotlight-grid, .why-grid, .mag-callout-grid { grid-template-columns: 1fr; }
   .mosaic-grid.g8, .mosaic-grid.g6, .mosaic-grid.g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-actions { flex-wrap: wrap; }
   .brand-sub { display: none; }
+  table.comp-tbl, table.claims-tbl { min-width: 780px; }
 }
 @media (max-width: 560px) {
   .kpi-grid { grid-template-columns: 1fr; }
@@ -1397,6 +1463,7 @@ if (any(sig)) {
   const rPills = document.getElementById('replayed-pills');
   const sPills = document.getElementById('screened-pills');
   const rControlsExtra = document.getElementById('replayed-extra');
+  const colgroup = document.getElementById('comp-colgroup');
   const thead = document.getElementById('comp-thead');
   const tbody = document.getElementById('comp-tbody');
   const statusEl = document.getElementById('comp-status');
@@ -1461,7 +1528,10 @@ if (any(sig)) {
         return (b.d1 - a.d1);
       });
 
-      thead.innerHTML = '<tr><th>Paper &amp; Venue</th><th class="num">Year</th><th class="num">Citations</th><th class="num" title="Significant (padj &lt; 0.05) features shifted &ge;2-fold, with % of all significant features below">Sig Shifts (&ge;2&times;)</th><th class="num" title="Standardized |LFC| &ge; 1 features (DEGs in gene-level RNA-seq) gained after patching; sub-line shows features lost after patching">Features Gained</th><th class="num">fgsea Changed</th><th class="num">ORA Changed</th><th>Evidence</th></tr>';
+      if (colgroup){
+        colgroup.innerHTML = '<col class="c-paper"><col class="c-year"><col class="c-cite"><col class="c-d1"><col class="c-gain"><col class="c-fg"><col class="c-ora"><col class="c-act">';
+      }
+      thead.innerHTML = '<tr><th>Paper &amp; Venue</th><th class="num">Year</th><th class="num">Cites</th><th class="num" title="Significant (padj &lt; 0.05) features shifted &ge;2-fold; sub-line shows % of all significant features (hover for exact denominator)">Sig Shifts<br>(&ge;2&times;)</th><th class="num" title="Standardized |LFC| &ge; 1 features (DEGs in gene-level RNA-seq) gained after patching; sub-line shows features lost after patching">Features<br>Gained</th><th class="num" title="Altered fgseaMultilevel calls across 6 MSigDB databases">fgsea<br>Chg.</th><th class="num" title="Altered Exact Fisher ORA calls across 6 MSigDB databases">ORA<br>Chg.</th><th>Evidence</th></tr>';
       const [startIdx, endIdx] = updatePager(rows.length);
       const sl = rows.slice(startIdx, endIdx);
       if (!sl.length){
@@ -1476,13 +1546,16 @@ if (any(sig)) {
                      : (r.map && (r.fg || 0) > 0 ? '<span class="tag t-ns">0 Large Sig. Shifts &middot; Sub-2x GSEA</span>'
                         : (r.nsd1 > 0 ? '<span class="tag t-blk">0 Large Sig. Shifts &middot; Non-Sig</span>' : '<span class="tag t-blk">0 Large Sig. Shifts</span>')))));
           const ftBadge = (!r.gr && r.ft) ? `<span class="tag t-ft">${esc(r.ft)}</span>` : '';
-          const cfNote = r.ctrl ? '<div style="font-size:.67rem;color:var(--muted)">if lfcShrink() were reported</div>' : '';
-          const unmapNote = (!r.ctrl && !r.map && r.hd > 0) ? '<div style="font-size:.67rem;color:var(--muted)">unmapped features</div>' : '';
+          const cfNote = r.ctrl ? '<div style="font-size:.66rem;color:var(--muted)" title="Simulated what-if value if shrunken lfcShrink() estimates had been reported; published outputs unaffected">simulated</div>' : '';
+          const unmapNote = (!r.ctrl && !r.map && r.hd > 0) ? '<div style="font-size:.66rem;color:var(--muted)" title="Unmapped feature IDs (non-human/mouse or non-gene)">unmapped</div>' : '';
+          const pctTitle = r.nsig > 0
+            ? `${fmtI(r.d1)} of ${fmtI(r.nsig)} significant features (padj < 0.05)`
+            : '0 significant features (padj < 0.05)';
           const pctStr = (r.nsig > 0 && r.pl)
-            ? `${esc(r.pl)} of ${fmtI(r.nsig)} sig.`
-            : '0 sig. tested';
-          const pctLine = `<div class="pct-sub">${pctStr}</div>`;
-          const flipLine = (!r.ctrl && r.d1 > 0 && r.fl === 0) ? '<div style="font-size:.67rem;color:var(--muted)">0 flips</div>' : '';
+            ? `${esc(r.pl)} sig`
+            : '0 sig';
+          const pctLine = `<div class="pct-sub" title="${esc(pctTitle)}">${pctStr}</div>`;
+          const flipLine = (!r.ctrl && r.d1 > 0 && r.fl === 0) ? '<div style="font-size:.66rem;color:var(--muted)">0 flips</div>' : '';
           const citeCell = r.c === null ? '-' : (r.oa ? `<a href="https://openalex.org/works?filter=cites:${esc(r.oa)}" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600;text-decoration:none" title="Browse downstream citing works on OpenAlex">${fmtI(r.c)}</a>` : fmtI(r.c));
           const lostLine = r.od > 0 ? `<div class="${r.ctrl ? 'pct-sub' : 'lost-sub'}">${fmtI(r.od)} lost</div>` : '';
           const hidCell = (r.hd > 0 ? `<strong style="color:${r.ctrl?'var(--muted)':'var(--teal)'}">${fmtI(r.hd)}</strong>` : '0') + lostLine + (cfNote || unmapNote);
@@ -1492,11 +1565,11 @@ if (any(sig)) {
           return `<tr>
             <td>
               <div class="paper-title">${esc(r.t)}</div>
-              <div class="paper-meta"><strong>${esc(r.id)}</strong> &middot; ${esc(r.j)} &middot; ${esc(r.sh)} &nbsp;${badge}${ftBadge}</div>
+              <div class="paper-meta"><span><strong>${esc(r.id)}</strong> &middot; ${esc(r.j)} &middot; ${esc(r.sh)}</span>${badge}${ftBadge}</div>
             </td>
             <td class="num">${r.y || '-'}</td>
             <td class="num">${citeCell}</td>
-            <td class="num"><strong style="color:${r.ctrl?'var(--muted)':'inherit'}">${fmtI(r.d1)}</strong>${pctLine}${cfNote || flipLine}</td>
+            <td class="num" title="${esc(pctTitle)}"><strong style="color:${r.ctrl?'var(--muted)':'inherit'}">${fmtI(r.d1)}</strong>${pctLine}${cfNote || flipLine}</td>
             <td class="num">${hidCell}</td>
             <td class="num">${fgCell}</td>
             <td class="num">${oraCell}</td>
@@ -1523,6 +1596,9 @@ if (any(sig)) {
         if (q && !(r[0].toLowerCase().includes(q) || r[1].toLowerCase().includes(q) || r[3].toLowerCase().includes(q) || (r[7] || '').toLowerCase().includes(q))) return false;
         return true;
       });
+      if (colgroup){
+        colgroup.innerHTML = '<col class="cs-paper"><col class="cs-journal"><col class="cs-year"><col class="cs-status"><col class="cs-act">';
+      }
       thead.innerHTML = '<tr><th>PMCID / Paper</th><th>Journal</th><th class="num">Year</th><th>Screening Disposition</th><th>Evidence</th></tr>';
       const [startIdx, endIdx] = updatePager(rows.length);
       const sl = rows.slice(startIdx, endIdx);
@@ -1580,15 +1656,17 @@ if (any(sig)) {
     }
   });
 
-  // Copy R snippet button
-  const copyBtn = document.getElementById('copy-r-btn');
-  if (copyBtn){
-    copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText(document.getElementById('r-code-block').textContent);
-      copyBtn.textContent = 'Copied!';
-      setTimeout(() => { copyBtn.textContent = 'Copy R code'; }, 1800);
+  // Copy code buttons
+  document.querySelectorAll('[data-copy-target]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = document.getElementById(btn.dataset.copyTarget);
+      if (!el) return;
+      navigator.clipboard.writeText(el.textContent);
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = orig; }, 1800);
     });
-  }
+  });
 
   // ---- Evidence at Scale Tabs ----
   document.querySelectorAll('[data-evtab]').forEach(b => b.addEventListener('click', () => {
@@ -1970,16 +2048,17 @@ if (any(sig)) {
   <header class="mast">
     <a class="brand" href="{brand_href}">Whetstone<span class="brand-dot">.</span><span class="brand-sub">DESeq2 Meta-Analysis</span></a>
     <nav class="nav-links">
-      <a href="#story">The Story</a>
-      <a href="#landscape">Which Sciences</a>
-      <a href="#mosaic">Volcano Wall</a>
+      <a href="#story">Story</a>
+      <a href="#landscape">Sciences</a>
+      <a href="#mosaic">Volcanoes</a>
       <a href="#lookup">Compendium</a>
       <a href="#rerun">Rerun Check</a>
       <a href="#evidence">Evidence</a>
-      <a href="#claims">Claims Audit</a>
-      <a href="{paper_html_href}">Paper 2 (HTML)</a>
+      <a href="#claims">Claims</a>
+      <a href="{paper_html_href}">Paper 2</a>
       <a href="{pdf_href}">PDF</a>
-      <a href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener">Part 1 DOI &nearr;</a>
+      <a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a>
+      <a href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener">Part 1 &nearr;</a>
     </nav>
   </header>
 </div>
@@ -1987,15 +2066,24 @@ if (any(sig)) {
 <div class="wrap">
   <div class="kicker"><span class="kicker-sq"></span>BEN KAMHOLTZ &middot; NEWCASTLE, NSW &middot; ALL-TIME SYSTEMATIC META-ANALYSIS (2,248 SCREENED &middot; 190 LIVE REPLAYS &middot; 4.13M FEATURES)</div>
   <h1>Not just sign flips: 80.6% of large significant DESeq2 <code>lfcShrink()</code> shifts never cross zero</h1>
+  <div class="hero-meta-bar">
+    <span><strong>Open Replays:</strong> <a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a></span>
+    <span class="hero-meta-sep">|</span>
+    <span><strong>Part 1 Archive:</strong> <a href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener">10.5281/zenodo.24589134 &nearr;</a></span>
+    <span class="hero-meta-sep">|</span>
+    <span><strong>Paper 2:</strong> <a href="{paper_html_href}">Full HTML</a> &middot; <a href="{pdf_href}">PDF</a></span>
+    <span class="hero-meta-sep">|</span>
+    <span><strong>Verification:</strong> All 190 replay bundles SHA-256 locked</span>
+  </div>
   <div class="hero-story">
     <p>
       In <strong>Part 1</strong> (<a href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener"><code>10.5281/zenodo.24589134</code></a>), we documented a mismatch inside <code>DESeq2</code> where <code>DESeq()</code> automatically applies Cook&rsquo;s-distance outlier replacement (<code>n &ge; 7</code>) before the vignette-recommended <code>lfcShrink()</code> step reads back unreplaced raw counts, placing outlier-replaced <em>p</em>-values beside unreplaced fold changes in the same results row. Part 1 focused on zero-crossing sign flips across 16 TCGA cancer cohorts and 12 published studies. The obvious next question was whether those 12 studies were unlucky outliers or the tip of a decade-long iceberg across clinical sequencing.
     </p>
     <p>
-      To answer that without cherry-picking, we ran one continuous pipeline across every PubMed Central paper mentioning <code>DESeq2</code> alongside <code>lfcShrink()</code> or <code>apeglm</code> from 2017 to 2026: <strong>2,248 papers screened</strong> with zero skipping. For every open-data study whose raw count matrix could be reconstructed, we downloaded the original counts and live-replayed it from scratch under Original versus Patched <code>DESeq2</code>, six pathway databases, and independent statistical packages. That yielded <strong>190 live-replayed biological studies</strong> spanning <strong>4.13 million tested features</strong> across <strong>99 journals and preprint venues</strong>, from <em>bioRxiv</em> to <em>Nature</em> and <em>Cell</em> (175 exposed active cohorts plus 15 unaffected workflow controls kept strictly separate).
+      We ran one continuous pipeline across every PubMed Central paper mentioning <code>DESeq2</code> alongside <code>lfcShrink()</code> or <code>apeglm</code> from 2017 to 2026: <strong>2,248 papers screened</strong> with zero skipping. For every open-data study whose raw count matrix could be reconstructed, we downloaded the original counts and live-replayed it from scratch under Original versus Patched <code>DESeq2</code>, six pathway databases, and independent statistical packages. That yielded <strong>190 live-replayed biological studies</strong> spanning <strong>4.13 million tested features</strong> across <strong>99 journals and preprint venues</strong>, from <em>bioRxiv</em> to <em>Nature</em> and <em>Cell</em> (175 exposed active cohorts plus 15 unaffected workflow controls kept strictly separate).
     </p>
     <p>
-      Measuring the full literature overturned our own Part 1 framing in three unexpected ways. First, Part 1 understated the damage: sign flips account for only <strong>19.4%</strong> of large significant shifts, while <strong>80.6% stay on the same side of zero</strong> and slip straight past R DESeq2&rsquo;s new sign-flip warning. Second, default <code>DESeq2</code> does not mainly inflate false positives; it quietly squashes real biology down near zero, hiding <strong>7,729</strong> significant genes below the standard 2-fold cutoff versus <strong>4,839</strong> that drop below after patching. Third, downstream pathways break even when zero significant genes shift, because an average of <strong>5.6% of all tested features</strong> move across the ranked list, changing ranked GSEA in <strong>88%</strong> of mapped studies and DEG-only ORA in <strong>65%</strong>.
+      Measuring the full literature overturned our own Part 1 framing in three unexpected ways. First, Part 1 understated the damage: sign flips account for only <strong>19.4%</strong> of large significant shifts, while <strong>80.6% stay on the same side of zero</strong> and slip straight past R DESeq2&rsquo;s new sign-flip warning. Second, default <code>DESeq2</code> does not mainly inflate false positives; it quietly squashes real biology down near zero, hiding <strong>7,729</strong> significant genes below the standard 2-fold cutoff versus <strong>4,839</strong> that drop below after patching. Third, downstream pathway damage is large in magnitude and driven heavily by non-significant genes: <strong>159,893 (74.1%)</strong> of all 215,861 moved features are non-significant (<code>padj &ge; 0.05</code> or NA), including <strong>23,605</strong> &ge;2-fold shifts (55.5% of all &ge;2-fold moves) and <strong>18,913</strong> sign flips that contaminate ranked GSEA invisibly. Across six pathway databases, ranked GSEA changes in <strong>88.1% (119/135)</strong> of mapped studies (<strong>median 77</strong> altered pathways per affected study, mean 130.7; <strong>54.8%</strong> alter &ge;50) and DEG-only ORA changes in <strong>65.2% (88/135; median 28.5)</strong>, totalling <strong>21,685</strong> altered pathway calls (<strong>median 114</strong> combined per affected study; <strong>60.7%</strong> alter &ge;50).
     </p>
     <p>
       Reading author Methods also turned up a striking twist: back in 2023, the bioinformatician behind <a href="{paper_base}PMC10560290.html"><code>PMC10560290</code></a> (<em>Nature Communications</em>) had already spotted this exact wiring flaw and locally patched <code>lfcShrink()</code> to keep their cohort safe. Today, Python&rsquo;s <code>PyDESeq2</code> (<a href="https://github.com/scverse/PyDESeq2/pull/565" target="_blank" rel="noopener"><code>scverse/PyDESeq2#565</code></a>, merged 4 December 2026) has fixed this as the default behaviour on <code>main</code>, whereas R <code>DESeq2</code> (<code>1.54.1</code> / <code>1.55.3</code>) remains broken by default. Search any of the 2,248 screened papers below, or inspect the 190 live replays directly.
@@ -2007,13 +2095,14 @@ if (any(sig)) {
     <a class="btn-primary" href="#lookup">Browse 190 Studies &darr;</a>
     <a class="btn-ghost" href="{paper_html_href}">Read Paper 2</a>
     <a class="btn-ghost" href="{pdf_href}">PDF</a>
+    <a class="btn-ghost" href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub &nearr;</a>
   </div>
 
   <div class="kpi-grid">
     <div class="kpi k-red">
       <div class="lbl">Exposed Studies With Large Shifts</div>
       <div class="val">81.1%</div>
-      <div class="sub">142 of 175 exposed studies had at least one significant feature shift &ge;2-fold (44% had 10 or more; 80.6% never flipped sign).</div>
+      <div class="sub">142 of 175 exposed studies had &ge;1 significant &ge;2-fold shift (44% of studies had &ge;10), and 80.6% of those shifted genes never flipped sign.</div>
     </div>
     <div class="kpi k-teal">
       <div class="lbl">Standardized |LFC| = 1 Cutoff Crossings</div>
@@ -2030,9 +2119,9 @@ if (any(sig)) {
       <div class="sub">Across 135 Human &amp; Mouse studies, 7,729 significant genes crossed above 2-fold after patching (hidden under default DESeq2) vs. 4,839 that fell below (1.60:1).</div>
     </div>
     <div class="kpi k-blue">
-      <div class="lbl">Standardized 6-DB Pathways Altered</div>
-      <div class="val">88% / 65%</div>
-      <div class="sub">Across 6 pathway databases (GO:BP, Reactome, WikiPathways, Hallmark, KEGG Legacy &amp; Medicus): 88% (119/135) changed ranked GSEA calls and 65% (88/135) changed DEG-only ORA calls (21,685 total).</div>
+      <div class="lbl">6-DB Pathways Altered (Per-Study Scale)</div>
+      <div class="val">88.1% / 65.2%</div>
+      <div class="sub"><strong>21,685</strong> altered calls (<strong>median 114</strong>/affected study; 60.7% alter &ge;50): GSEA in 119/135 (<strong>median 77</strong>, mean 130.7; 54.8% &ge;50) &amp; ORA in 88/135 (<strong>median 28.5</strong>).</div>
     </div>
     <div class="kpi">
       <div class="lbl">Downstream Citations to Shifted Papers</div>
@@ -2042,7 +2131,7 @@ if (any(sig)) {
   </div>
 
   <div class="author-note">
-    <strong>Author Note:</strong> I&rsquo;m Ben Kamholtz (B Biomedical Science [Advanced Medical Research]; Master of Teaching [Secondary]), a secondary science teacher and independent researcher in Newcastle, NSW. Every corrected gene table, 6-database pathway result, cross-package check, and portable R replay script in this compendium is published openly with SHA-256 checksums so any scientist can inspect, re-run, or challenge a single row directly.
+    <strong>Author Note:</strong> I&rsquo;m Ben Kamholtz (B Biomedical Science (Advanced Medical Research); Master of Teaching (Secondary)), a secondary science teacher and independent researcher in Newcastle, NSW. Every corrected gene table, 6-database pathway result, cross-package check, and portable R replay script in this compendium is published openly on <a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub</a> with locked SHA-256 checksums so any scientist can inspect, re-run, or challenge a single row directly.
   </div>
 
   <section class="sec" id="story">
@@ -2080,13 +2169,13 @@ if (any(sig)) {
       </div>
 
       <div class="story-card s-amber">
-        <div class="story-num">03 &middot; Two Pathway Traps</div>
-        <h3>Pathways break even with zero significant shifts (and with tiny ones)</h3>
+        <div class="story-num">03 &middot; Pathway Scale &amp; Hidden Non-Significant Moves</div>
+        <h3>Median 114 altered pathways per affected study, driven heavily by non-significant gene moves</h3>
         <p>
-          The median study shifts only 0.34% of its significant genes by &ge;2-fold, yet pathway calls still change across <strong>15,551</strong> ranked GSEA tests and <strong>6,134</strong> deterministic ORA tests. Across all 175 active cohorts, an average of <strong>5.6% of all tested features</strong> shift in <code>lfcShrink()</code> (5.54% pooled across 3.90M features; &ge;5% of all tested features in 56 of 175 studies, and &ge;10% in 28).
+          Downstream pathway disruption is not a handful of edge-case calls. Across 135 mapped Human and Mouse cohorts, patching alters <strong>21,685</strong> pathway calls in total (<strong>median 114</strong> combined per affected study; <strong>60.7%</strong> alter &ge;50): ranked GSEA changes in <strong>88.1% (119 / 135)</strong> of studies (<strong>median 77</strong> per affected study, mean <strong>130.7</strong>, <strong>54.8%</strong> alter &ge;50) and DEG-only ORA changes in <strong>65.2% (88 / 135)</strong> of studies (<strong>median 28.5</strong> per affected study).
         </p>
         <p>
-          Two mechanisms compound here. First, ranked GSEA ingests every finite-<code>padj</code> gene, and <strong>23,605 non-significant Cook-replaced features</strong> shifted &ge;2-fold across our active studies. Even when <strong>zero</strong> significant genes shift, <strong>14 of 20</strong> mapped cohorts still alter GSEA: in our replay of <a href="{paper_base}PMC11157763.html"><code>PMC11157763</code></a> (2024), zero significant genes moved, yet 830 non-significant genes shifted, changing <strong>198 GSEA pathways</strong> and inverting <code>REACTOME_ATTENUATION_PHASE</code> from <code>NES = -2.00</code> to <code>+2.03</code> (in publication, those authors excluded <code>GSE167490</code> downstream and passed preserved Wald <code>stat</code> to <code>PROGENy</code>, confirming <code>stat</code> ranking avoids the artifact). Second, the median study shifts <strong>199 features in total</strong> (most below 2-fold), and dozens of small rank moves across shared pathway members push both GSEA scores and deterministic ORA gene cutoffs across threshold.
+          <strong>Why it hits so broadly:</strong> Of all <strong>215,861</strong> moved features across the 175 active cohorts, <strong>159,893 (74.1%)</strong> are non-significant (<code>padj &ge; 0.05</code> or NA), including <strong>23,605</strong> &ge;2-fold shifts (<strong>55.5%</strong> of all &ge;2-fold shifts, present in <strong>89.7%</strong> of studies, median <strong>25</strong> per affected study) and <strong>18,913</strong> sign flips. Ranked GSEA ingests every finite-<code>padj</code> gene, so non-significant Cook-replaced moves scramble enrichment invisibly even when zero significant genes shift (<strong>14 of 20</strong> zero-large-shift mapped studies still alter GSEA; in <a href="{paper_base}PMC11157763.html"><code>PMC11157763</code></a>, 0 significant genes moved yet 830 non-significant genes shifted, changing <strong>198 GSEA pathways</strong> and inverting <code>REACTOME_ATTENUATION_PHASE</code> from <code>NES = -2.00</code> to <code>+2.03</code>).
         </p>
       </div>
 
@@ -2104,27 +2193,27 @@ if (any(sig)) {
   </section>
 
   <section class="sec" id="landscape">
-    <h2>Which Sciences Are Hit vs. Which Are Safe <small>Why small-n bench designs stay immune while n &ge; 7 clinical and population cohorts get hit hard</small></h2>
+    <h2>Which Sciences Are Hit vs. Which Are Safe <small>Matching Figure 1B: why clinical n &ge; 7 fields get hit hard while classic bench molecular biology stays safe</small></h2>
     <p class="sec-lead">
-      <code>DESeq()</code> automatically turns on Cook&rsquo;s-distance outlier replacement whenever at least one complete design cell (an identical row of the design matrix) has <strong>7 or more replicates (<code>n &ge; 7</code>)</strong>, creating the mismatch whenever analysts follow up with the vignette-recommended <code>lfcShrink()</code> (<code>apeglm</code> or <code>normal</code>). Across 2,248 screened papers, that single cutoff splits modern biology cleanly in two:
+      <code>DESeq()</code> automatically turns on Cook&rsquo;s-distance outlier replacement whenever at least one complete design cell (an identical row of the design matrix) has <strong>7 or more replicates (<code>n &ge; 7</code>)</strong>, creating the mismatch whenever analysts follow up with vignette-recommended <code>lfcShrink()</code> (<code>apeglm</code> or <code>normal</code>). Across 2,248 screened papers (matching Paper 2 Figure 1B, <em>Which Study Designs Are Safe vs. Exposed</em>), that single threshold divides biomedical science cleanly in two:
     </p>
     <div class="grid-2">
       <div class="card c-green">
-        <h3>Mostly Safe / Immune Designs</h3>
-        <p class="card-sub"><strong>1,474 / 2,248</strong> screened papers were unaffected by design or workflow</p>
+        <h3>Which Fields &amp; Designs Stay Safe</h3>
+        <p class="card-sub"><strong>1,474 / 2,248</strong> screened papers were unaffected by study design or shrinkage method</p>
         <ul>
-          <li><strong><code>1,055</code> small-<code>n</code> designs (<code>n &lt; 7</code>, 46.9%):</strong> standard <code>n = 3</code> to <code>4</code> cell-line knockouts, inbred lab mouse cohorts, plant trials, and yeast or microbial bench assays never activate DESeq2 outlier replacement.</li>
-          <li><strong><code>135</code> <code>ashr</code> workflows:</strong> <code>ashr</code> shrinks the already-replaced Wald MLEs directly instead of refitting unreplaced raw counts.</li>
-          <li><strong><code>53</code> continuous-covariate &amp; <code>37</code> paired designs:</strong> continuous predictors and paired-subject models rarely put 7 samples on an identical design-matrix row (alongside <code>193</code> other immune/no-shrinkage studies and <code>1</code> author-patched study).</li>
+          <li><strong>Molecular &amp; cell biology bench studies (<code>1,055</code> small-<code>n</code> designs, <code>n = 3&ndash;6</code>, 46.9%):</strong> classic <code>n = 3</code> to <code>6</code> cell-line knockouts, CRISPR/siRNA perturbations, inbred lab mouse experiments, developmental biology, plant trials, and yeast or microbial bench assays never cross DESeq2&rsquo;s <code>n &ge; 7</code> replacement cutoff.</li>
+          <li><strong><code>ashr</code> shrinkage workflows (<code>135</code> studies):</strong> <code>type = "ashr"</code> shrinks the already-replaced Wald MLEs directly rather than refitting unreplaced raw counts.</li>
+          <li><strong>Continuous-covariate &amp; paired models (<code>53</code> continuous + <code>37</code> paired):</strong> age, dose-response, continuous clinical score, and paired-subject designs rarely place 7 samples on an identical design-matrix row (alongside <code>193</code> other immune/no-shrinkage workflows and <code>1</code> author-patched study, <code>PMC10560290</code>).</li>
         </ul>
       </div>
       <div class="card c-red">
-        <h3>Exposed Domains (<code>n &ge; 7</code> + Heterogeneity or Sparsity)</h3>
+        <h3>Which Scientific Fields Get Hit (<code>n &ge; 7</code> Cohorts)</h3>
         <p class="card-sub"><strong>175 exposed active cohorts across 94 publication venues</strong> (158 gene-level RNA-seq + 17 non-gene count matrices)</p>
         <ul>
-          <li><strong>Human clinical &amp; patient cohorts:</strong> oncology, human immunology, infectious disease, neuroscience/glia/psychiatry, and organ-aging cohorts where individual patient spikes routinely trigger Cook&rsquo;s replacement.</li>
-          <li><strong>Multi-donor single-cell pseudobulk:</strong> donor-level pseudobulk profiles crossing <code>n &ge; 7</code> donors per group with real biological dispersion.</li>
-          <li><strong>Non-gene DESeq2 count matrices:</strong> tumour-tissue ATAC-seq peaks (e.g., <a href="{paper_base}PMC9719521.html" style="color:var(--accent);font-weight:600"><code>PMC9719521</code></a>, <em>Nature Communications</em> 2022: 1,513 sig. &ge;2-fold shifts across 120,560 sig. peaks), miRNA/small RNA, and 16S microbiomes (e.g., <a href="{paper_base}PMC9374303.html" style="color:var(--accent);font-weight:600"><code>PMC9374303</code></a>, <em>Frontiers in Immunology</em> 2022: 4 of 8 = 50.0% of sig. taxa shifted &ge;2-fold).</li>
+          <li><strong>Clinical patient &amp; population cohorts in six major fields:</strong> <strong>oncology</strong> (solid tumours, leukaemia, TCGA/clinical biopsy cohorts), <strong>immunology</strong> (autoimmunity, sorted immune subsets, CAR T trials), <strong>neurology</strong> (neurodegeneration, glia, epilepsy, psychiatry), <strong>infectious disease</strong> (COVID-19, sepsis, viral/bacterial cohorts), <strong>hepatology</strong> (MASLD/HCC, liver injury), and <strong>cardiology</strong> (heart failure, atrial fibrillation, vascular disease) routinely enrol <code>n &ge; 7</code> patients per arm where real inter-individual count spikes trigger Cook&rsquo;s replacement.</li>
+          <li><strong>Multi-donor single-cell pseudobulk:</strong> donor-level pseudobulk analyses crossing <code>n &ge; 7</code> human donors per group inherit patient-level biological dispersion.</li>
+          <li><strong>Non-gene clinical &amp; microbiome count matrices:</strong> tumour-tissue ATAC-seq peaks (e.g. <a href="{paper_base}PMC9719521.html" style="color:var(--accent);font-weight:600"><code>PMC9719521</code></a>, <em>Nature Communications</em> 2022: 1,513 sig. &ge;2-fold shifts across 120,560 sig. peaks), circulating miRNA/small RNA, and 16S microbiomes (e.g. <a href="{paper_base}PMC9374303.html" style="color:var(--accent);font-weight:600"><code>PMC9374303</code></a>, <em>Frontiers in Immunology</em> 2022: 4 of 8 = 50.0% of sig. taxa shifted &ge;2-fold).</li>
         </ul>
       </div>
     </div>
@@ -2226,7 +2315,8 @@ if (any(sig)) {
       <strong>Published outputs unaffected:</strong> these 15 studies cited <code>lfcShrink()</code> in Methods or code but exported unshrunk <code>results()</code> tables, an <code>ashr</code>-compatible table, or an immune contrast. Grey values show only the simulated effect if shrunken <code>lfcShrink()</code> estimates were used in the reported table under our standard test, not errors in the published papers.
     </div>
     <div class="tbl-wrap">
-      <table>
+      <table class="comp-tbl" id="comp-table">
+        <colgroup id="comp-colgroup"></colgroup>
         <thead id="comp-thead"></thead>
         <tbody id="comp-tbody"></tbody>
       </table>
@@ -2247,7 +2337,7 @@ if (any(sig)) {
       Impact is heavily right-tailed: 44.0% of exposed cohorts carry 10 or more large significant shifts, 37.1% carry 1 to 9, and 18.9% have none. You cannot tell from a finished DEG table whether your dataset sat in the quiet tail or quietly lost dozens of candidate hits below <code>|LFC| = 1</code>. Before investing bench time in any <code>n &ge; 7</code> DESeq2 contrast, compare <strong>Original</strong> and <strong>Patched</strong> <code>lfcShrink()</code> directly on your <code>dds</code> object:
     </p>
     <div class="code-card">
-      <button type="button" class="btn-copy" id="copy-r-btn">Copy R code</button>
+      <button type="button" class="btn-copy" id="copy-r-btn" data-copy-target="r-code-block">Copy R code</button>
       <pre id="r-code-block">{html.escape(r_snippet)}</pre>
     </div>
     <div class="note-box">
@@ -2267,7 +2357,7 @@ if (any(sig)) {
     <h2>Evidence at Scale <small>Summary of shift, hidden-DEG, six-database pathway, and cross-package concordance results</small></h2>
     <div class="ev-tabs">
       <button type="button" class="pill active" data-evtab="shifts">1. Heavy-Tailed Shifts &amp; Hidden DEGs</button>
-      <button type="button" class="pill" data-evtab="pathways">2. Two Pathway Traps (6 DBs)</button>
+      <button type="button" class="pill" data-evtab="pathways" id="pathways">2. Pathway Scale &amp; Non-Sig Moves (6 DBs)</button>
       <button type="button" class="pill" data-evtab="spectrum">3. All 175 Studies Ranked &amp; Cross-Package Checks</button>
     </div>
 
@@ -2275,7 +2365,7 @@ if (any(sig)) {
       <div class="grid-2">
         <div class="card">
           <h3>Heavy-Tailed Impact Across 175 Exposed Studies</h3>
-          <p class="card-sub">Studies grouped by objective count bands of significant (<code>padj &lt; 0.05</code>) &ge;2-fold shifted features (80.6% stay same-sign)</p>
+          <p class="card-sub">Studies grouped by objective count bands of significant (<code>padj &lt; 0.05</code>) &ge;2-fold shifted features (80.6% of those shifted features stay same-sign)</p>
           <div class="bar-row">
             <div class="bar-head"><strong>&ge;10 Sig. Shifts</strong><span style="font-family:var(--mono)">44.0% (77 / 175) &middot; med 76 features</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:44.0%;background:var(--red)"></div></div>
@@ -2319,6 +2409,28 @@ if (any(sig)) {
     </div>
 
     <div class="ev-panel" id="ev-pathways">
+      <div class="mag-callout-grid">
+        <div class="mag-pill">
+          <div class="mp-lbl">Ranked GSEA (119 / 135)</div>
+          <div class="mp-val">88.1% &middot; Med 77</div>
+          <div class="mp-sub"><strong>15,551</strong> altered calls; mean <strong>130.7</strong> per affected study; <strong>54.8%</strong> alter &ge;50 pathways.</div>
+        </div>
+        <div class="mag-pill mp-teal">
+          <div class="mp-lbl">DEG-Only ORA (88 / 135)</div>
+          <div class="mp-val">65.2% &middot; Med 28.5</div>
+          <div class="mp-sub"><strong>6,134</strong> altered deterministic ORA calls; mean <strong>69.7</strong> per affected study.</div>
+        </div>
+        <div class="mag-pill mp-amber">
+          <div class="mp-lbl">Combined 6-DB Impact</div>
+          <div class="mp-val">21,685 &middot; Med 114</div>
+          <div class="mp-sub"><strong>121 / 135 (89.6%)</strong> affected; <strong>60.7%</strong> of all 135 mapped studies alter &ge;50 calls.</div>
+        </div>
+        <div class="mag-pill mp-red">
+          <div class="mp-lbl">Non-Sig Moves (padj &ge; 0.05)</div>
+          <div class="mp-val">159,893 (74.1%)</div>
+          <div class="mp-sub"><strong>23,605</strong> &ge;2-fold shifts (55.5% of all &ge;2-fold moves; 89.7% of studies, med 25) &amp; <strong>18,913</strong> sign flips.</div>
+        </div>
+      </div>
       <div class="grid-2">
         <div class="card">
           <h3>How Often Each Pathway Database Changes (135 Active Human &amp; Mouse Studies)</h3>
@@ -2333,16 +2445,16 @@ if (any(sig)) {
           </p>
         </div>
         <div class="card">
-          <h3>Why a 0.34% Median Large Significant-Shift Rate Alters Pathways in 88% (GSEA) and 65% (ORA) of Studies</h3>
-          <p class="card-sub">Two distinct mechanisms: non-significant rank shifts feeding GSEA, and widespread modest (&lt;2-fold) shifts</p>
+          <h3>Per-Study Pathway Magnitude &amp; Invisible Non-Significant Gene Moves</h3>
+          <p class="card-sub">Why patching alters a median of 114 pathway calls per affected study across GSEA (88.1%) and ORA (65.2%)</p>
           <p style="font-size:.85rem;color:var(--soft);margin:0 0 10px">
-            <strong>1. Zero large significant shifts still perturb ranked GSEA:</strong> Ranked GSEA ingests every mapped finite-<code>padj</code> gene regardless of significance. Across 175 active cohorts, <strong>23,605 non-significant Cook-replaced features shifted &ge;2-fold</strong> (157/175 = 89.7%), sending <strong>16,509</strong> shifted finite-<code>padj</code> genes into ranked GSEA across 122 of 135 mapped studies. Among the 33 cohorts with zero large significant shifts, <strong>14 of 20 mapped studies</strong> still alter 6-database GSEA (8 had exclusively non-significant changes to ranked inputs; 6 also carried sub-2-fold significant shifts), as do <strong>71.1% (27 / 38)</strong> of zero-flip studies. In <a href="{paper_base}PMC11157763.html" style="color:var(--accent);font-weight:600"><code>PMC11157763</code></a> (<em>Cell Communication and Signaling</em>, 2024), 132 non-significant genes shifted &ge;2-fold (median <code>padj = 0.9999</code>), altering <strong>198 GSEA pathways</strong> (published results stayed safe because the authors excluded <code>GSE167490</code> downstream and ranked <code>PROGENy</code> by preserved Wald <code>stat</code>).
+            <strong>1. Non-significant genes dominate the moved pool and contaminate GSEA invisibly:</strong> Across 175 active cohorts, <strong>159,893 (74.1%)</strong> of all 215,861 moved features are non-significant (<code>padj &ge; 0.05</code> or NA), including <strong>23,605</strong> &ge;2-fold shifts (<strong>55.5%</strong> of all &ge;2-fold shifts, present in <strong>157 / 175 = 89.7%</strong> of studies, median <strong>25</strong> per affected study) and <strong>18,913</strong> sign flips. Ranked GSEA ingests every finite-<code>padj</code> gene (16,509 mapped finite-<code>padj</code> &ge;2-fold non-significant genes across 122 of 135 mapped studies), so even among the 33 cohorts with zero large significant shifts, <strong>14 of 20 mapped studies</strong> still alter 6-database GSEA. In <a href="{paper_base}PMC11157763.html" style="color:var(--accent);font-weight:600"><code>PMC11157763</code></a> (<em>Cell Communication and Signaling</em>, 2024), 132 non-significant genes shifted &ge;2-fold (median <code>padj = 0.9999</code>), altering <strong>198 GSEA pathways</strong> (published results stayed safe because the authors excluded <code>GSE167490</code> downstream and ranked <code>PROGENy</code> by preserved Wald <code>stat</code>).
           </p>
           <p style="font-size:.85rem;color:var(--soft);margin:0 0 10px">
-            <strong>2. Modest (&lt;2-fold) shifts reshape leading edges and deterministic ORA:</strong> Across 175 active cohorts, an average of <strong>5.6% of all tested features</strong> shift (5.54% pooled across 3.90M features; &ge;5% of all tested features in 56 studies and &ge;10% in 28; median <strong>199 shifted features/study</strong>). Dozens of sub-2-fold rank moves across shared pathway members push GSEA <code>NES</code> and <code>padj</code> across <code>0.05</code> (as in <a href="{paper_base}PMC12541897.html" style="color:var(--accent);font-weight:600"><code>PMC12541897</code></a>, where only 5 significant genes shifted &ge;2-fold yet 39 of 194 <code>HALLMARK_OXIDATIVE_PHOSPHORYLATION</code> genes moved), while modest shifts crossing <code>|LFC| = 1</code> alter 100% deterministic ORA calls in <strong>65.2% (88 / 135)</strong> of mapped studies.
+            <strong>2. Broad rank moves and DEG-cutoff crossings compound across pathways:</strong> Across 175 active cohorts, an average of <strong>5.6% of all tested features</strong> shift (5.54% pooled across 3.90M features; &ge;5% of all tested features in 56 studies and &ge;10% in 28; median <strong>199 shifted features/study</strong>). Coordinated rank moves across shared pathway members push GSEA <code>NES</code> and <code>padj</code> across <code>0.05</code> (as in <a href="{paper_base}PMC12541897.html" style="color:var(--accent);font-weight:600"><code>PMC12541897</code></a>, where 39 of 194 <code>HALLMARK_OXIDATIVE_PHOSPHORYLATION</code> genes moved), while shifts crossing <code>|LFC| = 1</code> alter 100% deterministic ORA calls in <strong>65.2% (88 / 135)</strong> of mapped studies (<strong>median 28.5</strong> per affected study).
           </p>
           <div class="note-box" style="margin:10px 0 0">
-            <strong>Robustness check:</strong> <strong>61.5% (83 / 135)</strong> of mapped active studies change a significant pathway call with <code>|&Delta;NES| &ge; 0.2</code> on that same pathway (4,480 of 15,551 calls; 85.9% / 116 of 135 reach study-level <code>max |&Delta;NES| &ge; 0.2</code>), 54.8% alter at least 50 ranked pathways (median 64), and <strong>65.2% (88 / 135)</strong> alter 100% deterministic ORA pathways.
+            <strong>Magnitude &amp; robustness check:</strong> <strong>60.7% (82 / 135)</strong> of mapped studies alter &ge;50 combined pathway calls (median <strong>114</strong> per affected study; max 957), <strong>54.8% (74 / 135)</strong> alter &ge;50 ranked GSEA pathways (median <strong>77</strong> per affected study, mean <strong>130.7</strong>), and <strong>61.5% (83 / 135)</strong> change a significant pathway call with <code>|&Delta;NES| &ge; 0.2</code> on that same pathway (4,480 of 15,551 calls; 85.9% reach study-level <code>max |&Delta;NES| &ge; 0.2</code>).
           </div>
         </div>
       </div>
@@ -2437,7 +2549,10 @@ if (any(sig)) {
         </p>
         <div class="spot-foot">
           <span class="spot-foot-note">Exact 60/60 DEG replay</span>
-          <a class="inspect-link" href="{paper_base}PMC10676314.html">Dossier &rarr;</a>
+          <div class="spot-links">
+            <a class="case-link" href="{paper_html_href}#case-PMC10676314">Forensic Case Study &rarr;</a>
+            <a class="inspect-link" href="{paper_base}PMC10676314.html">Interactive Dossier &rarr;</a>
+          </div>
         </div>
       </article>
 
@@ -2454,7 +2569,10 @@ if (any(sig)) {
         </p>
         <div class="spot-foot">
           <span class="spot-foot-note">Main Table 3 used MLEs</span>
-          <a class="inspect-link" href="{paper_base}PMC11578155.html">Dossier &rarr;</a>
+          <div class="spot-links">
+            <a class="case-link" href="{paper_html_href}#case-PMC11578155">Forensic Case Study &rarr;</a>
+            <a class="inspect-link" href="{paper_base}PMC11578155.html">Interactive Dossier &rarr;</a>
+          </div>
         </div>
       </article>
 
@@ -2471,7 +2589,10 @@ if (any(sig)) {
         </p>
         <div class="spot-foot">
           <span class="spot-foot-note">Table 1C verbatim match</span>
-          <a class="inspect-link" href="{paper_base}PMC7650662.html">Dossier &rarr;</a>
+          <div class="spot-links">
+            <a class="case-link" href="{paper_html_href}#case-PMC7650662">Forensic Case Study &rarr;</a>
+            <a class="inspect-link" href="{paper_base}PMC7650662.html">Interactive Dossier &rarr;</a>
+          </div>
         </div>
       </article>
 
@@ -2488,7 +2609,10 @@ if (any(sig)) {
         </p>
         <div class="spot-foot">
           <span class="spot-foot-note">533 gained DEGs &middot; 610 flips</span>
-          <a class="inspect-link" href="{paper_base}PMC10721793.html">Dossier &rarr;</a>
+          <div class="spot-links">
+            <a class="case-link" href="{paper_html_href}#case-PMC10721793">Forensic Case Study &rarr;</a>
+            <a class="inspect-link" href="{paper_base}PMC10721793.html">Interactive Dossier &rarr;</a>
+          </div>
         </div>
       </article>
 
@@ -2505,7 +2629,10 @@ if (any(sig)) {
         </p>
         <div class="spot-foot">
           <span class="spot-foot-note">Exact TCGA-KIRC 01 vs. 11</span>
-          <a class="inspect-link" href="{paper_base}PMC13678053.html">Dossier &rarr;</a>
+          <div class="spot-links">
+            <a class="case-link" href="{paper_html_href}#case-PMC13678053">Forensic Case Study &rarr;</a>
+            <a class="inspect-link" href="{paper_base}PMC13678053.html">Interactive Dossier &rarr;</a>
+          </div>
         </div>
       </article>
 
@@ -2522,112 +2649,123 @@ if (any(sig)) {
         </p>
         <div class="spot-foot">
           <span class="spot-foot-note">Exact two-arm R + ORA check</span>
-          <a class="inspect-link" href="{paper_base}PMC12541897.html">Dossier &rarr;</a>
+          <div class="spot-links">
+            <a class="case-link" href="{paper_html_href}#case-PMC12541897">Forensic Case Study &rarr;</a>
+            <a class="inspect-link" href="{paper_base}PMC12541897.html">Interactive Dossier &rarr;</a>
+          </div>
         </div>
       </article>
     </div>
 
-    <h3 class="claims-subhead">All 11 Triple-Verified Published Claim Impacts <small>Every confirmed case across the 175-study full-text audit, linked directly to its live dossier</small></h3>
+    <h3 class="claims-subhead">All 11 Triple-Verified Published Claim Impacts <small>Every confirmed case across the 175-study full-text audit, with click-through forensic write-ups and interactive dossiers</small></h3>
     <div class="tbl-wrap">
       <table class="claims-tbl">
+        <colgroup>
+          <col style="width:152px">
+          <col style="width:120px">
+          <col style="width:158px">
+          <col style="width:132px">
+          <col style="width:auto">
+          <col style="width:166px">
+        </colgroup>
         <thead>
           <tr>
-            <th>PMCID / PMID</th>
-            <th>Journal &amp; Year</th>
+            <th>Study &amp; Venue</th>
             <th>Impact Class</th>
             <th>Affected Gene(s) / Pathway</th>
             <th>Original &rarr; Patched LFC</th>
             <th>What Changed in the Published Paper</th>
+            <th>Forensic Links</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC10676314.html">PMC10676314</a><div class="pct-sub">PMID 37861717</div></td>
-            <td><em>Human Genetics</em> (2023)</td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC10676314.html">PMC10676314</a><div class="pct-sub">PMID 37861717</div><div style="font-size:.75rem;color:var(--soft)"><em>Human Genetics</em> (2023)</div></td>
             <td><span class="tag t-sev">Verbatim LFC</span></td>
             <td><code>PDGFB</code> (sole replaced DEG)</td>
             <td><code>-5.51 &rarr; -3.48</code><br><span class="pct-sub">printed -5.5</span></td>
-            <td>Exact 60/60 DEG replay on 7v8 cohort; 4.1&times; linear inflation (rank #5 &rarr; #12); posterior <code>HOXC</code> cluster untouched.</td>
+            <td>Exact 60/60 DEG replay on 15-sample 7v8 <code>GSE237022</code> table (linked census dossier holds the 12-sample NCBI subset, <code>-5.19 &rarr; -3.12</code>); 4.1&times; linear inflation (rank #5 &rarr; #12); posterior <code>HOXC</code> cluster untouched.</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC10676314">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC10676314.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC13678053.html">PMC13678053</a><div class="pct-sub">PMID 42860124</div></td>
-            <td><em>Translational Oncology</em> (2026)</td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC13678053.html">PMC13678053</a><div class="pct-sub">PMID 42860124</div><div style="font-size:.75rem;color:var(--soft)"><em>Translational Oncology</em> (2026)</div></td>
             <td><span class="tag t-sev">Model Cutoff</span></td>
             <td><code>CACNA1B</code>, <code>ABCB11</code>, <code>GCKR</code>, <code>RBPJL</code>, <code>TRPM8</code>, <code>NR0B1</code></td>
             <td><code>2.16&ndash;3.33 &rarr; 1.10&ndash;1.99</code></td>
             <td>Six genes in the 67-gene TCGA-KIRC RSF prognostic signature drop below the paper&rsquo;s own <code>|LFC| &gt; 2.0</code> inclusion screen (67 &rarr; 61).</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC13678053">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC13678053.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC12403600.html">PMC12403600</a><div class="pct-sub">PMID 40898284</div></td>
-            <td><em>Mobile DNA</em> (2025)</td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC12403600.html">PMC12403600</a><div class="pct-sub">PMID 40898284</div><div style="font-size:.75rem;color:var(--soft)"><em>Mobile DNA</em> (2025)</div></td>
             <td><span class="tag t-sev">Verbatim LFC</span></td>
             <td><code>FN1</code> (Cluster 2 vs. 1)</td>
             <td><code>+5.53 &rarr; +2.73</code><br><span class="pct-sub">printed 5.52</span></td>
             <td>7.0&times; linear overestimation (46.2&times; vs. 6.6&times;) of named mesenchymal marker <code>FN1</code>; significance and <code>rlog</code> GSEA remain intact.</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC12403600">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC12403600.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC8202013.html">PMC8202013</a><div class="pct-sub">PMID 34135895</div></td>
-            <td><em>Frontiers in Immunology</em> (2021)</td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC8202013.html">PMC8202013</a><div class="pct-sub">PMID 34135895</div><div style="font-size:.75rem;color:var(--soft)"><em>Frontiers in Immunology</em> (2021)</div></td>
             <td><span class="tag t-sev">Verbatim LFC</span></td>
             <td><code>IGLV3-10</code> (Table 1)</td>
             <td><code>+4.50 &rarr; +2.43</code><br><span class="pct-sub">printed 4.50</span></td>
             <td>4.2&times; linear inflation in Table 1 (52 cites); top-10 membership stays intact because Table 1 ranks by adjusted <em>p</em>-value product.</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC8202013">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC8202013.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC13510167.html">PMC13510167</a><div class="pct-sub">PMID 42649743</div></td>
-            <td><em>Bioengineering</em> (2026)</td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC13510167.html">PMC13510167</a><div class="pct-sub">PMID 42649743</div><div style="font-size:.75rem;color:var(--soft)"><em>Bioengineering</em> (2026)</div></td>
             <td><span class="tag t-sev">Verbatim / Rank</span></td>
             <td><code>TYR</code>, <code>FCGR3A</code> (Tables 5 &amp; 6)</td>
             <td><code>-6.28 &rarr; -4.30</code>;<br><code>-5.60 &rarr; -3.74</code></td>
             <td>Exact 1,677-DEG discovery replay; 3.6&times;&ndash;3.9&times; linear inflation drops both genes below Table 6&rsquo;s rank-20 priority score cutoff.</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC13510167">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC13510167.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC10721793.html">PMC10721793</a><div class="pct-sub">PMID 38097562</div></td>
-            <td><em>Nature Communications</em> (2023)</td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC10721793.html">PMC10721793</a><div class="pct-sub">PMID 38097562</div><div style="font-size:.75rem;color:var(--soft)"><em>Nature Communications</em> (2023)</div></td>
             <td><span class="tag t-tar">Suppression</span></td>
             <td><code>IFNGR1</code> &amp; <code>GOBP_RESPONSE_TO_TYPE_II_INTERFERON</code></td>
             <td><code>-0.079 &rarr; -1.093</code><br><span class="pct-sub">padj 0.0534 &rarr; 4.56e-6</span></td>
             <td>Core mechanistic receptor (54 cites) squashed near zero; in the audit-defined <code>LFC &lt; -1</code> downregulated arm (19 vs. 12; published Fig. 8b UP arm invariant), patching unmasks the title Type II IFN pathway (<code>10 &rarr; 24/135</code> genes).</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC10721793">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC10721793.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC7650662.html">PMC7650662</a><div class="pct-sub">PMID 32992503</div></td>
-            <td><em>Cancers</em> (2020)</td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC7650662.html">PMC7650662</a><div class="pct-sub">PMID 32992503</div><div style="font-size:.75rem;color:var(--soft)"><em>Cancers</em> (2020)</div></td>
             <td><span class="tag t-tar">Suppression</span></td>
             <td><code>SAGE1</code> (Table 1C)</td>
             <td><code>+0.12 &rarr; +2.51</code><br><span class="pct-sub">printed 0.11</span></td>
             <td>Headline AML tumour antigen printed nearly flat (~1.1&times;) in Table 1C vs. ~5.7&times; patched; <code>rlog</code> survival analysis stays intact.</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC7650662">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC7650662.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC11578155.html">PMC11578155</a><div class="pct-sub">PMID 39546296</div></td>
-            <td><em>IOVS</em> (2024)</td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC11578155.html">PMC11578155</a><div class="pct-sub">PMID 39546296</div><div style="font-size:.75rem;color:var(--soft)"><em>IOVS</em> (2024)</div></td>
             <td><span class="tag t-tar">Suppression</span></td>
             <td><code>SIK1</code>, <code>NPIPB5</code> (Supp. S1/S2)</td>
             <td><code>+0.0007 &rarr; +1.97</code>;<br><code>-0.0011 &rarr; -2.58</code></td>
-            <td>qPCR-validated biomarker <code>SIK1</code> (2.6&times; up) and <code>NPIPB5</code> crushed to near zero in published <code>apeglm</code> Supp. Figs. S1/S2; main-text unshrunk Table 3 stays intact.</td>
+            <td>qPCR-validated biomarker <code>SIK1</code> (2.6&times; up) and <code>NPIPB5</code> crushed to near zero in published <code>apeglm</code> Supp. Figs. S1/S2; sparse serum counts shrank most DEGs even after patching (279/284), and main-text unshrunk Table 3 stays intact.</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC11578155">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC11578155.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC12541897.html">PMC12541897</a><div class="pct-sub">PMID 40814757</div></td>
-            <td><em>Glia</em> (2025)</td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC12541897.html">PMC12541897</a><div class="pct-sub">PMID 40814757</div><div style="font-size:.75rem;color:var(--soft)"><em>Glia</em> (2025)</div></td>
             <td><span class="tag t-tar">Suppression</span></td>
             <td>78 <code>KO-LPS</code> ribosomal / OXPHOS genes</td>
             <td><code>neg &rarr; pos</code><br><span class="pct-sub">78/78 flips</span></td>
             <td>Two outlier mice drive 78 flips; pure <code>padj</code> Fig. 4d Venn is invariant, but under any <code>|LFC| &ge; 0.5</code> screen GO:BP collapses 16 &rarr; 0.</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC12541897">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC12541897.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC13801073.html">PMC13801073</a><div class="pct-sub">PMID 43082751</div></td>
-            <td><em>Cells</em> (2026)</td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC13801073.html">PMC13801073</a><div class="pct-sub">PMID 43082751</div><div style="font-size:.75rem;color:var(--soft)"><em>Cells</em> (2026)</div></td>
             <td><span class="tag t-tar">Suppression</span></td>
             <td><code>hsa-miR-144-3p</code> (Sec. 3.2)</td>
             <td><code>-0.33 &rarr; -2.60</code><br><span class="pct-sub">printed -0.32</span></td>
             <td>Section 3.2 cited default <code>apeglm</code> (<code>-0.32</code>) as caution against its <code>-3.04</code> MLE; patched <code>apeglm</code> is <code>-2.60</code> (main score used MLEs).</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC13801073">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC13801073.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
           <tr>
-            <td><a class="claims-pm-link" href="{paper_base}PMC12407147.html">PMC12407147</a><div class="pct-sub">PMID 40909996</div></td>
-            <td><em>Frontiers in Anesthesiology</em> (2024)</td>
+            <td><a class="claims-pm-link" href="{paper_base}PMC12407147.html">PMC12407147</a><div class="pct-sub">PMID 40909996</div><div style="font-size:.75rem;color:var(--soft)"><em>Frontiers in Anesthesiology</em> (2024)</div></td>
             <td><span class="tag t-tar">Suppression</span></td>
             <td><code>CHRNA2</code>, <code>GRIN2A</code> (Fig. 2D)</td>
             <td><code>-0.63 &rarr; -1.48</code>;<br><code>-1.42 &rarr; -2.56</code></td>
             <td>Named downregulated TCGA-LUAD receptors damped under default <code>apeglm</code>; <code>CHRNA2</code> crosses Fig. 2D&rsquo;s <code>&plusmn;1</code> visual guide upon patching.</td>
+            <td><div class="claims-actions"><a class="case-link" href="{paper_html_href}#case-PMC12407147">Forensic Case Study &rarr;</a><a class="inspect-link" href="{paper_base}PMC12407147.html">Interactive Dossier &rarr;</a></div></td>
           </tr>
         </tbody>
       </table>
@@ -2665,15 +2803,28 @@ if (any(sig)) {
   </section>
 
   <section class="sec" id="provenance">
-    <h2>Scope &amp; Open Archive <small>One continuous screening and re-execution pipeline from raw counts to SHA-256 checksums</small></h2>
+    <h2>Reanalysis Protocol &amp; Open Archive <small>One continuous screening and re-execution pipeline from raw counts to SHA-256 checksums</small></h2>
     <p class="sec-lead" style="margin-bottom:10px">
       Every paper in the master ledger (<strong>2,248</strong> screened PubMed Central records from 2017 to 2026) ran through one standardized screening and raw-count re-execution pipeline with a verified disposition: <strong>1,474</strong> unaffected or immune by design (<code>1,055</code> small-<code>n</code> designs with <code>n &lt; 7</code>, <code>135</code> <code>ashr</code> workflows, <code>53</code> continuous-covariate, <code>37</code> paired, <code>193</code> other non-exposed workflows, and <code>1</code> author-patched cohort <code>PMC10560290</code>), <strong>321</strong> lacking open raw count matrices (<code>246</code>) or comprising <code>75</code> publisher-restricted articles outside the PMC Open Access full-text XML subset, <strong>263</strong> excluded (reviews, diagnostic benchmarks such as <code>PMC12089695</code>, duplicates, and non-DE screening records), and <strong>190</strong> live-replayed open-data biological studies.
     </p>
     <p class="sec-lead">
-      Those 190 live replays comprise <strong>175 exposed active cohorts</strong> (2020 to 2026 across <strong>94 publication venues</strong> including <em>bioRxiv</em>: <code>158</code> gene-level RNA-seq studies and <code>17</code> non-gene DESeq2 count matrices) plus <strong>15 unaffected workflow controls</strong> kept strictly separate from all active incidence rates. Portable R replay scripts ship for <code>176</code> cohorts (<code>130</code> flagged for auto-download support, <code>86</code> with direct file URLs). We do not claim every shifted paper&rsquo;s headline conclusion reverses: every dossier publishes exact gene, pathway, comparator, and OpenAlex citation provenance so authors and reviewers can inspect their own contrasts directly.
+      Those 190 live replays comprise <strong>175 exposed active cohorts</strong> (2020 to 2026 across <strong>94 publication venues</strong> including <em>bioRxiv</em>: <code>158</code> gene-level RNA-seq studies and <code>17</code> non-gene DESeq2 count matrices) plus <strong>15 unaffected workflow controls</strong> kept strictly separate from all active incidence rates. Portable R replay scripts ship for <code>176</code> cohorts (<code>130</code> flagged for auto-download support, <code>86</code> with direct file URLs) in the public GitHub replay repository with locked <code>SHA256SUMS.txt</code> checksums. We do not claim every shifted paper&rsquo;s headline conclusion reverses: every dossier publishes exact gene, pathway, comparator, and OpenAlex citation provenance so authors and reviewers can inspect their own contrasts directly.
     </p>
+    <div class="code-card">
+      <button type="button" class="btn-copy" id="copy-repro-btn" data-copy-target="repro-code-block">Copy commands</button>
+      <pre id="repro-code-block"># Step 1: Clone the open replay repository (locked SHA-256 checksums)
+git clone https://github.com/bennybuoy/deseq2-alltime-meta-analysis.git
+cd deseq2-alltime-meta-analysis
+
+# Step 2: Verify SHA-256 integrity of all archived tables and scripts
+sha256sum -c SHA256SUMS.txt
+
+# Step 3: Re-execute any paper from live public raw counts (example: PMC10676314)
+python3 reviewer_replays/fetch_and_run.py --pmcid PMC10676314 --run --standardized</pre>
+    </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-      <a class="btn-primary" href="{paper_html_href}">Read Paper 2 (HTML)</a>
+      <a class="btn-primary" href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a>
+      <a class="btn-ghost" href="{paper_html_href}">Read Paper 2 (HTML)</a>
       <a class="btn-ghost" href="{pdf_href}">Download Paper 2 PDF</a>
       <a class="btn-ghost" href="https://doi.org/10.5281/zenodo.24589134" target="_blank" rel="noopener">Part 1 Archive (Zenodo) &nearr;</a>
       <a class="btn-ghost" href="https://github.com/thelovelab/DESeq2/issues/136" target="_blank" rel="noopener">Upstream Issue DESeq2#136 &nearr;</a>
@@ -2681,8 +2832,8 @@ if (any(sig)) {
   </section>
 
   <footer>
-    <span>Whetstone &middot; Ben Kamholtz &middot; B Biomedical Science (Advanced Medical Research), Master of Teaching (Secondary)</span>
-    <span>OpenAlex citation snapshot: 6 December 2026 &middot; All 190 replay bundles SHA-256 verified</span>
+    <span>Whetstone &middot; Ben Kamholtz &middot; B Biomedical Science (Advanced Medical Research); Master of Teaching (Secondary)</span>
+    <span><a href="https://github.com/bennybuoy/deseq2-alltime-meta-analysis" target="_blank" rel="noopener">GitHub (Replays) &nearr;</a> &middot; OpenAlex citation snapshot: 6 December 2026 &middot; All 190 replay bundles SHA-256 verified</span>
   </footer>
 </div>
 

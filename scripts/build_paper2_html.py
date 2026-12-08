@@ -21,6 +21,7 @@ DEFAULT_OUT_DIR = Path("/home/ben/Projects/whetstone-site/public/deseq2")
 
 SITE_DESEQ2_URL = "https://whetstone.com.au/deseq2/"
 PART1_DOI_URL = "https://doi.org/10.5281/zenodo.24589134"
+GITHUB_REPO_URL = "https://github.com/bennybuoy/deseq2-alltime-meta-analysis"
 PDF_FILENAME = "DESeq2_AllTime_MetaAnalysis.pdf"
 
 
@@ -61,6 +62,14 @@ def copy_publication_figures(src_fig_dir: Path, dst_fig_dir: Path) -> list[Path]
         dst = dst_fig_dir / src.name
         shutil.copy2(src, dst)
         copied.append(dst)
+    src_cases = src_fig_dir / "cases"
+    if src_cases.is_dir():
+        dst_cases = dst_fig_dir / "cases"
+        dst_cases.mkdir(parents=True, exist_ok=True)
+        for src in sorted(src_cases.glob("fig_case_*.png")):
+            dst = dst_cases / src.name
+            shutil.copy2(src, dst)
+            copied.append(dst)
     return copied
 
 
@@ -353,21 +362,51 @@ def md_to_article(
             i += 1
             continue
 
-        # Image ![alt](path) + optional following **Figure N. ...** caption
+        # H4 headings (with deterministic id="case-<PMCID>" for Section 5.2 forensic cases)
+        if s.startswith("#### "):
+            close_lists()
+            heading_raw = s[5:].strip()
+            m_case_pmc = re.search(r"\b(PMC\d+)\b", heading_raw)
+            if m_case_pmc:
+                hid = f"case-{m_case_pmc.group(1)}"
+                used_slugs.add(hid)
+                h4_cls = ' class="case-heading"'
+            else:
+                hid = slugify(heading_raw, used_slugs)
+                h4_cls = ""
+            toc_txt = re.sub(r"`([^`]*)`", r"\1", heading_raw)
+            toc_txt = re.sub(r",\s*PMID:\s*\d+", "", toc_txt)
+            toc.append({"level": "4", "id": hid, "text": toc_txt})
+            out.append(
+                f'<h4 id="{hid}"{h4_cls}>{render_inline(heading_raw, link_citations=False, link_xrefs=False)}</h4>'
+            )
+            i += 1
+            continue
+
+        # Image ![alt](path) + optional following **Figure N. ...** or **Case Figure N. ...** caption
         m_img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", s)
         if m_img:
             close_lists()
             alt, src = m_img.group(1), m_img.group(2)
             fig_id = ""
             fig_label = "Figure"
+            fig_cls = "art-fig case-fig" if "figures/cases/" in src else "art-fig"
             cap_html = ""
             j = i + 1
             while j < n and not lines[j].strip():
                 j += 1
-            if j < n and lines[j].strip().startswith("**Figure "):
+            if j < n and (
+                lines[j].strip().startswith("**Figure ")
+                or lines[j].strip().startswith("**Case Figure ")
+            ):
                 cap_raw = lines[j].strip()
+                m_cnum = re.match(r"^\*\*Case Figure\s+(\d+)\.", cap_raw)
                 m_fnum = re.match(r"^\*\*Figure\s+(\d+)\.", cap_raw)
-                if m_fnum:
+                if m_cnum:
+                    fig_id = f"case-fig-{m_cnum.group(1)}"
+                    fig_label = f"Case Figure {m_cnum.group(1)}"
+                    fig_cls = "art-fig case-fig"
+                elif m_fnum:
                     fig_id = f"fig-{m_fnum.group(1)}"
                     fig_label = f"Figure {m_fnum.group(1)}"
                 cap_html = (
@@ -378,7 +417,7 @@ def md_to_article(
                 i = j
             id_attr = f' id="{fig_id}"' if fig_id else ""
             out.append(
-                f'<figure class="art-fig"{id_attr}>'
+                f'<figure class="{fig_cls}"{id_attr}>'
                 f'<button type="button" class="fig-img-btn" data-lightbox-src="{html.escape(src)}" '
                 f'data-lightbox-alt="{html.escape(alt)}" aria-label="Enlarge {html.escape(fig_label)}">'
                 f'<img src="{html.escape(src)}" alt="{html.escape(alt)}" loading="lazy">'
@@ -620,6 +659,10 @@ def render_article_header(title: str, meta_pairs: list[tuple[str, str]]) -> str:
       <a href="index.html">whetstone.com.au/deseq2</a>
     </div>
     <div class="meta-item">
+      <span class="meta-lbl">Code &amp; Replay Repo</span>
+      <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener">GitHub Repository &nearr;</a>
+    </div>
+    <div class="meta-item">
       <span class="meta-lbl">Companion Report (Part 1)</span>
       <a href="{PART1_DOI_URL}" target="_blank" rel="noopener">10.5281/zenodo.24589134 &nearr;</a>
     </div>
@@ -818,6 +861,13 @@ body {
   color: var(--muted);
   padding: 4px 6px 4px 20px;
 }
+.toc-list li.toc-h4 a {
+  font-size: 0.69rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--muted);
+  padding: 3px 6px 3px 28px;
+}
 .toc-list a:hover {
   color: var(--accent);
   border-left-color: #BFDBFE;
@@ -985,7 +1035,7 @@ body {
 }
 .art-meta-strip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   padding: 12px 14px;
   background: var(--tint);
@@ -1040,6 +1090,7 @@ body {
 /* Headings & Prose */
 .art-main h2,
 .art-main h3,
+.art-main h4,
 .art-fig,
 .tbl-block,
 .box-card,
@@ -1063,6 +1114,22 @@ ol.refs-list li {
   line-height: 1.32;
   color: var(--ink);
   margin: 26px 0 10px;
+}
+.art-main h4 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 30px 0 10px;
+  padding-top: 18px;
+  border-top: 1px solid #EAECF0;
+}
+.art-main h4.case-heading:target {
+  background: var(--accent-bg);
+  border-left: 3.5px solid var(--accent);
+  padding: 10px 12px;
+  border-radius: 0 4px 4px 0;
 }
 .art-main p {
   margin: 0 0 15px;
@@ -1164,6 +1231,12 @@ a.xref:hover {
   background: #FFFFFF;
   border: 1px solid var(--hair);
   border-radius: 4px;
+}
+.art-fig.case-fig {
+  margin: 18px 0 28px;
+  padding: 12px;
+  background: #FAFBFD;
+  border: 1px solid #DCE2EC;
 }
 .fig-img-btn {
   display: block;
@@ -1831,6 +1904,7 @@ def build_html_document(
       <a href="index.html">Compendium</a>
       <a href="paper.html" class="active" aria-current="page">Paper 2 (HTML)</a>
       <a href="{PDF_FILENAME}">Download PDF</a>
+      <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener">GitHub &nearr;</a>
       <a href="{PART1_DOI_URL}" target="_blank" rel="noopener">Part 1 DOI &nearr;</a>
     </nav>
   </header>
@@ -1873,7 +1947,7 @@ def build_html_document(
 
     <footer class="art-footer">
       <span>Whetstone &middot; Ben Kamholtz &middot; B Biomedical Science (Advanced Medical Research); Master of Teaching (Secondary)</span>
-      <span><a href="index.html">Interactive Compendium</a> &middot; <a href="{PDF_FILENAME}">Paper 2 PDF</a> &middot; <a href="{PART1_DOI_URL}" target="_blank" rel="noopener">Part 1 DOI &nearr;</a></span>
+      <span><a href="index.html">Interactive Compendium</a> &middot; <a href="{PDF_FILENAME}">Paper 2 PDF</a> &middot; <a href="{GITHUB_REPO_URL}" target="_blank" rel="noopener">GitHub &nearr;</a> &middot; <a href="{PART1_DOI_URL}" target="_blank" rel="noopener">Part 1 DOI &nearr;</a></span>
     </footer>
   </main>
 </div>
@@ -1899,7 +1973,8 @@ def build_html_document(
         "live_dossiers_available": len(live_dossiers),
         "dossier_links": len(re.findall(r'href="papers/(?:PMC|PMID)\d+\.html"', doc)),
         "citation_links": len(re.findall(r'class="cite-link"', doc)),
-        "figures": len(re.findall(r'<figure class="art-fig"', doc)),
+        "figures": len(re.findall(r'<figure class="art-fig(?:\s+[^"]+)?"', doc)),
+        "case_anchors": len(re.findall(r'id="case-PMC\d+"', doc)),
         "tables": len(re.findall(r'<div class="tbl-block"', doc)),
         "references": len(re.findall(r'<li id="ref-\d+"', doc)),
     }
