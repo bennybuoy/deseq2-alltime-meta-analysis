@@ -91,4 +91,4 @@ In Part 1 (`10.5281/zenodo.24589134`), we documented the `DESeq2::lfcShrink()` C
 
 ## Human-AI Research Team & Authorship Transparency
 
-Human-directed, agent-executed science: Ben conceived the investigation, steered every question, pressed on hypotheses and edge cases, and made every editorial call; the large-scale R/Python re-execution across 190 studies and blind multi-model cross-checks were run by an AI agent team under his direct oversight, with every result locked to reproducible code and SHA-256 checksums.
+Human-directed, agent-executed science: Ben Kamholtz conceived the investigation, steered every question, pressed on hypotheses and edge cases, and made every editorial call; the large-scale R/Python re-execution across 190 studies and blind multi-model cross-checks were run by an AI agent team under his direct oversight, with every result locked to reproducible code and SHA-256 checksums.

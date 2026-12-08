@@ -70,6 +70,19 @@ CONTRAST_SAMPLE_NOTES = {
     "PMC9305039": "34 MG-positive vs. 83 MG-negative thymoma samples (117-sample fitted model)",
 }
 
+DOSSIER_CENSUS_NOTES: dict[str, tuple[str, str]] = {
+    "PMC10676314": (
+        "Standardized census note:",
+        'this dossier archives NCBI&rsquo;s automated 12-sample raw integer count subset '
+        '(5 vs. 7, <code>PDGFB</code> <code>-5.19 &rarr; -3.12</code>). '
+        'Lossless integer recovery of the authors&rsquo; full 15-sample GEO normalized matrix '
+        '(7 vs. 8, max error <code>8.85e-9</code>; '
+        '<a href="{paper_href}#case-PMC10676314" style="color:#1D4ED8;font-weight:600">Paper 2 Section 5.2.11</a>) '
+        'reproduces all <strong>60/60</strong> published DEGs identically and shifts '
+        '<code>PDGFB</code> <code>-5.51 &rarr; -3.48</code> (rank <code>#5 &rarr; #12</code>).',
+    ),
+}
+
 DB_ORDER = [
     ("gobp", "GO:BP"),
     ("r", "Reactome"),
@@ -2481,6 +2494,16 @@ def render_paper_html(payload: dict[str, Any], nav_mode: str = "wiki") -> str:
             'padding:13px 16px;margin:14px 0 18px;font-size:.9rem;color:#374151;">'
             '<strong>Methods / QC Benchmark (Excluded from biological totals):</strong> '
             '<code>PMC12089695</code> (<em>mirrorCheck</em>, Scull et al. 2025) is a bioinformatics methods/QC tool benchmark rather than a primary biological study, so it is excluded from all biological prevalence rates, shift totals, and pathway benchmarks.</div>'
+        )
+    if pm in DOSSIER_CENSUS_NOTES:
+        note_lead, note_body_tpl = DOSSIER_CENSUS_NOTES[pm]
+        paper_href = "../paper.html" if nav_mode == "whetstone" else "https://whetstone.com.au/deseq2/paper.html"
+        note_body = note_body_tpl.format(paper_href=paper_href)
+        banner_html += (
+            '<div class="census-note-banner" style="background:var(--accent-soft);border:1px solid #BFDBFE;'
+            'border-left:4px solid var(--accent);padding:13px 16px;margin:14px 0 18px;'
+            'font-size:.9rem;line-height:1.52;color:#1E3A8A;">'
+            f'<strong>{note_lead}</strong> {note_body}</div>'
         )
 
     has_all_pill = bool((gd.get("total_shifted_genes", 0) or 0) > 0 or gd.get("is_null_sample"))
